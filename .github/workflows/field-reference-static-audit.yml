@@ -2,12 +2,21 @@ name: Field Reference Static Audit
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Validate source headings, product copy and production renderer
+        run: node --test tests/*.test.mjs
       - name: Validate production field research shell
         run: |
           set -euo pipefail
@@ -64,7 +73,7 @@ jobs:
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
           assert "'./app-sheet-priority-20261004.js'" in sw
-          assert "slopro-public-shell-v105-sap-manual" in sw
+          assert "slopro-public-shell-v106-copy-headings" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css
@@ -103,11 +112,12 @@ jobs:
           print("FIELD_REFERENCE_STATIC_AUDIT_OK")
           PY
 
-      - name: Verify published manual calculator bytes
+      - name: Verify published OS bytes
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           python3 - <<'PY'
           import hashlib,json,pathlib,time,urllib.request
-          names=['sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js']
+          names=['sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js','source-row-semantics-20261201.js','all-targets-sheet-priority-20261004.js','original-source-reference-received-fox-20261003.js','sap-kitano-live-20261023.js']
           expected={name:hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest() for name in names}
           verified={}
           deadline=time.monotonic()+150
@@ -115,7 +125,7 @@ jobs:
               for name in names:
                   if name in verified:continue
                   try:
-                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?manual_release=20261101'
+                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261201'
                       with urllib.request.urlopen(url,timeout=12) as response:
                           body=response.read(500001)
                           if response.status==200 and len(body)<=500000 and hashlib.sha256(body).hexdigest()==expected[name]:
@@ -123,7 +133,7 @@ jobs:
                   except Exception:pass
               if len(verified)==len(names):break
               time.sleep(3)
-          receipt={'schema':'SAP_MANUAL_STATIC_DELIVERY_V1','verified':len(verified)==len(names),'assets':[verified.get(name,{'name':name,'sha256_match':False}) for name in names]}
+          receipt={'schema':'OS_PRESENTATION_STATIC_DELIVERY_V1','verified':len(verified)==len(names),'assets':[verified.get(name,{'name':name,'sha256_match':False}) for name in names]}
           print(json.dumps(receipt,sort_keys=True))
           if not receipt['verified']:raise SystemExit(2)
           PY
