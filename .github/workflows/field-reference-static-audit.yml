@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Install pinned DOM test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate source headings, product copy and production renderer
         run: node --test tests/*.test.mjs
       - name: Validate production field research shell
@@ -73,7 +75,7 @@ jobs:
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
           assert "'./app-sheet-priority-20261004.js'" in sw
-          assert "slopro-public-shell-v107-skip-count" in sw
+          assert "slopro-public-shell-v108-ghoul-tables" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css

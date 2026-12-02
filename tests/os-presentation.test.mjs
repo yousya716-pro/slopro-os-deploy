@@ -21,7 +21,7 @@ test('production renderer keeps secondary headings, blank gaps and later columns
 test('current catalog size is used; unavailable catalog never claims a fixed 153',()=>{
  const machines=Array.from({length:294},(_,i)=>({machine_index:i+1,model_id:'fixture-'+i,machine_name:'合成'+i,target_status:'TARGET_STATUS_UNKNOWN',profiles:{non_eq:[],eq:[]}}));
  const html=ctx.__SLOPRO_ALL_TARGETS__.index(machines);
- assert.match(html,/全294機種/);assert.doesNotMatch(html,/function\s*\(|=>|全153機種/);
+ assert.match(html,/全294機種/);assert.match(html,/貸し・交換条件は各機種の原表を確認。/);assert.doesNotMatch(html,/21\.7円/);assert.doesNotMatch(html,/function\s*\(|=>|全153機種/);
  assert.equal(ctx.__SLOPRO_ALL_TARGETS__.summary([]),'機種一覧・データ確認待ち');
 });
 test('product copy states the correct loan-rate scope without changing source text',()=>{
@@ -33,10 +33,10 @@ test('product copy states the correct loan-rate scope without changing source te
 });
 test('helper loads before both renderers and the service worker caches matching URLs',()=>{
  const html=read('index.html'),sw=read('sw.js'),helper='source-row-semantics-20261201.js';
- for(const asset of ['original-source-reference-received-fox-20261003.js?v=106','all-targets-sheet-priority-20261004.js?v=107']){
+ for(const asset of ['original-source-reference-received-fox-20261003.js?v=108','all-targets-sheet-priority-20261004.js?v=108']){
   assert.ok(html.indexOf(helper)<html.indexOf(asset));assert.ok(sw.includes(asset));
  }
- assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v107-skip-count'));
+ assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v108-ghoul-tables'));
 });
 
 test('comment headings use matched markers and literal column headings are th',()=>{
