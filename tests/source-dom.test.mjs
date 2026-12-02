@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {JSDOM} from 'jsdom';
+const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
+function renderer(){
+ const dom=new JSDOM('<div id="app"></div>',{runScripts:'outside-only',url:'https://example.invalid/'}),w=dom.window;
+ w.fetch=async()=>({ok:false});
+ const NativeObserver=w.MutationObserver,observers=[];w.MutationObserver=class extends NativeObserver{constructor(callback){super(callback);observers.push(this);}};
+ w.__SLOPRO_FOUR_STORE_MAPS__={mount:()=>{},home:()=>'',back:()=>false,reset:()=>{},clear:()=>{},selection:()=>null};
+ for(const name of ['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','source-zero-memo-20261005.js','source-reference-single-20261011.js'])w.eval(read(name));
+ return {dom,w,close:()=>{observers.forEach(o=>o.disconnect());dom.window.close();}};
+}
+function fixture(){
+ const f=JSON.parse(read('tests/fixtures/ghoul-geometry.json'));
+ const sections=new Map(Object.entries(f.sections).flatMap(([s,rs])=>rs.map(r=>[r,s])));
+ const rows=f.shape.map(([row,mask,header])=>{const cells=mask.map((v,c)=>v?`合成 ${row}/${c}`:null);if(header){cells[header[0]]='50貸50交換';cells[header[1]]='46貸52交換';}return {row,cells,section:sections.get(row)};});
+ const set=(row,col,v)=>{const r=rows.find(r=>r.row===row);assert.ok(r.cells[col]!==null);r.cells[col]=v;};
+ set(22,0,'通常');set(31,1,'▼AT間狙い');set(32,1,'当該CZ間');set(39,1,'・当該CZ間210G');set(39,2,'確認用の等価条件');set(39,3,'当該CZ間220G');
+ set(156,1,'CZ終了画面');set(159,1,'キャラ');set(159,2,'狙い目');set(164,1,'◆示唆内容');set(165,1,'パターン');set(165,2,'示唆内容');
+ set(166,2,'合成の共通示唆');set(167,1,'合成キャラA');set(169,1,'合成キャラB');set(190,2,'合成の別示唆');set(191,1,'合成キャラC');
+ set(193,1,'アイキャッチ');set(196,1,'キャラ');set(196,2,'狙い目');set(199,1,'◆示唆内容');set(206,1,'合成キャラD');set(206,2,'合成の赫眼示唆');set(207,1,'合成キャラE');set(208,1,'合成キャラF');set(209,1,'合成キャラG');
+ set(216,0,'ヤメ時');set(218,1,'ヤメ時');set(219,1,'合成のヤメ時本文を保持');
+ return {machine_index:1,machine_name:'合成検証',status:'SOURCE_FIXED_SUBSET',target_status:'TARGET_COMPLETE',source_details:{rows,merged_ranges:['C166:D169','C190:D191','C206:D209'],display_selection:{kind:'SHEET'},sheet_mirror:{policy:'SHEET_SOURCE_MIRROR_V2'}}};
+}
+function grids(root){
+ const result=new Map();
+ for(const table of root.querySelectorAll('table.source-hint-table')){
+  for(const body of table.tBodies){const grid=[];[...body.rows].forEach((tr,i)=>{grid[i]??=[];let col=0;for(const cell of tr.cells){while(grid[i][col])col++;for(let r=0;r<cell.rowSpan;r++){grid[i+r]??=[];grid[i+r][col]=cell;}col++;}result.set(Number(tr.dataset.row),grid[i]);});}
+ }
+ return result;
+}
+test('full production rendering stack preserves merged hint meaning for every covered character row',()=>{
+ const {w,close}=renderer();try{
+  const machine=fixture(),before=JSON.stringify(machine),root=w.document.createElement('div');root.innerHTML=w.__SLOPRO_ALL_TARGETS__.render(machine,w.__SLOPRO_ORIGINAL_SOURCE_REFERENCE__.render);
+  assert.ok(root.querySelector('[data-reference-layout="original-pwa"]'));
+  const grid=grids(root);
+  for(const [row,expected] of [[167,'合成の共通示唆'],[169,'合成の共通示唆'],[191,'合成の別示唆'],[207,'合成の赫眼示唆'],[208,'合成の赫眼示唆'],[209,'合成の赫眼示唆']]){
+   assert.ok(grid.has(row),'row '+row);assert.equal(grid.get(row)[1].textContent,expected,'row '+row);
+  }
+  const condition=root.querySelector('tr[data-row="39"]');assert.ok(condition.classList.contains('source-condition-only'));assert.equal(condition.querySelector('.active-value'),null);assert.match(condition.textContent,/当該CZ間220G/);
+  const headings=[...root.querySelectorAll('h3,h4,h5')].filter(n=>n.textContent==='ヤメ時');assert.equal(headings.length,1);assert.ok(headings[0].parentElement.querySelector('[data-source-row="219"]'));
+  assert.equal(root.querySelector('template.fr-source-provenance').content.querySelectorAll('[data-raw-row]').length,machine.source_details.rows.reduce((n,r)=>n+r.cells.filter(v=>v!==null).length,0));
+  assert.equal(JSON.stringify(machine),before);
+ }finally{close();}
+});
