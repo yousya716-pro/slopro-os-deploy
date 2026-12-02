@@ -33,10 +33,10 @@ test('product copy states the correct loan-rate scope without changing source te
 });
 test('helper loads before both renderers and the service worker caches matching URLs',()=>{
  const html=read('index.html'),sw=read('sw.js'),helper='source-row-semantics-20261201.js';
- for(const asset of ['original-source-reference-received-fox-20261003.js?v=106','all-targets-sheet-priority-20261004.js?v=106']){
+ for(const asset of ['original-source-reference-received-fox-20261003.js?v=106','all-targets-sheet-priority-20261004.js?v=107']){
   assert.ok(html.indexOf(helper)<html.indexOf(asset));assert.ok(sw.includes(asset));
  }
- assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v106-copy-headings'));
+ assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v107-skip-count'));
 });
 
 test('comment headings use matched markers and literal column headings are th',()=>{
@@ -48,4 +48,29 @@ test('comment headings use matched markers and literal column headings are th',(
  machine.source_details={rows:bad,blocks:[{type:'RECEIVED_FOX_COMMENT',title:'合成',rows:bad}]};
  const fallback=ctx.__SLOPRO_ALL_TARGETS__.render(machine,null);
  assert.doesNotMatch(fallback,/fr-source-morning/);assert.match(fallback,/【朝イチ/);
+});
+
+test('quoted skip counts survive both normal and morning quick tables with exact source spans',()=>{
+ for(const section of ['通常','朝イチ']) for(const [opening,closing] of [['『','』'],['「','」'],['','']]) for(const count of ['0','1','12','０','３']) for(const suffix of ['','以降','以上','以下']){
+  const expected=count+'スルー'+suffix,source=opening+expected+closing;
+  const rows=[row(1,[section]),row(2,[source]),row(3,['☆天井狙い']),row(4,['123G〜'])];
+  const machine={machine_index:22,machine_name:'合成',target_status:'TARGET_COMPLETE',source_details:{rows,blocks:[{type:'RECEIVED_FOX_COMMENT',title:'合成',rows}]}};
+  const before=JSON.stringify(machine),html=ctx.__SLOPRO_ALL_TARGETS__.render(machine,null);
+  const spans=[...html.matchAll(/<span data-quick-source-row="2" data-quick-source-col="0" data-quick-start="(\d+)" data-quick-end="(\d+)">([^<]*)<\/span>/g)];
+  assert.ok(spans.length,section+source);
+  for(const m of spans){assert.equal(m[3],expected,section+source);assert.equal(source.slice(+m[1],+m[2]),expected);}
+  assert.equal(JSON.stringify(machine),before);
+ }
+});
+
+test('ceiling-free models are hidden by default; explicit all-models view and selected detail remain available',()=>{
+ const absent={machine_index:93,model_id:'published:パチスロガメラ2',machine_name:'ガメラ2',target_status:'TARGET_PARTIAL',profiles:{non_eq:[]}};
+ const normal={machine_index:22,model_id:'fixed34:22',machine_name:'合成',target_status:'TARGET_PARTIAL',profiles:{non_eq:[]}};
+ assert.deepEqual(Array.from(ctx.__SLOPRO_ALL_TARGETS__.patrol([absent,normal]),m=>m.machine_index),[22]);
+ const html=ctx.__SLOPRO_ALL_TARGETS__.index([absent,normal]);
+ assert.doesNotMatch(html,/data-field-machine="93"/);assert.match(html,/天井非搭載1機種を除外/);assert.match(html,/全機種を表示（天井非搭載を含む）/);
+ assert.deepEqual(Array.from(ctx.__SLOPRO_ALL_TARGETS__.patrol([absent,normal],93),m=>m.machine_index),[93,22]);
+ ctx.__SLOPRO_PATROL_VIEW_ALL__=true;
+ assert.deepEqual(Array.from(ctx.__SLOPRO_ALL_TARGETS__.patrol([absent,normal]),m=>m.machine_index),[93,22]);
+ ctx.__SLOPRO_PATROL_VIEW_ALL__=false;
 });
