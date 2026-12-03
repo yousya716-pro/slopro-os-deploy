@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {JSDOM} from 'jsdom';import{readFileSync}from'node:fs';
 const read=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8');
 function setup(keep=true){
- const box=vm.createContext({Intl,Date,Map,Set,URL,structuredClone});box.window=box;
+ const box=vm.createContext({Intl,Date,Map,Set,URL,structuredClone,AbortController,setTimeout,clearTimeout});box.window=box;
  vm.runInContext(read('all-targets-sheet-priority-20261004.js'),box);vm.runInContext(read('source-visibility-20261203.js'),box);
  const factory=box.__SLOPRO_SOURCE_VISIBILITY__.createPolicy;box.__SLOPRO_SOURCE_VISIBILITY__=factory({keepKnownNoCeilingOnMaps:keep});
  return box;
@@ -19,7 +19,7 @@ test('Source-less models stay outside strategy lists even under show-all; a late
  all[1].profiles.non_eq=[{label:'検証済みの既存部分条件',output:'合成'}];assert.equal(box.__SLOPRO_SOURCE_VISIBILITY__.hasStrategySource(all[1]),true);
 });
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={render:(payload,machines)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M("kaleido_shinjuku","2F");}};window.__SLOPRO_FOUR_STORE_MAPS__=');
-test('actual map renderer hides missing Source using the full roster and preserves or hides known no-ceiling machines by the explicit choice',()=>{
+test('actual map renderer hides missing Source using the full roster and preserves or hides known no-ceiling machines by the explicit choice',async()=>{
  for(const keep of [true,false]){
   const box=setup(keep),models=rows(),dom=new JSDOM('<!doctype html><body></body>',{url:'https://offline.test/'});
   box.document=dom.window.document;box.fetch=async()=>{throw Error('OFFLINE_ONLY');};box.localStorage={getItem:()=>null,setItem:()=>{}};
@@ -30,7 +30,7 @@ test('actual map renderer hides missing Source using the full roster and preserv
   assert.deepEqual(ids,keep?[22,118,154]:[22]);assert.equal(dom.window.document.querySelectorAll('#fm-results button:disabled').length,0);
   assert.equal(JSON.stringify([models,payload]),before);
   models[1].target_status='TARGET_PARTIAL';models[1].source_details={rows:[{cells:['取得後の合成条件']}]};box.integration.render(payload,models);
-  assert.ok(dom.window.document.querySelector('[data-fm-model="149"]'));dom.window.close();
+  assert.ok(dom.window.document.querySelector('[data-fm-model="149"]'));await new Promise(resolve=>setImmediate(resolve));dom.window.close();
  }
 });
 test('policy requires an explicit no-ceiling choice and loads after the catalog, before map rendering',()=>{
