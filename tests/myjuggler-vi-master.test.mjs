@@ -5,7 +5,7 @@ vm.runInContext(read('installation-model-bindings-20261203.js'),box);vm.runInCon
 const binding=box.__SLOPRO_INSTALLATION_BINDINGS__,vi=binding.approved.find(b=>b.machine_index===154);
 const model=b=>({machine_index:b.machine_index,model_id:b.model_id,machine_name:b.canonical_name,target_status:'TARGET_STATUS_UNKNOWN',go_ready:false,field_validated:false,research_only:true,profiles:{eq:[],non_eq:[]}});
 const feeds=()=>[...JSON.parse(read('other-store-number-floors-current.json')).stores,JSON.parse(read('vegas-number-floor-current.json'))];
-const roster=()=>[...new Map(feeds().flatMap(s=>s.models.filter(m=>m.machine_index!==null).map(m=>[m.machine_index,{machine_index:m.machine_index,model_id:m.model_id,machine_name:m.public_name}]))).values(),...binding.approved.map(model)];
+const roster=()=>[...new Map([...feeds().flatMap(s=>s.models.filter(m=>m.machine_index!==null).map(m=>({machine_index:m.machine_index,model_id:m.model_id,machine_name:m.public_name}))),...binding.approved.map(model)].map(m=>[m.machine_index,m])).values()];
 test('VI connects exactly 97 numbered seats across four stores without changing V or installation evidence',()=>{
  assert.equal(vi.model_id,'published:マイジャグラーvi');
  const expected={shinjuku_kabukicho:61,seibu_shinjuku:14,kaleido_shinjuku:12,shinjuku_southeast:10};
@@ -17,7 +17,7 @@ test('VI connects exactly 97 numbered seats across four stores without changing 
   const connected=out.models.find(m=>m.model_id===vi.model_id);assert.equal(connected.machine_index,154);assert.deepEqual(connected.numbers,m.numbers);assert.equal(JSON.stringify(store),input);
   const v=store.models.find(m=>m.model_id==='published:マイジャグラーv');if(v)assert.deepEqual(out.models.find(m=>m.model_id===v.model_id),v);
   const n=out.models.filter(m=>!roster().some(r=>r.machine_index===m.machine_index&&r.model_id===m.model_id)).reduce((n,m)=>n+m.numbers.length,0);assert.equal(n,pending[store.store_id]);
-  const without=roster().filter(m=>m.machine_index!==154),unbound=binding.resolveFeed(feed,without),row=(unbound.stores?.[0]??unbound).models.find(m=>m.public_name===m.public_name&&m.public_name.normalize('NFKC')==='マイジャグラーVI');assert.equal(row.machine_index,null);
+  const without=roster().filter(m=>m.machine_index!==154),unbound=binding.resolveFeed(feed,without),row=(unbound.stores?.[0]??unbound).models.find(m=>m.public_name.normalize('NFKC')==='マイジャグラーVI');assert.equal(row.machine_index,null);
  }
 });
 test('VI and V stay distinct and both are absent from default strategy and patrol candidates',()=>{
