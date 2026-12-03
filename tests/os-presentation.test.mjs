@@ -36,7 +36,7 @@ test('helper loads before both renderers and the service worker caches matching 
  for(const asset of ['original-source-reference-received-fox-20261003.js?v=108','all-targets-sheet-priority-20261004.js?v=108']){
   assert.ok(html.indexOf(helper)<html.indexOf(asset));assert.ok(sw.includes(asset));
  }
- assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v108-ghoul-tables'));
+ assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v109-installation-bindings'));
 });
 
 test('comment headings use matched markers and literal column headings are th',()=>{
