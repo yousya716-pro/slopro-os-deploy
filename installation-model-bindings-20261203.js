@@ -132,6 +132,99 @@ const approved=[
     ]
   }
 ];
+const scopedApprovals=[
+  {
+    "machine_index": 50,
+    "model_id": "published:スマスロバジリスク~甲賀忍法帖~絆2天膳blackedition",
+    "canonical_name": "スマスロバジリスク～甲賀忍法帖～絆２　天膳　ＢＬＡＣＫ　ＥＤＩＴＩＯＮ",
+    "public_name": "絆2天膳",
+    "store_id": "shinjuku_kabukicho",
+    "numbers": [
+      "1389",
+      "1390",
+      "1391",
+      "1392",
+      "1393",
+      "1394"
+    ],
+    "approval_id": "owner-installation-50-shinjuku_kabukicho-20261203",
+    "verification_basis": "OWNER_DECLARED"
+  },
+  {
+    "machine_index": 50,
+    "model_id": "published:スマスロバジリスク~甲賀忍法帖~絆2天膳blackedition",
+    "canonical_name": "スマスロバジリスク～甲賀忍法帖～絆２　天膳　ＢＬＡＣＫ　ＥＤＩＴＩＯＮ",
+    "public_name": "絆2天膳",
+    "store_id": "seibu_shinjuku",
+    "numbers": [
+      "3131",
+      "3132",
+      "3133",
+      "3134"
+    ],
+    "approval_id": "owner-installation-50-seibu_shinjuku-20261203",
+    "verification_basis": "OWNER_DECLARED"
+  },
+  {
+    "machine_index": 87273014,
+    "model_id": "fox-new:5246bf6da76a0546aa592491bf7d5cacecabae1d8f46f38324b018e9cdffc9a1",
+    "canonical_name": "LゴジラVSエヴァンゲリオン2",
+    "public_name": "ゴジラ対エヴァンゲリオン",
+    "store_id": "shinjuku_southeast",
+    "numbers": [
+      "399",
+      "400",
+      "401",
+      "402",
+      "403",
+      "404",
+      "405"
+    ],
+    "approval_id": "owner-installation-87273014-shinjuku_southeast-20261203",
+    "verification_basis": "OWNER_DECLARED"
+  },
+  {
+    "machine_index": 123,
+    "model_id": "published:スマスロ頭文字d2nd",
+    "canonical_name": "スマスロ頭文字Ｄ　２ｎｄ",
+    "public_name": "L頭文字D",
+    "store_id": "shinjuku_kabukicho",
+    "numbers": [
+      "1410"
+    ],
+    "approval_id": "owner-installation-123-shinjuku_kabukicho-20261203",
+    "verification_basis": "OWNER_DECLARED"
+  },
+  {
+    "machine_index": 25,
+    "model_id": "fixed34:25",
+    "canonical_name": "北斗",
+    "public_name": "北斗の拳 天昇",
+    "store_id": "kaleido_shinjuku",
+    "numbers": [
+      "2047",
+      "2048",
+      "2049",
+      "2050",
+      "2051",
+      "2052"
+    ],
+    "approval_id": "owner-installation-25-kaleido_shinjuku-20261203",
+    "verification_basis": "OWNER_DECLARED"
+  },
+  {
+    "machine_index": 77,
+    "model_id": "published:l聖闘士星矢海皇覚醒customedition",
+    "canonical_name": "Ｌ聖闘士星矢　海皇覚醒　ＣＵＳＴＯＭ　ＥＤＩＴＩＯＮ",
+    "public_name": "L聖闘士星矢",
+    "store_id": "shinjuku_kabukicho",
+    "numbers": [
+      "1401"
+    ],
+    "approval_id": "owner-installation-77-shinjuku_kabukicho-20261203",
+    "verification_basis": "OWNER_DECLARED"
+  }
+];
 const normalize=v=>typeof v==='string'?v.normalize('NFKC').replace(/\s+/g,'').toLowerCase():null;
 const aliases=new Map();
 for(const binding of approved)for(const name of binding.public_names){
@@ -142,23 +235,24 @@ function approvedIdentity(row){
  const binding=aliases.get(normalize(row?.public_name));
  return !!binding&&row.machine_index===binding.machine_index&&row.model_id===binding.model_id;
 }
-function resolveModel(row,machines){
- const binding=aliases.get(normalize(row.public_name));
+function resolveModel(row,machines,storeId){
+ const scoped=scopedApprovals.filter(b=>b.store_id===storeId&&normalize(b.public_name)===normalize(row.public_name)&&Array.isArray(row.numbers)&&JSON.stringify(row.numbers.map(n=>n.number).sort())===JSON.stringify(b.numbers));
+ const binding=aliases.get(normalize(row.public_name))??(scoped.length===1?scoped[0]:null);
  if(!binding)return row;
  // Never switch an already assigned installation to a different product.
- if((row.machine_index!==null||row.model_id!==null)&&!approvedIdentity(row))return row;
+ if((row.machine_index!==null||row.model_id!==null)&&!(row.machine_index===binding.machine_index&&row.model_id===binding.model_id))return row;
  const matches=machines.filter(m=>m.machine_index===binding.machine_index);
  if(matches.length!==1||matches[0].model_id!==binding.model_id)return row;
  return {...row,machine_index:binding.machine_index,model_id:binding.model_id};
 }
 function resolveFeed(feed,machines){
  if(!feed||!Array.isArray(machines))return feed;
- if(feed.schema==='SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1')return {...feed,stores:feed.stores.map(s=>({...s,models:s.models.map(m=>resolveModel(m,machines))}))};
- if(feed.schema==='SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1')return {...feed,models:feed.models.map(m=>resolveModel(m,machines))};
+ if(feed.schema==='SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1')return {...feed,stores:feed.stores.map(s=>({...s,models:s.models.map(m=>resolveModel(m,machines,s.store_id))}))};
+ if(feed.schema==='SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1')return {...feed,models:feed.models.map(m=>resolveModel(m,machines,feed.store_id))};
  return feed;
 }
 globalThis.__SLOPRO_INSTALLATION_BINDINGS__=Object.freeze({
- resolveFeed,isApprovedIdentity:approvedIdentity,
+ resolveFeed,isApprovedIdentity:approvedIdentity,scopedApprovals:scopedApprovals.map(b=>Object.freeze({...b,numbers:Object.freeze([...b.numbers])})),
  approved:approved.map(b=>Object.freeze({...b,public_names:Object.freeze([...b.public_names])}))
 });
 })();

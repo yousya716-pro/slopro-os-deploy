@@ -35,9 +35,9 @@ test('missing, duplicated, or changed live model identities cannot connect',()=>
 });
 test('integration loads before the floor renderer and both URLs are cached with the new shell',()=>{
  const html=read('index.html'),sw=read('sw.js');
- assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=110')<html.indexOf('four-store-maps-number-floor-20261004.js?v=110'));
- for(const file of ['installation-model-bindings-20261203.js?v=110','four-store-maps-number-floor-20261004.js?v=110'])assert.ok(sw.includes(file));
- assert.ok(sw.includes('slopro-public-shell-v110-myjuggler-vi'));
+ assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=111')<html.indexOf('four-store-maps-number-floor-20261004.js?v=110'));
+ for(const file of ['installation-model-bindings-20261203.js?v=111','four-store-maps-number-floor-20261004.js?v=110'])assert.ok(sw.includes(file));
+ assert.ok(sw.includes('slopro-public-shell-v111-owner-scoped'));
 });
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={validateOther:G,validateVegas:J,applyOther:Re,applyVegas:be,renderFloor:(payload,machines,store,floor)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M(store,floor);}};window.__SLOPRO_FOUR_STORE_MAPS__=');
 try{vm.runInContext(source,box);}catch(error){if(!box.integration)throw error;}
@@ -65,7 +65,7 @@ test('actual frontend validators allow only approved large IDs and rendering joi
  for(const store of other.stores.concat([vegas])){
   const output=rendered.stores.find(s=>s.store_id===store.store_id);
   for(const model of store.models){
-   const expected=resolve(model,models),binding=approved.find(b=>b.public_names.includes(model.public_name));
+   const expected=resolve(model,models),binding=approved.find(b=>b.public_names.includes(model.public_name))??rules.scopedApprovals.find(b=>b.store_id===store.store_id&&b.public_name===model.public_name&&models.some(m=>m.machine_index===b.machine_index&&m.model_id===b.model_id));
    if(binding)assert.ok(output.installed_models.some(m=>m.machine_index===binding.machine_index&&m.model_id===binding.model_id));
    if(!binding&&model.machine_index===null)assert.ok(output.floors.some(f=>f.runtime_unregistered_models.some(m=>m.public_name===model.public_name)));
    assert.deepEqual(expected.numbers,model.numbers);
