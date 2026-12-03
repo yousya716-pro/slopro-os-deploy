@@ -122,6 +122,14 @@ const approved=[
     "public_names": [
       "L転天"
     ]
+  },
+  {
+    "machine_index": 154,
+    "model_id": "published:マイジャグラーvi",
+    "canonical_name": "マイジャグラーVI",
+    "public_names": [
+      "マイジャグラーVI"
+    ]
   }
 ];
 const normalize=v=>typeof v==='string'?v.normalize('NFKC').replace(/\s+/g,'').toLowerCase():null;
