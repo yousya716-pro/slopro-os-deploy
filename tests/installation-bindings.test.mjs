@@ -12,8 +12,8 @@ const roster=approved.map(b=>({machine_index:b.machine_index,model_id:b.model_id
 const row=name=>({public_name:name,machine_index:null,model_id:null,floor_ids:['2F'],numbers:[{number:'1',floor_id:null}]});
 const feed=m=>({schema:'SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1',stores:[{models:[m]}]});
 const resolve=(m,models=roster)=>rules.resolveFeed(feed(m),models).stores[0].models[0];
-test('only the 14 individually approved products and 22 exact public labels are bound',()=>{
- assert.equal(approved.length,14);assert.equal(approved.reduce((n,b)=>n+b.public_names.length,0),22);
+test('only the 15 individually approved products and 23 exact public labels are bound',()=>{
+ assert.equal(approved.length,15);assert.equal(approved.reduce((n,b)=>n+b.public_names.length,0),23);
  for(const b of approved)for(const name of b.public_names){
   const before=row(name),after=resolve(before);
   assert.equal(after.machine_index,b.machine_index);assert.equal(after.model_id,b.model_id);
@@ -22,7 +22,7 @@ test('only the 14 individually approved products and 22 exact public labels are 
  assert.equal(resolve(row('Lカバネリ')).machine_index,11);
 });
 test('excluded generations and incomplete names remain unmatched',()=>{
- for(const name of ['マイジャグラーVI','北斗の拳 天昇','絆2天膳','L聖闘士星矢','L頭文字D','ゴジラ対エヴァンゲリオン','カバネリ','LゴジラVSエヴァンゲリオン3','L獣王2'])
+ for(const name of ['北斗の拳 天昇','絆2天膳','L聖闘士星矢','L頭文字D','ゴジラ対エヴァンゲリオン','カバネリ','LゴジラVSエヴァンゲリオン3','L獣王2'])
   assert.equal(resolve(row(name)).machine_index,null,name);
 });
 test('missing, duplicated, or changed live model identities cannot connect',()=>{
@@ -35,9 +35,9 @@ test('missing, duplicated, or changed live model identities cannot connect',()=>
 });
 test('integration loads before the floor renderer and both URLs are cached with the new shell',()=>{
  const html=read('index.html'),sw=read('sw.js');
- assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=109')<html.indexOf('four-store-maps-number-floor-20261004.js?v=109'));
- for(const file of ['installation-model-bindings-20261203.js?v=109','four-store-maps-number-floor-20261004.js?v=109'])assert.ok(sw.includes(file));
- assert.ok(sw.includes('slopro-public-shell-v109-installation-bindings'));
+ assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=110')<html.indexOf('four-store-maps-number-floor-20261004.js?v=110'));
+ for(const file of ['installation-model-bindings-20261203.js?v=110','four-store-maps-number-floor-20261004.js?v=110'])assert.ok(sw.includes(file));
+ assert.ok(sw.includes('slopro-public-shell-v110-myjuggler-vi'));
 });
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={validateOther:G,validateVegas:J,applyOther:Re,applyVegas:be,renderFloor:(payload,machines,store,floor)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M(store,floor);}};window.__SLOPRO_FOUR_STORE_MAPS__=');
 try{vm.runInContext(source,box);}catch(error){if(!box.integration)throw error;}

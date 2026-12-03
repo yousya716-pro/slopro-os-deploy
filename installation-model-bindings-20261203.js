@@ -1,4 +1,4 @@
-// Owner-approved 2026-12-03: 13 existing Source models + Kabaneri Kaimon (11).
+// Owner-approved 2026-12-03: 13 existing Source models + Kabaneri Kaimon (11) + VI installation-only master.
 // Installation joins only. Never changes Source, numbered observations or floor evidence.
 (()=>{
 'use strict';
@@ -121,6 +121,14 @@ const approved=[
     "canonical_name": "L転生王女と天才令嬢の魔法革命",
     "public_names": [
       "L転天"
+    ]
+  },
+  {
+    "machine_index": 154,
+    "model_id": "published:マイジャグラーvi",
+    "canonical_name": "マイジャグラーVI",
+    "public_names": [
+      "マイジャグラーVI"
     ]
   }
 ];
