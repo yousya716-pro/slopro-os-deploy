@@ -65,7 +65,7 @@ test('actual frontend validators allow only approved large IDs and rendering joi
  for(const store of other.stores.concat([vegas])){
   const output=rendered.stores.find(s=>s.store_id===store.store_id);
   for(const model of store.models){
-   const expected=resolve(model,models),binding=approved.find(b=>b.public_names.includes(model.public_name));
+   const expected=resolve(model,models),binding=approved.find(b=>b.public_names.includes(model.public_name))??rules.scopedApprovals.find(b=>b.store_id===store.store_id&&b.public_name===model.public_name&&models.some(m=>m.machine_index===b.machine_index&&m.model_id===b.model_id));
    if(binding)assert.ok(output.installed_models.some(m=>m.machine_index===binding.machine_index&&m.model_id===binding.model_id));
    if(!binding&&model.machine_index===null)assert.ok(output.floors.some(f=>f.runtime_unregistered_models.some(m=>m.public_name===model.public_name)));
    assert.deepEqual(expected.numbers,model.numbers);
