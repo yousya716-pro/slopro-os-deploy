@@ -1,6 +1,6 @@
 // Display-only policy. Full catalogues, installation evidence and manual judgement inputs are never changed.
 (()=>{
- const keepKnownNoCeilingOnMaps=null; // Await the owner's explicit choice before enabling production display changes.
+ const keepKnownNoCeilingOnMaps=true; // Owner explicitly approved keeping known no-ceiling machines in map/manual use on 2026-12-03.
  const populated=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
  function hasStrategySource(model){
   if(!['TARGET_COMPLETE','TARGET_PARTIAL'].includes(model?.target_status))return false;
