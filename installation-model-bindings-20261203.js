@@ -1,4 +1,4 @@
-// Owner-approved 2026-12-03: 13 existing Source models + Kabaneri Kaimon (11).
+// Owner-approved 2026-12-03: 13 existing Source models + Kabaneri Kaimon (11) + VI installation-only master.
 // Installation joins only. Never changes Source, numbered observations or floor evidence.
 (()=>{
 'use strict';
