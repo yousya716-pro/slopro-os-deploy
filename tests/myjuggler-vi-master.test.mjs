@@ -5,11 +5,11 @@ vm.runInContext(read('installation-model-bindings-20261203.js'),box);vm.runInCon
 const binding=box.__SLOPRO_INSTALLATION_BINDINGS__,vi=binding.approved.find(b=>b.machine_index===154);
 const model=b=>({machine_index:b.machine_index,model_id:b.model_id,machine_name:b.canonical_name,target_status:'TARGET_STATUS_UNKNOWN',go_ready:false,field_validated:false,research_only:true,profiles:{eq:[],non_eq:[]}});
 const feeds=()=>[...JSON.parse(read('other-store-number-floors-current.json')).stores,JSON.parse(read('vegas-number-floor-current.json'))];
-const roster=()=>[...new Map([...feeds().flatMap(s=>s.models.filter(m=>m.machine_index!==null).map(m=>({machine_index:m.machine_index,model_id:m.model_id,machine_name:m.public_name}))),...binding.approved.map(model)].map(m=>[m.machine_index,m])).values()];
+const roster=()=>[...new Map([...feeds().flatMap(s=>s.models.filter(m=>m.machine_index!==null).map(m=>({machine_index:m.machine_index,model_id:m.model_id,machine_name:m.public_name}))),...binding.approved.map(model),...binding.scopedApprovals.map(b=>model({...b,canonical_name:b.canonical_name}))].map(m=>[m.machine_index,m])).values()];
 test('VI connects exactly 97 numbered seats across four stores without changing V or installation evidence',()=>{
  assert.equal(vi.model_id,'published:マイジャグラーvi');
  const expected={shinjuku_kabukicho:61,seibu_shinjuku:14,kaleido_shinjuku:12,shinjuku_southeast:10};
- const pending={shinjuku_kabukicho:8,seibu_shinjuku:4,kaleido_shinjuku:6,shinjuku_southeast:7};
+ const pending={shinjuku_kabukicho:0,seibu_shinjuku:0,kaleido_shinjuku:0,shinjuku_southeast:0};
  for(const store of feeds()){
   const input=JSON.stringify(store),m=store.models.find(m=>m.public_name.normalize('NFKC')==='マイジャグラーVI');assert.equal(m.numbers.length,expected[store.store_id]);
   const feed=store.schema==='SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1'?store:{schema:'SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1',stores:[store]};
