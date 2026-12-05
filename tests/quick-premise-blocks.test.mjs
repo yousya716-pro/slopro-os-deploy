@@ -53,3 +53,32 @@ test('quoted skip counts remain row conditions rather than becoming premise head
   assert.ok([...root.querySelectorAll('.fox-quick-table tbody tr')].every(row=>row.textContent.includes('スルー')));
  }finally{dom.window.close();}
 });
+
+test('ceiling headings with parenthetical assumptions keep their own tables and source spans',()=>{
+ for(const section of ['通常','朝イチ'])for(const quotes of [['『','』'],['「','」']])for(const brackets of [['（','）'],['(',')']]){
+  const dom=renderer();try{
+   const rows=[];const add=text=>rows.push({row:rows.length+1,cells:[text],section:section==='通常'?'normal':'morning'});
+   const headings=[quotes[0]+'CZ間天井'+quotes[1],quotes[0]+'AT間天井'+quotes[1]+brackets[0]+'1スルー以降CZ間42G以内想定'+brackets[1]];
+   const values=[['123G〜','234G〜','0G〜'],['345G〜','456G〜','567G〜','0G〜']];
+   add('【'+section+'】');add(headings[0]);
+   values[0].forEach((value,i)=>{add(['☆0～3スルー','☆4スルー','☆5スルー'][i]);add(value);});
+   add(headings[1]);values[1].forEach((value,i)=>{add((i+2)+'スルー');add(value);});
+   const source_details={rows,blocks:[{type:'RECEIVED_FOX_COMMENT',title:'合成・天井別',rows}]};
+   const machine={machine_index:22,machine_name:'合成・天井別',target_status:'TARGET_COMPLETE',source_details},before=JSON.stringify(machine);
+   const root=dom.window.document.createElement('div');root.innerHTML=dom.window.__SLOPRO_ALL_TARGETS__.render(machine,dom.window.__SLOPRO_ORIGINAL_SOURCE_REFERENCE__?.render);
+   const quick=root.querySelector('.fox-quick-reference'),groups=[...quick.querySelectorAll('.fox-quick-case')];
+   assert.equal(groups.length,2);
+   groups.forEach((group,i)=>{
+    assert.equal(group.querySelector('h4').textContent,headings[i]);
+    assert.equal(group.querySelectorAll('table').length,1);
+    assert.deepEqual([...group.querySelectorAll('[data-quick-result]')].map(e=>e.textContent),values[i]);
+    assert.equal(group.querySelectorAll('.fox-quick-notes').length,0);
+   });
+   for(const span of quick.querySelectorAll('[data-quick-source-row]')){
+    const cell=rows.find(r=>r.row===Number(span.dataset.quickSourceRow)).cells[Number(span.dataset.quickSourceCol)];
+    assert.equal(cell.slice(Number(span.dataset.quickStart),Number(span.dataset.quickEnd)),span.textContent);
+   }
+   assert.equal(JSON.stringify(machine),before);
+  }finally{dom.window.close();}
+ }
+});
