@@ -75,7 +75,7 @@ jobs:
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
           assert "'./app-sheet-priority-20261004.js'" in sw
-          assert "slopro-public-shell-v114-ceiling-blocks" in sw
+          assert "slopro-public-shell-v115-compact-conditions" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css
@@ -127,7 +127,7 @@ jobs:
               for name in names:
                   if name in verified:continue
                   try:
-                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261205-ceiling-blocks'
+                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261205-compact-conditions'
                       with urllib.request.urlopen(url,timeout=12) as response:
                           body=response.read(500001)
                           if response.status==200 and len(body)<=500000 and hashlib.sha256(body).hexdigest()==expected[name]:
