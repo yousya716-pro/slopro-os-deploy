@@ -13,7 +13,7 @@ test('the six owner-identified rows bind all remaining25 seats without changing 
  for(const s of stores){const out=resolve(s);assert.equal(out.models.filter(m=>!roster.some(r=>r.machine_index===m.machine_index&&r.model_id===m.model_id)).reduce((n,m)=>n+m.numbers.length,0),0);}
 });
 test('provider mislabelling and abbreviated names never become global aliases or switch different numbered rows',()=>{
- for(const b of rules.scopedApprovals){const store=structuredClone(stores.find(s=>s.store_id===b.store_id));const original=store.models.find(m=>m.public_name===b.public_name);
+ for(const b of rules.scopedApprovals){const store=structuredClone(stores.find(s=>s.store_id===b.store_id));const original=store.models.find(m=>m.public_name===b.public_name);original.machine_index=null;original.model_id=null;
  const elsewhere={...store,store_id:'different_store'};assert.equal(resolve(elsewhere).models.find(m=>m.public_name===b.public_name).machine_index,null);
  const changed=structuredClone(store);changed.models.find(m=>m.public_name===b.public_name).numbers[0].number='999999';assert.equal(resolve(changed).models.find(m=>m.public_name===b.public_name).machine_index,null);
  const missing=roster.filter(m=>m.machine_index!==b.machine_index);assert.equal(resolve(store,missing).models.find(m=>m.public_name===b.public_name).machine_index,null);

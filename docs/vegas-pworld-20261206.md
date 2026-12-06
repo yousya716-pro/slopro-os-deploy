@@ -37,3 +37,21 @@ The owner's live counts (B1F 31/37 models, 125/132 seats; B2F 37/38, 180/182; B3
 The footer now counts Source omissions separately from no-ceiling omissions, explains that installation totals include hidden machines, and makes the all-models checkbox's exception explicit. Known no-ceiling machines (including V/VI) retain their approved map/manual behavior. New verified Source automatically makes a model visible under the existing policy.
 
 The stale September date was a display fallback: the P-WORLD map has no publication date, so its null `report_date` fell through to the base snapshot date. The saved-placement footer now uses the owner observation metadata, keeping the actual map publication date unknown. Legacy dated reports and base snapshots retain their original date handling. The import file, Source data, image provenance, master entries and placement numbers are unchanged.
+
+## Follow-up: persist approved binding identities (shell v118)
+
+The reported unmatched floor memberships (B1F 3 / B2F 3 / B3F 5) correspond to ten already approved products, totaling 41 seats. They are not newly unidentified products:
+
+| Floor | Existing approved connections restored in persisted feed |
+| --- | --- |
+| B1F | マイジャグラーVI 10; ゴジラ対エヴァンゲリオン2 7 (399–405); パリピ孔明 1 |
+| B2F | モンスターハンターライズ：サンブレイク 6; 獣王 3; ガンゲイル・オンライン 3 |
+| B3F | ラグナドール 3; 聖闘士星矢 黄金十二宮 3; 魔法少女にあこがれて 2; Vivy 2; パリピ孔明 1 |
+
+The first owner import preserved null model IDs from the historical feed and relied on runtime matching. A supplied live observation additionally showed the catalog changing from the legacy 153 models to 288. Server diagnostic logs in the same period recorded partial projection with 288 catalog models and eight independently held Source records, rather than deletion of the approved masters. Exact timing of the original failed client join cannot be reconstructed from those logs alone.
+
+The offline reproduction script now materializes the existing approved identities into the saved feed. All 446 standard-rate positions have an identity; labels, number sets, floor boundaries and evidence dates remain unchanged. Godzilla's abbreviated label still uses the owner-approved store-and-399–405-specific contract; it is not a global alias. Schema validation recognizes that scoped contract with its exact declared number set. Actual display continues to require an exact live-catalog ID match; missing or changed live identities remain held.
+
+The authenticated map loader checks that approved added masters are present, retries the same read-only request once on an incomplete legacy catalog, and displays an explicit retry message if still incomplete. It does not authenticate automatically, create masters or invent Source content. Search also checks provider labels only on seats already joined to the same model ID, so the stored short Godzilla label finds the approved Godzilla2 model. Persistent connections work even if a legacy runtime resolver does not recognize the new feed schema.
+
+Tests cover the real map loader's legacy/current and persistent-incomplete paths, enabled position405, provider-name search, all 446 identities, absent/wrong live master rejection, scoped approval rejection outside Vegas or outside its approved set, and preservation of the original Source visibility policy. No genuinely new unmatched machine was found in the supplied 446-position data.

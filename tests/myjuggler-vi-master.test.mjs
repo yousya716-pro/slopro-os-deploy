@@ -17,7 +17,7 @@ test('VI connects exactly 97 numbered seats across four stores without changing 
   const connected=out.models.find(m=>m.model_id===vi.model_id);assert.equal(connected.machine_index,154);assert.deepEqual(connected.numbers,m.numbers);assert.equal(JSON.stringify(store),input);
   const v=store.models.find(m=>m.model_id==='published:マイジャグラーv');if(v)assert.deepEqual(out.models.find(m=>m.model_id===v.model_id),v);
   const n=out.models.filter(m=>!roster().some(r=>r.machine_index===m.machine_index&&r.model_id===m.model_id)).reduce((n,m)=>n+m.numbers.length,0);assert.equal(n,pending[store.store_id]);
-  const without=roster().filter(m=>m.machine_index!==154),unbound=binding.resolveFeed(feed,without),row=(unbound.stores?.[0]??unbound).models.find(m=>m.public_name.normalize('NFKC')==='マイジャグラーVI');assert.equal(row.machine_index,null);
+  const unresolved=structuredClone(feed);const viRow=(unresolved.stores?.[0]??unresolved).models.find(m=>m.public_name.normalize('NFKC')==='マイジャグラーVI');viRow.machine_index=null;viRow.model_id=null;const without=roster().filter(m=>m.machine_index!==154),unbound=binding.resolveFeed(unresolved,without),row=(unbound.stores?.[0]??unbound).models.find(m=>m.public_name.normalize('NFKC')==='マイジャグラーVI');assert.equal(row.machine_index,null);
  }
 });
 test('VI and V stay distinct and both are absent from default strategy and patrol candidates',()=>{
