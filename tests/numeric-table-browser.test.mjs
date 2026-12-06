@@ -1,14 +1,16 @@
-import test from'node:test';import assert from'node:assert/strict';import{readFileSync,existsSync,mkdtempSync,rmSync}from'node:fs';import{spawn}from'node:child_process';import{tmpdir}from'node:os';import{join}from'node:path';import{syntheticSource}from'./fixtures/toaru-mobile-synthetic.mjs';
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync,existsSync,mkdtempSync}from'node:fs';import{rm}from'node:fs/promises';import{spawn}from'node:child_process';import{tmpdir}from'node:os';import{join}from'node:path';import{syntheticSource}from'./fixtures/toaru-mobile-synthetic.mjs';
 const read=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8');
 const chrome=[process.env.CHROME_BIN,'/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/google-chrome-stable'].find(p=>p&&existsSync(p));
-test('browser layout keeps CZ and AT values plus skip counts in the initial narrow viewport, with compact padding and no scrolling',{skip:!chrome&&!process.env.CI,timeout:45000},async()=>{
+test('browser layout keeps CZ and AT values plus skip counts in the initial narrow viewport, with compact padding and no scrolling',{skip:!chrome&&!process.env.CI,timeout:60000},async()=>{
  assert.ok(chrome,'Chrome/Chromium is required for the CI layout regression check');
- const directory=mkdtempSync(join(tmpdir(),'slopro-numeric-layout-')),child=spawn(chrome,['--headless','--no-sandbox','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+directory],{stdio:['ignore','ignore','pipe']});let socket;
+ const directory=mkdtempSync(join(tmpdir(),'slopro-numeric-layout-')),child=spawn(chrome,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+directory],{stdio:['ignore','ignore','pipe'],detached:true});let socket,closeBrowser,failure;
  try{
-  const url=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CHROME_START_TIMEOUT')),15000);let log='';child.stderr.on('data',chunk=>{log+=chunk.toString();const match=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(match){clearTimeout(timer);resolve(match[1])}});child.once('error',e=>{clearTimeout(timer);reject(e)});child.once('exit',()=>{clearTimeout(timer);reject(Error('CHROME_EXITED_BEFORE_READY'))})});
+  const url=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CHROME_START_TIMEOUT')),30000);let log='';child.stderr.on('data',chunk=>{log+=chunk.toString();const match=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(match){clearTimeout(timer);resolve(match[1])}});child.once('error',e=>{clearTimeout(timer);reject(e)});child.once('exit',()=>{clearTimeout(timer);reject(Error('CHROME_EXITED_BEFORE_READY'))})});
   socket=new WebSocket(url);await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
   let id=0;const pending=new Map();socket.addEventListener('message',event=>{const message=JSON.parse(event.data);if(!pending.has(message.id))return;const {resolve,reject}=pending.get(message.id);pending.delete(message.id);message.error?reject(Error(JSON.stringify(message.error))):resolve(message.result)});
   const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});socket.send(JSON.stringify({id:key,method,params,...(sessionId?{sessionId}:{})}))});
+  closeBrowser=()=>send('Browser.close');
+  socket.addEventListener('close',()=>{for(const item of pending.values())item.reject(Error('CHROME_CONNECTION_CLOSED'));pending.clear()});
   const target=await send('Target.createTarget',{url:'about:blank'}),{sessionId}=await send('Target.attachToTarget',{targetId:target.targetId,flatten:true});
   const styles=[...read('index.html').matchAll(/<link rel="stylesheet" href="\.\/([^"?]+)(?:\?[^\"]*)?">/g)].map(m=>read(m[1])).join('\n');
   const scripts=['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','source-zero-memo-20261005.js','source-reference-single-20261011.js','source-table-readability-20261206.js'].map(read);
@@ -35,5 +37,15 @@ test('browser layout keeps CZ and AT values plus skip counts in the initial narr
    }.toString()+')('+[styles,scripts,syntheticSource(),pane].map(x=>JSON.stringify(x)).join(',')+')';
    const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);assert.equal(result.exceptionDetails,undefined,JSON.stringify({viewport,pane,error:result.exceptionDetails}));assert.ok(result.result.value.length>=2);
   }
- }finally{socket?.close();child.kill();await new Promise(resolve=>{if(child.exitCode!==null||child.signalCode!==null)resolve();else child.once('exit',resolve)});rmSync(directory,{recursive:true,force:true,maxRetries:5,retryDelay:100})}
+ }catch(error){failure=error;throw error}
+ finally{
+  if(closeBrowser)await Promise.race([closeBrowser().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]);
+  socket?.close();
+  // The test owns this detached process group. Kill remaining helpers before
+  // removing their profile, including on startup timeout; do not mask the cause.
+  try{process.kill(-child.pid,'SIGTERM')}catch(error){if(error.code!=='ESRCH'&&!failure)throw error}
+  if(child.exitCode===null&&child.signalCode===null)await Promise.race([new Promise(resolve=>child.once('exit',resolve)),new Promise(resolve=>setTimeout(resolve,2000))]);
+  try{process.kill(-child.pid,'SIGKILL')}catch(error){if(error.code!=='ESRCH'&&!failure)throw error}
+  try{await rm(directory,{recursive:true,force:true,maxRetries:10,retryDelay:100})}catch(error){if(!failure)throw error}
+ }
 });
