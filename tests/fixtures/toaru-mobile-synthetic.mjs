@@ -1,0 +1,6 @@
+// Synthetic conditions; only the AT figures were supplied in the owner report.
+export function syntheticSource(){
+ const rows=[{row:32,section:'normal',cells:['通常']},{row:34,section:'normal',cells:[null,'CZ間天井狙い・ゾーン狙い']},{row:35,section:'normal',cells:[null,'スルー','前回枚数・状態','0から差枚','50貸50交換','46貸52交換 460枚再プレイ']},{row:36,section:'normal',cells:[null,'0スルー','前回1400枚以下','差枚帯A（合成条件）','123G～','234G～（345G～）']},{row:37,section:'normal',cells:[null,null,null,'差枚帯B（合成条件）','345G～','456G～（567G～）']},{row:38,section:'normal',cells:[null,null,null,'差枚帯C（合成条件）','567G～','678G～（789G～）']},{row:44,section:'normal',cells:[null,'AT間天井狙い（CZ間50G以下想定）']},{row:45,section:'normal',cells:[null,'スルー',null,null,'50貸50交換','46貸52交換 460枚再プレイ']}];
+ for(const[i,value]of ['720G～','700G～','680G～','650G～'].entries())rows.push({row:46+i,section:'normal',cells:[null,(i+1)+'スルー'+(i===3?'以降':''),null,null,'合成等価値'+i,value]});
+ return{machine_index:4,model_id:'fixed34:4',machine_name:'合成とある2検証',status:'SOURCE_FIXED_SUBSET',target_status:'TARGET_PARTIAL',profiles:{eq:[],non_eq:[]},source_details:{rows,merged_ranges:['B36:B38','C36:C38'],display_selection:{kind:'SHEET'},sheet_mirror:{policy:'SHEET_SOURCE_MIRROR_V2'},daily_update:{status:'SOURCE_READBACK_VERIFIED',last_successfully_read_at:'2026-12-06T03:14:30Z'}}};
+}
