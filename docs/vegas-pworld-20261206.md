@@ -23,3 +23,17 @@ This release imports the authorized P-WORLD extraction and protects it against r
 ## Reproduction and verification
 
 `python3 scripts/prepare-vegas-pworld-20261206.py` expands and validates all ranges, unique seats, floors, lending counts and exact reviewed identities, then recreates the independently readable JSON. Evidence SHA-256 is recorded in the feed. `npm test` covers the new validator, unsafe evidence rejection, actual production renderer, counts, date labels and existing bindings. The service worker shell advances to v116 and the production audit checks delivery hashes including the feed and new helper.
+
+## Follow-up: list exclusions and saved-placement date (shell v117)
+
+The owner's live counts (B1F 31/37 models, 125/132 seats; B2F 37/38, 180/182; B3F 38/41, 105/108) match the existing Source visibility policy. The omitted models remain in the placement and installation counts. Read-only database checks found no active automatic Source records for their ten registered indices; no Source body was fetched or published for this investigation.
+
+| Floor | Hidden models | Seats | Registered models without Source |
+| --- | ---: | ---: | --- |
+| B1F | 6 | 7 | この素晴らしい世界に祝福を! (490–491), シャア専用パチスロ 逆襲の赤い彗星 (413), ひぐらしのなく頃に祭2 (478), 楽園追放 (486), 押忍！番長ZERO (489), パチスロ頭文字D XR (492) |
+| B2F | 1 | 2 | 頭文字D 2nd (530–531) |
+| B3F | 3 | 3 | ワールドダイスター (720), 少女☆歌劇 レヴュースタァライト ‐The SLOT‐ (732), 麻雀格闘倶楽部 覚醒 (876) |
+
+The footer now counts Source omissions separately from no-ceiling omissions, explains that installation totals include hidden machines, and makes the all-models checkbox's exception explicit. Known no-ceiling machines (including V/VI) retain their approved map/manual behavior. New verified Source automatically makes a model visible under the existing policy.
+
+The stale September date was a display fallback: the P-WORLD map has no publication date, so its null `report_date` fell through to the base snapshot date. The saved-placement footer now uses the owner observation metadata, keeping the actual map publication date unknown. Legacy dated reports and base snapshots retain their original date handling. The import file, Source data, image provenance, master entries and placement numbers are unchanged.
