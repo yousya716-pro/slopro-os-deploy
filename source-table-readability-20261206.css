@@ -12,9 +12,14 @@
 .at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric td:last-child,
 .at-reference-content .source-table-readable-scroll>table.source-table-numeric th:last-child,
 .at-reference-content .source-table-readable-scroll>table.source-table-numeric td:last-child{width:var(--source-value-width,42%)}
-.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-readable-columns="2"]{--source-value-width:56%}
-.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric td.active-value,
-.at-reference-content .source-table-readable-scroll>table.source-table-numeric td.active-value,
-.at-reference-content .source-table-readable-scroll>table.source-table-numeric [data-quick-result],
-.at-reference-content .source-table-readable-scroll>table.source-table-numeric .fox-start-value{font-size:13px;line-height:1.15;font-weight:800}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-condition-columns="0"]{--source-value-width:100%}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-condition-columns="1"]{--source-value-width:56%}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-condition-columns="2"]{--source-value-width:40%}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-condition-columns="3"]{--source-value-width:30%}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-condition-columns="4"]{--source-value-width:26%}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-condition-columns="5"]{--source-value-width:24%}
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric .source-numeric-value,
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric .source-numeric-value *,
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric .source-numeric-value,
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric .source-numeric-value *{font-size:13px;line-height:1.15;font-weight:800}
 .field-source-read-state{font-size:12px;line-height:1.5;padding:8px;background:#24352c;color:#d6e5dc}
