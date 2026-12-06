@@ -16,7 +16,7 @@ function validate(value,clock=Date.now()){
  const seats=new Set(),names=new Set(),ids=new Set(),counts={'1F':0,'B1F':0,'B2F':0,'B3F':0};
  for(const m of value.models){
   if(!exact(m,['public_name','machine_index','model_id','numbers'])||typeof m.public_name!=='string'||!m.public_name.length||m.public_name.length>240||names.has(m.public_name)||!Array.isArray(m.numbers)||!m.numbers.length)fail();names.add(m.public_name);
-  if(m.machine_index===null?m.model_id!==null:!Number.isInteger(m.machine_index)||m.machine_index<1||(m.machine_index>153&&!globalThis.__SLOPRO_INSTALLATION_BINDINGS__?.isApprovedIdentity(m))||typeof m.model_id!=='string'||m.model_id.length>240||ids.has(m.machine_index))fail();
+  if(m.machine_index===null?m.model_id!==null:!Number.isInteger(m.machine_index)||m.machine_index<1||(m.machine_index>153&&!globalThis.__SLOPRO_INSTALLATION_BINDINGS__?.isApprovedIdentity(m,value.store_id))||typeof m.model_id!=='string'||m.model_id.length>240||ids.has(m.machine_index))fail();
   if(m.machine_index!==null)ids.add(m.machine_index);
   for(const n of m.numbers){if(!exact(n,['number','floor_id'])||typeof n.number!=='string'||!/^\d+$/.test(n.number)||String(Number(n.number))!==n.number||seats.has(n.number)||!floor(Number(n.number))||floor(Number(n.number))!==n.floor_id)fail();seats.add(n.number);counts[n.floor_id]++;}
  }

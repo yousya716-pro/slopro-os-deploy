@@ -33,6 +33,6 @@ test('invalid provenance, rates, duplicate numbers and misplaced floors fail clo
  const reordered=structuredClone(feed);reordered.evidence.slot_floor_counts={'B3F':179,'B2F':182,'B1F':132,'1F':24};api.validate(reordered,clock);
 });
 test('new validator loads before rendering and has matching service worker asset',()=>{
- const html=read('index.html'),sw=read('sw.js'),asset='vegas-pworld-placement-20261206.js?v=116';
- assert.ok(html.indexOf(asset)>0);assert.ok(html.indexOf(asset)<html.indexOf('four-store-maps-number-floor-20261004.js?v=117'));assert.ok(sw.includes(asset));
+ const html=read('index.html'),sw=read('sw.js'),asset='vegas-pworld-placement-20261206.js?v=118';
+ assert.ok(html.indexOf(asset)>0);assert.ok(html.indexOf(asset)<html.indexOf('four-store-maps-number-floor-20261004.js?v=118'));assert.ok(sw.includes(asset));
 });

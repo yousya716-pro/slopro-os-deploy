@@ -231,13 +231,16 @@ for(const binding of approved)for(const name of binding.public_names){
  const key=normalize(name);if(aliases.has(key))throw Error('DUPLICATE_APPROVED_INSTALLATION_LABEL');
  aliases.set(key,binding);
 }
-function approvedIdentity(row){
- const binding=aliases.get(normalize(row?.public_name));
+function bindingFor(row,storeId){
+ const scoped=scopedApprovals.filter(b=>b.store_id===storeId&&normalize(b.public_name)===normalize(row?.public_name)&&Array.isArray(row?.numbers)&&JSON.stringify(row.numbers.map(n=>n.number).sort())===JSON.stringify([...b.numbers].sort()));
+ return aliases.get(normalize(row?.public_name))??(scoped.length===1?scoped[0]:null);
+}
+function approvedIdentity(row,storeId){
+ const binding=bindingFor(row,storeId);
  return !!binding&&row.machine_index===binding.machine_index&&row.model_id===binding.model_id;
 }
 function resolveModel(row,machines,storeId){
- const scoped=scopedApprovals.filter(b=>b.store_id===storeId&&normalize(b.public_name)===normalize(row.public_name)&&Array.isArray(row.numbers)&&JSON.stringify(row.numbers.map(n=>n.number).sort())===JSON.stringify(b.numbers));
- const binding=aliases.get(normalize(row.public_name))??(scoped.length===1?scoped[0]:null);
+ const binding=bindingFor(row,storeId);
  if(!binding)return row;
  // Never switch an already assigned installation to a different product.
  if((row.machine_index!==null||row.model_id!==null)&&!(row.machine_index===binding.machine_index&&row.model_id===binding.model_id))return row;
@@ -251,8 +254,14 @@ function resolveFeed(feed,machines){
  if(feed.schema==='SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1'||feed.schema==='SLOPRO_VEGAS_PWORLD_OWNER_EXTRACT_V1')return {...feed,models:feed.models.map(m=>resolveModel(m,machines,feed.store_id))};
  return feed;
 }
+function catalogReady(machines){
+ return Array.isArray(machines)&&approved.every(binding=>{
+  const matches=machines.filter(m=>m.machine_index===binding.machine_index);
+  return matches.length===1&&matches[0].model_id===binding.model_id;
+ });
+}
 globalThis.__SLOPRO_INSTALLATION_BINDINGS__=Object.freeze({
- resolveFeed,isApprovedIdentity:approvedIdentity,scopedApprovals:scopedApprovals.map(b=>Object.freeze({...b,numbers:Object.freeze([...b.numbers])})),
+ resolveFeed,catalogReady,isApprovedIdentity:approvedIdentity,scopedApprovals:scopedApprovals.map(b=>Object.freeze({...b,numbers:Object.freeze([...b.numbers])})),
  approved:approved.map(b=>Object.freeze({...b,public_names:Object.freeze([...b.public_names])}))
 });
 })();

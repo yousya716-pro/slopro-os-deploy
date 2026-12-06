@@ -67,7 +67,7 @@ jobs:
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
           assert "'./app-sheet-priority-20261004.js'" in sw
-          assert "slopro-public-shell-v117-map-exclusions" in sw
+          assert "slopro-public-shell-v118-bound-placement" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css
@@ -111,7 +111,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib,json,pathlib,time,urllib.request
-          names=['vegas-pworld-placement-20261206.js','vegas-number-floor-current.json','sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js','source-row-semantics-20261201.js','all-targets-sheet-priority-20261004.js','original-source-reference-received-fox-20261003.js','sap-kitano-live-20261023.js','installation-model-bindings-20261203.js','four-store-maps-number-floor-20261004.js']
+          names=['app-sheet-priority-20261004.js','vegas-pworld-placement-20261206.js','vegas-number-floor-current.json','sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js','source-row-semantics-20261201.js','all-targets-sheet-priority-20261004.js','original-source-reference-received-fox-20261003.js','sap-kitano-live-20261023.js','installation-model-bindings-20261203.js','four-store-maps-number-floor-20261004.js']
           expected={name:hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest() for name in names}
           verified={}
           deadline=time.monotonic()+150
@@ -119,7 +119,7 @@ jobs:
               for name in names:
                   if name in verified:continue
                   try:
-                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261206-map-exclusions'
+                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261206-bound-placement'
                       with urllib.request.urlopen(url,timeout=12) as response:
                           body=response.read(500001)
                           if response.status==200 and len(body)<=500000 and hashlib.sha256(body).hexdigest()==expected[name]:
