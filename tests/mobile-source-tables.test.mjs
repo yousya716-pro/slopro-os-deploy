@@ -33,6 +33,6 @@ test('legacy fallback is not presented as current Source; verified offline data 
  const regress=readerBox([]);regress.box.cr=[regress.model];const older=structuredClone(regress.model);older.source_details.daily_update.last_successfully_read_at='2026-12-05T00:00:00Z';regress.box.rs=async()=>response(older);await regress.box.Qn(4);assert.equal(regress.rendered[0].source_details.daily_update.last_successfully_read_at,'2026-12-06T03:14:30Z');regress.dom.window.close();
 });
 test('readability assets load after Source transforms, before app, and share the new service-worker shell',()=>{
- const html=read('index.html'),sw=read('sw.js');assert.ok(html.indexOf('source-reference-single-20261011.js')<html.indexOf('source-table-readability-20261206.js?v=122'));assert.ok(html.indexOf('source-table-readability-20261206.js?v=122')<html.indexOf('app-sheet-priority-20261004.js'));
- for(const a of ['source-table-readability-20261206.js?v=122','source-table-readability-20261206.css?v=122'])assert.ok(html.includes(a)&&sw.includes(a));assert.ok(sw.includes('slopro-public-shell-v122-numeric-tables'));
+ const html=read('index.html'),sw=read('sw.js');assert.ok(html.indexOf('source-reference-single-20261011.js')<html.indexOf('source-table-readability-20261206.js?v=123'));assert.ok(html.indexOf('source-table-readability-20261206.js?v=123')<html.indexOf('app-sheet-priority-20261004.js'));
+ for(const a of ['source-table-readability-20261206.js?v=123','source-table-readability-20261206.css?v=123'])assert.ok(html.includes(a)&&sw.includes(a));assert.ok(sw.includes('slopro-public-shell-v123-compact-columns'));
 });

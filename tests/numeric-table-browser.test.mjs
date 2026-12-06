@@ -1,7 +1,7 @@
-import test from'node:test';import assert from'node:assert/strict';import{readFileSync,existsSync,mkdtempSync}from'node:fs';import{rm}from'node:fs/promises';import{spawn}from'node:child_process';import{tmpdir}from'node:os';import{join}from'node:path';import{syntheticSource}from'./fixtures/toaru-mobile-synthetic.mjs';
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync,existsSync,mkdtempSync}from'node:fs';import{rm}from'node:fs/promises';import{spawn}from'node:child_process';import{tmpdir}from'node:os';import{join}from'node:path';import{syntheticSource,blankAT,syntheticQuickSource}from'./fixtures/toaru-mobile-synthetic.mjs';
 const read=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8');
 const chrome=[process.env.CHROME_BIN,'/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/google-chrome-stable'].find(p=>p&&existsSync(p));
-test('browser layout keeps CZ and AT values plus skip counts in the initial narrow viewport, with compact padding and no scrolling',{skip:!chrome&&!process.env.CI,timeout:60000},async()=>{
+test('browser layout keeps CZ and AT values plus skip counts in the initial narrow viewport, with compact padding and no scrolling',{skip:!chrome&&!process.env.CI,timeout:60000},async t=>{
  assert.ok(chrome,'Chrome/Chromium is required for the CI layout regression check');
  const directory=mkdtempSync(join(tmpdir(),'slopro-numeric-layout-')),child=spawn(chrome,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+directory],{stdio:['ignore','ignore','pipe'],detached:true});let socket,closeBrowser,failure;
  try{
@@ -14,28 +14,30 @@ test('browser layout keeps CZ and AT values plus skip counts in the initial narr
   const target=await send('Target.createTarget',{url:'about:blank'}),{sessionId}=await send('Target.attachToTarget',{targetId:target.targetId,flatten:true});
   const styles=[...read('index.html').matchAll(/<link rel="stylesheet" href="\.\/([^"?]+)(?:\?[^\"]*)?">/g)].map(m=>read(m[1])).join('\n');
   const scripts=['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','source-zero-memo-20261005.js','source-reference-single-20261011.js','source-table-readability-20261206.js'].map(read);
-  for(const viewport of [320,390,768])for(const pane of [180,256]){
+  for(const viewport of [320,390,768])for(const pane of (viewport>=390?[180,256,305]:[180,256])){
    await send('Emulation.setDeviceMetricsOverride',{width:viewport,height:900,deviceScaleFactor:1,mobile:true},sessionId);
-   const expression='('+function(styles,scripts,model,pane){
+   const expression='('+function(styles,scripts,model,pane,blankAT,quick){
     document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="app"></main></body>';
     const style=document.createElement('style');style.textContent=styles;document.head.append(style);
-    globalThis.__SLOPRO_FOUR_STORE_MAPS__={context:()=>'',selection:()=>null};if(!globalThis.__SLOPRO_ALL_TARGETS__)for(const s of scripts)(0,eval)(s);
-    document.querySelector('#app').innerHTML='<section class="field-machine-screen" style="width:'+pane+'px"><div class="field-machine-main"><div class="field-ref-wrap dense">'+__SLOPRO_ALL_TARGETS__.render(model,__SLOPRO_ORIGINAL_SOURCE_REFERENCE__.render)+'</div></div></section>';
+    globalThis.__SLOPRO_FOUR_STORE_MAPS__={context:()=>'',selection:()=>null};if(!globalThis.__SLOPRO_ALL_TARGETS__){for(const s of scripts.slice(0,-1))(0,eval)(s);const base=__SLOPRO_ALL_TARGETS__.render;__SLOPRO_ALL_TARGETS__.render=(m,...rest)=>base(m,...rest)+(m.machine_index===4?blankAT:'');(0,eval)(scripts.at(-1));}
+    document.querySelector('#app').innerHTML='<section class="field-machine-screen" style="width:'+Math.min(pane+64,innerWidth-16)+'px"><div class="field-machine-main"><div class="field-ref-wrap dense"><div style="width:100%;min-width:0">'+__SLOPRO_ALL_TARGETS__.render(model,__SLOPRO_ORIGINAL_SOURCE_REFERENCE__.render)+__SLOPRO_ALL_TARGETS__.render(quick,__SLOPRO_ORIGINAL_SOURCE_REFERENCE__.render)+'</div></div></div></section>';
     const output=[];
     for(const table of document.querySelectorAll('table.source-table-numeric')){
-     const region=table.parentElement,box=region.getBoundingClientRect();let valueCells=table.querySelectorAll('td.active-value,[data-quick-result],.fox-start-value');
+     const region=table.parentElement,box=region.getBoundingClientRect();let valueCells=table.querySelectorAll('.source-numeric-value');
      if(!valueCells.length)valueCells=[...table.querySelectorAll('td:last-child')].filter(cell=>/[0-9０-９]+\s*[GＧgｇ]/.test(cell.textContent));
-     for(const cell of valueCells){const r=cell.getBoundingClientRect(),text=document.createRange();text.selectNodeContents(cell);const tr=text.getBoundingClientRect();if(r.right>box.right+1||r.left<box.left-1||tr.right>box.right+1||tr.left<box.left-1)throw Error('G_VALUE_OUTSIDE_INITIAL_VIEWPORT');if(parseFloat(getComputedStyle(cell).paddingTop)>2||parseFloat(getComputedStyle(cell).paddingBottom)>2)throw Error('EXCESSIVE_CELL_PADDING');if(parseFloat(getComputedStyle(cell).fontSize)<12)throw Error('NUMERIC_FONT_TOO_SMALL')}
+     for(const cell of valueCells){const r=cell.getBoundingClientRect(),text=document.createRange();text.selectNodeContents(cell);const tr=text.getBoundingClientRect();if(r.right>box.right+1||r.left<box.left-1||tr.right>box.right+1||tr.left<box.left-1||r.right>innerWidth+1||tr.right>innerWidth+1)throw Error('G_VALUE_OUTSIDE_INITIAL_VIEWPORT '+JSON.stringify({viewport:innerWidth,pane,table:table.dataset,box:{left:box.left,right:box.right,width:box.width},cell:{left:r.left,right:r.right},text:{left:tr.left,right:tr.right,value:cell.textContent}}));if(parseFloat(getComputedStyle(cell).paddingTop)>2||parseFloat(getComputedStyle(cell).paddingBottom)>2)throw Error('EXCESSIVE_CELL_PADDING');if(parseFloat(getComputedStyle(cell).fontSize)!==13)throw Error('NUMERIC_FONT_NOT_13');for(const child of cell.querySelectorAll('span,b,strong'))if(child.textContent.trim()&&parseFloat(getComputedStyle(child).fontSize)!==13)throw Error('NUMERIC_CHILD_NOT_13')}
      if(region.scrollWidth>region.clientWidth+1||table.getBoundingClientRect().width>box.width+1)throw Error('HORIZONTAL_SCROLL_REQUIRED');
-     const text=table.textContent;if(text.includes('1スルー')&&!['720G～','700G～','680G～','650G～'].every(value=>text.includes(value)))throw Error('AT_SKIP_VALUE_LOST');if(text.includes('1スルー'))for(const cell of valueCells)if(cell.closest('tr').getBoundingClientRect().height>28)throw Error('EXCESSIVE_AT_ROW_HEIGHT');
-     output.push({columns:table.dataset.readableColumns,values:valueCells.length,tableWidth:Math.round(table.getBoundingClientRect().width)});
+     const text=table.textContent;if(text.includes('720G～')&&!['720G～','700G～','680G～','650G～'].every(value=>text.includes(value)))throw Error('AT_SKIP_VALUE_LOST');if(text.includes('720G～'))for(const cell of valueCells)if(cell.closest('tr').getBoundingClientRect().height>28)throw Error('EXCESSIVE_AT_ROW_HEIGHT');
+     if(table.hasAttribute('data-test-blank-at')){if(table.dataset.readableColumns!=='2'||table.tBodies[0].rows[0].cells.length!==2||!table.tBodies[0].rows[0].cells[0].textContent.includes('1スルー'))throw Error('EMPTY_AT_COLUMNS_REMAIN');if(Math.abs(table.tBodies[0].rows[0].cells[0].getBoundingClientRect().left-table.getBoundingClientRect().left)>2)throw Error('SKIP_COLUMN_NOT_LEFTMOST');}
+     let conditionWidth=null;if(table.dataset.conditionColumns==='3'){const header=Array.from(table.tHead?.rows??[]).find(row=>row.cells.length===4);if(!header)throw Error('CONDITION_HEADER_MISSING');conditionWidth=Math.min(...Array.from(header.cells).slice(0,3).map(c=>c.getBoundingClientRect().width));if(conditionWidth<table.getBoundingClientRect().width*.23-1||pane===305&&conditionWidth<70)throw Error('THREE_CONDITION_COLUMNS_TOO_NARROW');}
+     output.push({conditionWidth,columns:table.dataset.readableColumns,values:valueCells.length,tableWidth:Math.round(table.getBoundingClientRect().width)});
     }
     if(output.length<2)throw Error('CZ_OR_AT_TABLE_MISSING');
     for(const value of ['234G～（345G～）','456G～（567G～）','678G～（789G～）','差枚帯A（合成条件）','差枚帯B（合成条件）','差枚帯C（合成条件）'])if(!document.body.textContent.includes(value))throw Error('CONDITION_LOST');
     if(document.querySelector('.source-table-scroll-hint'))throw Error('OLD_SCROLL_HINT_REMAINS');
     return output;
-   }.toString()+')('+[styles,scripts,syntheticSource(),pane].map(x=>JSON.stringify(x)).join(',')+')';
-   const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);assert.equal(result.exceptionDetails,undefined,JSON.stringify({viewport,pane,error:result.exceptionDetails}));assert.ok(result.result.value.length>=2);
+   }.toString()+')('+[styles,scripts,syntheticSource(),pane,blankAT,syntheticQuickSource()].map(x=>JSON.stringify(x)).join(',')+')';
+   const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);assert.equal(result.exceptionDetails,undefined,JSON.stringify({viewport,pane,error:result.exceptionDetails}));assert.ok(result.result.value.length>=4);if(pane===305)t.diagnostic(JSON.stringify({viewport,pane,tables:result.result.value}));
   }
  }catch(error){failure=error;throw error}
  finally{

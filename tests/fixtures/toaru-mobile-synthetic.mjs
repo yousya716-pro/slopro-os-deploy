@@ -4,3 +4,10 @@ export function syntheticSource(){
  for(const[i,value]of ['720G～','700G～','680G～','650G～'].entries())rows.push({row:46+i,section:'normal',cells:[null,(i+1)+'スルー'+(i===3?'以降':''),null,null,'合成等価値'+i,value]});
  return{machine_index:4,model_id:'fixed34:4',machine_name:'合成とある2検証',status:'SOURCE_FIXED_SUBSET',target_status:'TARGET_PARTIAL',profiles:{eq:[],non_eq:[]},source_details:{rows,merged_ranges:['B36:B38','C36:C38'],display_selection:{kind:'SHEET'},sheet_mirror:{policy:'SHEET_SOURCE_MIRROR_V2'},daily_update:{status:'SOURCE_READBACK_VERIFIED',last_successfully_read_at:'2026-12-06T03:14:30Z'}}};
 }
+
+export const blankAT='<div class="at-reference-content source-reading"><div class="fr-original-source"><table class="conditions" data-test-blank-at><colgroup><col><col><col><col></colgroup><thead><tr><th colspan="4">AT間の合成検証</th></tr><tr><th><span class="blank">·</span></th><th>スルー</th><th></th><th>開始G</th></tr></thead><tbody>'+['720G～','700G～','680G～','650G～'].map((value,i)=>'<tr><td class="blank">·</td><td data-source-row="'+(46+i)+'" data-source-col="1">'+(i+1)+'スルー'+(i===3?'以降':'')+'</td><td> </td><td class="active-value" data-source-row="'+(46+i)+'" data-source-col="3">'+value+'</td></tr>').join('')+'</tbody></table></div></div>';
+
+export function syntheticQuickSource(){
+ const rows=['【通常】','『合成前提』','0スルー','234G〜','2スルー以降','345G〜'].map((text,i)=>({row:i+1,section:'normal',cells:[text]}));
+ return{machine_index:232917677,machine_name:'合成ガンゲイル早見表',target_status:'TARGET_COMPLETE',source_details:{rows,blocks:[{type:'RECEIVED_FOX_COMMENT',title:'合成検証',rows}]}};
+}
