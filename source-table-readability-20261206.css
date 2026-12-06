@@ -1,17 +1,20 @@
-/* Preserve all condition columns; narrow screens scroll the table instead of compressing its cells. */
+/* Values stay in the initial viewport. Conditions wrap; no wide table or horizontal scrolling. */
 .field-machine-main,.field-ref-wrap{min-width:0}
-.at-reference-content .source-table-readable-scroll{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
-.at-reference-content .source-table-scroll-hint{font-size:11px;line-height:1.4;color:#b4c8c0;margin:4px 0}
+.at-reference-content .source-table-readable-scroll{display:block;width:100%;max-width:100%;min-width:0;overflow:visible}
 .at-reference-content.source-reading .source-table-readable-scroll>table.conditions.source-table-readable,
-.at-reference-content .source-table-readable-scroll>table.source-table-readable{width:100%;max-width:none;min-width:var(--source-table-min-width,24rem);table-layout:fixed;border-collapse:collapse}
-.at-reference-content .source-table-readable-scroll>table[data-readable-columns="4"]{--source-table-min-width:32rem}
-.at-reference-content .source-table-readable-scroll>table[data-readable-columns="5"]{--source-table-min-width:40rem}
-.at-reference-content .source-table-readable-scroll>table[data-readable-columns="6"]{--source-table-min-width:48rem}
-.at-reference-content.source-reading .source-table-readable-scroll>table.source-table-readable th,
-.at-reference-content.source-reading .source-table-readable-scroll>table.source-table-readable td,
+.at-reference-content .source-table-readable-scroll>table.source-table-readable{width:100%;max-width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-readable th,
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-readable td,
 .at-reference-content .source-table-readable-scroll>table.source-table-readable th,
-.at-reference-content .source-table-readable-scroll>table.source-table-readable td{position:static;width:auto;min-width:7rem;padding:6px;font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;box-shadow:none}
-.field-source-read-state{font-size:12px;line-height:1.5;padding:8px;background:#24352c;color:#d6e5dc}
-
-.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-readable th:last-child{width:auto}
+.at-reference-content .source-table-readable-scroll>table.source-table-readable td{position:static;width:auto;min-width:0;padding:1px 2px;font-size:10px;line-height:1.15;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;box-shadow:none;vertical-align:middle}
 .at-reference-content .source-table-readable-scroll>table.source-table-readable col{width:auto}
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric th:last-child,
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric td:last-child,
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric th:last-child,
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric td:last-child{width:var(--source-value-width,42%)}
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric[data-readable-columns="2"]{--source-value-width:56%}
+.at-reference-content.source-reading .fr-original-source .source-table-readable-scroll>table.source-table-numeric td.active-value,
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric td.active-value,
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric [data-quick-result],
+.at-reference-content .source-table-readable-scroll>table.source-table-numeric .fox-start-value{font-size:13px;line-height:1.15;font-weight:800}
+.field-source-read-state{font-size:12px;line-height:1.5;padding:8px;background:#24352c;color:#d6e5dc}
