@@ -29,20 +29,12 @@ jobs:
           from pathlib import Path
           import json
           feed=json.loads(Path("vegas-number-floor-current.json").read_bytes())
-          assert feed["schema"]=="SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1"
-          assert set(feed)=={"schema","store_id","provider","scope","report_date","checked_at_utc","source_url","number_count","models","current_on_site_verified"}
-          assert feed["store_id"]=="shinjuku_southeast" and feed["provider"]=="SLO_NAVI"
+          assert feed["schema"]=="SLOPRO_VEGAS_PWORLD_OWNER_EXTRACT_V1"
+          assert set(feed)=={"schema","store_id","provider","scope","report_date","checked_at_utc","source_url","number_count","models","current_on_site_verified","evidence"}
+          assert feed["store_id"]=="shinjuku_southeast" and feed["provider"]=="P_WORLD_OWNER_EXTRACT"
           assert feed["scope"]=="46_OWNER_NUMBER_REFERENCE" and feed["current_on_site_verified"] is False
-          rows=[r for m in feed["models"] for r in m["numbers"]]
-          assert len(rows)==len({r["number"] for r in rows})==feed["number_count"]==446
-          assert all(set(m)=={"public_name","machine_index","model_id","numbers"} for m in feed["models"])
-          assert all(set(r)=={"number","floor_id"} for r in rows)
-          import json
-          feed=json.loads(Path("vegas-number-floor-current.json").read_bytes())
-          assert feed["schema"]=="SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1"
-          assert set(feed)=={"schema","store_id","provider","scope","report_date","checked_at_utc","source_url","number_count","models","current_on_site_verified"}
-          assert feed["store_id"]=="shinjuku_southeast" and feed["provider"]=="SLO_NAVI"
-          assert feed["scope"]=="46_OWNER_NUMBER_REFERENCE" and feed["current_on_site_verified"] is False
+          assert feed["report_date"] is None and feed["evidence"]["floor_map_updated_on"] is None
+          assert feed["evidence"]["verification_basis"]=="OWNER_ATTESTED"
           rows=[r for m in feed["models"] for r in m["numbers"]]
           assert len(rows)==len({r["number"] for r in rows})==feed["number_count"]==446
           assert all(set(m)=={"public_name","machine_index","model_id","numbers"} for m in feed["models"])
@@ -75,7 +67,7 @@ jobs:
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
           assert "'./app-sheet-priority-20261004.js'" in sw
-          assert "slopro-public-shell-v115-compact-conditions" in sw
+          assert "slopro-public-shell-v116-vegas-pworld" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css
@@ -119,7 +111,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib,json,pathlib,time,urllib.request
-          names=['sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js','source-row-semantics-20261201.js','all-targets-sheet-priority-20261004.js','original-source-reference-received-fox-20261003.js','sap-kitano-live-20261023.js','installation-model-bindings-20261203.js','four-store-maps-number-floor-20261004.js']
+          names=['vegas-pworld-placement-20261206.js','vegas-number-floor-current.json','sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js','source-row-semantics-20261201.js','all-targets-sheet-priority-20261004.js','original-source-reference-received-fox-20261003.js','sap-kitano-live-20261023.js','installation-model-bindings-20261203.js','four-store-maps-number-floor-20261004.js']
           expected={name:hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest() for name in names}
           verified={}
           deadline=time.monotonic()+150
@@ -127,7 +119,7 @@ jobs:
               for name in names:
                   if name in verified:continue
                   try:
-                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261205-compact-conditions'
+                      url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261206-vegas-pworld'
                       with urllib.request.urlopen(url,timeout=12) as response:
                           body=response.read(500001)
                           if response.status==200 and len(body)<=500000 and hashlib.sha256(body).hexdigest()==expected[name]:

@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 const read=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8');
 const box=vm.createContext({Intl,Date,Map,Set,URL,structuredClone,window:undefined});
 vm.runInContext(read('installation-model-bindings-20261203.js'),box);
+vm.runInContext(read('vegas-pworld-placement-20261206.js'),box);
 const rules=box.__SLOPRO_INSTALLATION_BINDINGS__;
 const approved=rules.approved;
 const roster=approved.map(b=>({machine_index:b.machine_index,model_id:b.model_id,machine_name:b.canonical_name}));
@@ -35,9 +36,9 @@ test('missing, duplicated, or changed live model identities cannot connect',()=>
 });
 test('integration loads before the floor renderer and both URLs are cached with the new shell',()=>{
  const html=read('index.html'),sw=read('sw.js');
- assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=111')<html.indexOf('four-store-maps-number-floor-20261004.js?v=112'));
- for(const file of ['installation-model-bindings-20261203.js?v=111','four-store-maps-number-floor-20261004.js?v=112'])assert.ok(sw.includes(file));
- assert.ok(sw.includes('slopro-public-shell-v115-compact-conditions'));
+ assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=116')<html.indexOf('four-store-maps-number-floor-20261004.js?v=116'));
+ for(const file of ['installation-model-bindings-20261203.js?v=116','four-store-maps-number-floor-20261004.js?v=116'])assert.ok(sw.includes(file));
+ assert.ok(sw.includes('slopro-public-shell-v116-vegas-pworld'));
 });
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={validateOther:G,validateVegas:J,applyOther:Re,applyVegas:be,renderFloor:(payload,machines,store,floor)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M(store,floor);}};window.__SLOPRO_FOUR_STORE_MAPS__=');
 try{vm.runInContext(source,box);}catch(error){if(!box.integration)throw error;}
@@ -52,6 +53,11 @@ test('actual frontend validators allow only approved large IDs and rendering joi
  const dom=new JSDOM('<!doctype html><body></body>',{url:'https://offline.test/'});
  box.document=dom.window.document;box.fetch=async()=>{throw Error('OFFLINE_TEST');};
  box.localStorage={getItem:()=>null,setItem:()=>{}};
+ box.integration.renderFloor(rendered,models,'shinjuku_southeast','B1F');
+ assert.ok(dom.window.document.body.textContent.includes('2026-12-06確認（本人提供）'));
+ assert.ok(dom.window.document.body.textContent.includes('配置図更新日不明'));
+ const vegasOutput=rendered.stores.find(s=>s.store_id==='shinjuku_southeast');
+ assert.deepEqual(Array.from(vegasOutput.floors,f=>f.machine_count),[24,132,182,108]);
  box.integration.renderFloor(rendered,models,'shinjuku_kabukicho','タワーB1F');
  const b1=other.stores[0].models.filter(m=>m.numbers.some(n=>n.floor_id==='タワーB1F'));
  const stillHeld=b1.filter(m=>m.machine_index===null&&!approved.some(b=>b.public_names.includes(m.public_name)));
