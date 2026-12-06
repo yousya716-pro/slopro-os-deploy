@@ -248,7 +248,7 @@ function resolveModel(row,machines,storeId){
 function resolveFeed(feed,machines){
  if(!feed||!Array.isArray(machines))return feed;
  if(feed.schema==='SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1')return {...feed,stores:feed.stores.map(s=>({...s,models:s.models.map(m=>resolveModel(m,machines,s.store_id))}))};
- if(feed.schema==='SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1')return {...feed,models:feed.models.map(m=>resolveModel(m,machines,feed.store_id))};
+ if(feed.schema==='SLOPRO_VEGAS_NUMBER_FLOOR_CURRENT_V1'||feed.schema==='SLOPRO_VEGAS_PWORLD_OWNER_EXTRACT_V1')return {...feed,models:feed.models.map(m=>resolveModel(m,machines,feed.store_id))};
  return feed;
 }
 globalThis.__SLOPRO_INSTALLATION_BINDINGS__=Object.freeze({
