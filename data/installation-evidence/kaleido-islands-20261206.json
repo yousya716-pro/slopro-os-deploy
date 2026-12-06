@@ -1,0 +1,573 @@
+{
+  "verification_basis": "OWNER_ATTESTED",
+  "owner_observed_on": "2026-12-06",
+  "floor_map_updated_on": null,
+  "number_labels_present": false,
+  "large_block_counts_readable": false,
+  "islands": [
+    {
+      "floor_id": "1F",
+      "island": "A",
+      "side": "左→右",
+      "entries": [
+        {
+          "public_key": "Lアレックス",
+          "count": 1
+        },
+        {
+          "public_key": "Lハナビ",
+          "count": 1
+        },
+        {
+          "public_key": "LサンダーV",
+          "count": 1
+        },
+        {
+          "public_key": "Lタコスロ",
+          "count": 1
+        },
+        {
+          "public_key": "Lハナビ",
+          "count": 1
+        },
+        {
+          "public_key": "Lアレックス",
+          "count": 1
+        },
+        {
+          "public_key": "LサンダーV",
+          "count": 1
+        },
+        {
+          "public_key": "Lタコスロ",
+          "count": 1
+        },
+        {
+          "public_key": "Lハナビ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "1F",
+      "island": "B",
+      "side": "片面",
+      "entries": [
+        {
+          "public_key": "LBクレアの秘宝伝",
+          "count": 1
+        },
+        {
+          "public_key": "Lケロット5BT",
+          "count": 1
+        },
+        {
+          "public_key": "LBエヴァ約束",
+          "count": 1
+        },
+        {
+          "public_key": "L不二子BT",
+          "count": 1
+        },
+        {
+          "public_key": "LBいせかる",
+          "count": 1
+        },
+        {
+          "public_key": "LBクレアの秘宝伝",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "1F",
+      "island": "B",
+      "side": "反対面",
+      "entries": [
+        {
+          "public_key": "SHAKE BT",
+          "count": 1
+        },
+        {
+          "public_key": "L不二子BT",
+          "count": 1
+        },
+        {
+          "public_key": "LBエヴァ約束",
+          "count": 1
+        },
+        {
+          "public_key": "LBいせかる",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "1",
+      "side": "上部左カーブ",
+      "entries": [
+        {
+          "public_key": "Lカバネリ",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "2",
+      "side": "上部右カーブ",
+      "entries": [
+        {
+          "public_key": "ハッピーV III",
+          "count": null
+        },
+        {
+          "public_key": "ファンキー2",
+          "count": null
+        },
+        {
+          "public_key": "ウルトラミラクルジャグラー",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "3",
+      "side": "左壁・上→下",
+      "entries": [
+        {
+          "public_key": "Lかぐや様",
+          "count": 1
+        },
+        {
+          "public_key": "ラブ嬢3",
+          "count": 1
+        },
+        {
+          "public_key": "L炎炎ノ消防隊2",
+          "count": 1
+        },
+        {
+          "public_key": "L真打吉宗",
+          "count": 1
+        },
+        {
+          "public_key": "麻雀格闘倶楽部 覚醒",
+          "count": 1
+        },
+        {
+          "public_key": "L喰霊-零-Re",
+          "count": 1
+        },
+        {
+          "public_key": "L無職転生",
+          "count": 1
+        },
+        {
+          "public_key": "Lインデックス2",
+          "count": 1
+        },
+        {
+          "public_key": "L SAO2",
+          "count": 1
+        },
+        {
+          "public_key": "L聖闘士星矢 黄金十二宮",
+          "count": 1
+        },
+        {
+          "public_key": "L SAOガンゲイル・オンライン",
+          "count": 1
+        },
+        {
+          "public_key": "Lゴジエヴァ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "4",
+      "side": "左面大ブロック",
+      "entries": [
+        {
+          "public_key": "沖ドキGOLD-30",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "4",
+      "side": "左面小区画",
+      "entries": [
+        {
+          "public_key": "ヤバチバ",
+          "count": 1
+        },
+        {
+          "public_key": "Lローティス",
+          "count": 1
+        },
+        {
+          "public_key": "ヤバチバ",
+          "count": 1
+        },
+        {
+          "public_key": "L南国育ちSP",
+          "count": 1
+        },
+        {
+          "public_key": "ヤバチバ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "4",
+      "side": "右面",
+      "entries": [
+        {
+          "public_key": "L化物語",
+          "count": null
+        },
+        {
+          "public_key": "Lリコリス・リコイル",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "5",
+      "side": "左面・上→下",
+      "entries": [
+        {
+          "public_key": "L魔法少女にあこがれて",
+          "count": 1
+        },
+        {
+          "public_key": "L聖闘士星矢 黄金十二宮",
+          "count": 1
+        },
+        {
+          "public_key": "Lモンハンライズ",
+          "count": 1
+        },
+        {
+          "public_key": "Lインデックス2",
+          "count": 1
+        },
+        {
+          "public_key": "L牙狼 闇を照らす者",
+          "count": 1
+        },
+        {
+          "public_key": "Lとんスキ",
+          "count": 1
+        },
+        {
+          "public_key": "L邪神ちゃん",
+          "count": 1
+        },
+        {
+          "public_key": "麻雀格闘倶楽部 覚醒",
+          "count": 1
+        },
+        {
+          "public_key": "L見える子ちゃん",
+          "count": 1
+        },
+        {
+          "public_key": "Lワールドダイスター",
+          "count": 1
+        },
+        {
+          "public_key": "Lモンハンライズ",
+          "count": 1
+        },
+        {
+          "public_key": "L SAOガンゲイル・オンライン",
+          "count": 1
+        },
+        {
+          "public_key": "Lとんスキ",
+          "count": 1
+        },
+        {
+          "public_key": "Lビッグドリーム",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "5",
+      "side": "右面小区画・上→下",
+      "entries": [
+        {
+          "public_key": "このすば",
+          "count": 1
+        },
+        {
+          "public_key": "オバロII",
+          "count": 1
+        },
+        {
+          "public_key": "炎炎ノ消防隊",
+          "count": 1
+        },
+        {
+          "public_key": "このすば",
+          "count": 1
+        },
+        {
+          "public_key": "グランベルム",
+          "count": 1
+        },
+        {
+          "public_key": "エウレカART",
+          "count": 1
+        },
+        {
+          "public_key": "バイオRE:2",
+          "count": 1
+        },
+        {
+          "public_key": "ガメラ2",
+          "count": 1
+        },
+        {
+          "public_key": "このすば",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "5",
+      "side": "右面大ブロック",
+      "entries": [
+        {
+          "public_key": "甲鉄城のカバネリ",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "6",
+      "side": "左面・上→下",
+      "entries": [
+        {
+          "public_key": "バーサスリヴァイズ",
+          "count": 1
+        },
+        {
+          "public_key": "新ハナビ",
+          "count": 1
+        },
+        {
+          "public_key": "バーサスリヴァイズ",
+          "count": 1
+        },
+        {
+          "public_key": "クランキークレスト",
+          "count": 1
+        },
+        {
+          "public_key": "ディスクアップ2",
+          "count": 1
+        },
+        {
+          "public_key": "新ハナビ",
+          "count": 1
+        },
+        {
+          "public_key": "バーサスリヴァイズ",
+          "count": 1
+        },
+        {
+          "public_key": "エウレカART",
+          "count": 1
+        },
+        {
+          "public_key": "新ハナビ",
+          "count": 1
+        },
+        {
+          "public_key": "エウレカART",
+          "count": 1
+        },
+        {
+          "public_key": "ハイパーラッシュ",
+          "count": 1
+        },
+        {
+          "public_key": "ナイツ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "6",
+      "side": "右面",
+      "entries": [
+        {
+          "public_key": "ネオアイム",
+          "count": null
+        },
+        {
+          "public_key": "ジャグラーガールズ",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "7",
+      "side": "左壁・下段",
+      "entries": [
+        {
+          "public_key": "L彼女、お借りします",
+          "count": null
+        },
+        {
+          "public_key": "Lパチスロ ゴジラ対エヴァンゲリオン 2",
+          "count": null
+        },
+        {
+          "public_key": "戦コレ6",
+          "count": null
+        },
+        {
+          "public_key": "Lヴァルヴレイヴ2",
+          "count": null
+        },
+        {
+          "public_key": "Lいざ!番長",
+          "count": null
+        },
+        {
+          "public_key": "Lマギアレコード",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "8",
+      "side": "左面",
+      "entries": [
+        {
+          "public_key": "L北斗転生2",
+          "count": null
+        },
+        {
+          "public_key": "北斗の拳 天昇",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "8",
+      "side": "右面",
+      "entries": [
+        {
+          "public_key": "Lミリオンゴッド",
+          "count": null
+        },
+        {
+          "public_key": "スロット Vivy -Fluorite Eye's Song-",
+          "count": null
+        },
+        {
+          "public_key": "Lラグナドール",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "9",
+      "side": "左面",
+      "entries": [
+        {
+          "public_key": "L 東京喰種",
+          "count": null
+        },
+        {
+          "public_key": "L戦国乙女5",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "9",
+      "side": "右面",
+      "entries": [
+        {
+          "public_key": "モンキーターンV",
+          "count": null
+        },
+        {
+          "public_key": "L獣王",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "10",
+      "side": "左面",
+      "entries": [
+        {
+          "public_key": "L転天",
+          "count": null
+        },
+        {
+          "public_key": "L青ブタ",
+          "count": null
+        },
+        {
+          "public_key": "スマスロ モンスターハンターライズ:サンブレイク",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "10",
+      "side": "右面",
+      "entries": [
+        {
+          "public_key": "ゴージャグ3",
+          "count": null
+        }
+      ]
+    },
+    {
+      "floor_id": "2F",
+      "island": "11",
+      "side": "右壁",
+      "entries": [
+        {
+          "public_key": "マイジャグラーVI",
+          "count": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "東京喰種は機種表6台＋3台、配置図は2F島9の大ブロック1つ。",
+    "島9右面の獣王は獅子の一撃のみ読み取り可。正式名と台数は機種表に依拠。",
+    "島8左面の北斗転生2、島11のマイジャグラーVIには増台表記。",
+    "public_keyは既存の承認済み接続を参照する照合キーであり、配置図の逐語転記ではない。北斗の拳 天昇キーは本人承認済みの無印スマスロ北斗接続を保持。"
+  ]
+}
