@@ -1,0 +1,1733 @@
+{
+  "assignment_method": "PUBLIC_1F_IMAGE_AND_OWNER_REMAINDER_2F",
+  "checked_at_utc": "2026-12-05T23:17:28.711Z",
+  "current_on_site_verified": false,
+  "models": [
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 107,
+      "model_id": "published:shakebonustrigger",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1008"
+        }
+      ],
+      "public_name": "SHAKE BT"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 131,
+      "model_id": "published:l不二子bt",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1009"
+        },
+        {
+          "floor_id": null,
+          "number": "1014"
+        }
+      ],
+      "public_name": "L不二子BT"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 128,
+      "model_id": "published:lbパチスロヱヴァンゲリヲン~約束の扉~",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1010"
+        },
+        {
+          "floor_id": null,
+          "number": "1015"
+        }
+      ],
+      "public_name": "LBエヴァ約束"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 119,
+      "model_id": "published:a‐slot+異世界かるてっとbt",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1011"
+        },
+        {
+          "floor_id": null,
+          "number": "1013"
+        }
+      ],
+      "public_name": "LBいせかる"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 121,
+      "model_id": "published:クレアの秘宝伝~はじまりの扉と太陽の石~ボーナストリガーver.",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1012"
+        },
+        {
+          "floor_id": null,
+          "number": "1017"
+        }
+      ],
+      "public_name": "LBクレアの秘宝伝"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 122,
+      "model_id": "published:スマスロケロット5bt",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1016"
+        }
+      ],
+      "public_name": "Lケロット5BT"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 120,
+      "model_id": "published:アレックスブライト",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1018"
+        },
+        {
+          "floor_id": null,
+          "number": "1023"
+        }
+      ],
+      "public_name": "Lアレックス"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 113,
+      "model_id": "published:スマスロハナビ",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1019"
+        },
+        {
+          "floor_id": null,
+          "number": "1022"
+        },
+        {
+          "floor_id": null,
+          "number": "1026"
+        }
+      ],
+      "public_name": "Lハナビ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 111,
+      "model_id": "published:スマスロサンダーv",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1020"
+        },
+        {
+          "floor_id": null,
+          "number": "1024"
+        }
+      ],
+      "public_name": "LサンダーV"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 112,
+      "model_id": "published:スマスロタコスロ",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "1021"
+        },
+        {
+          "floor_id": null,
+          "number": "1025"
+        }
+      ],
+      "public_name": "Lタコスロ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 21,
+      "model_id": "fixed34:21",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2001"
+        },
+        {
+          "floor_id": null,
+          "number": "2002"
+        },
+        {
+          "floor_id": null,
+          "number": "2003"
+        }
+      ],
+      "public_name": "Lマギアレコード"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 62,
+      "model_id": "published:いざ!番長",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2004"
+        },
+        {
+          "floor_id": null,
+          "number": "2005"
+        },
+        {
+          "floor_id": null,
+          "number": "2006"
+        }
+      ],
+      "public_name": "Lいざ!番長"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 12,
+      "model_id": "fixed34:12",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2007"
+        },
+        {
+          "floor_id": null,
+          "number": "2008"
+        },
+        {
+          "floor_id": null,
+          "number": "2009"
+        }
+      ],
+      "public_name": "Lヴァルヴレイヴ2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 2,
+      "model_id": "fixed34:2",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2010"
+        },
+        {
+          "floor_id": null,
+          "number": "2011"
+        },
+        {
+          "floor_id": null,
+          "number": "2012"
+        }
+      ],
+      "public_name": "戦コレ6"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2013"
+        },
+        {
+          "floor_id": null,
+          "number": "2014"
+        },
+        {
+          "floor_id": null,
+          "number": "2015"
+        }
+      ],
+      "public_name": "Lパチスロ ゴジラ対エヴァンゲリオン 2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 22,
+      "model_id": "fixed34:22",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2016"
+        },
+        {
+          "floor_id": null,
+          "number": "2017"
+        },
+        {
+          "floor_id": null,
+          "number": "2018"
+        }
+      ],
+      "public_name": "L彼女、お借りします"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 54,
+      "model_id": "published:lゴジラ対エヴァンゲリオン",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2019"
+        }
+      ],
+      "public_name": "Lゴジエヴァ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2020"
+        },
+        {
+          "floor_id": null,
+          "number": "2092"
+        }
+      ],
+      "public_name": "L SAOガンゲイル・オンライン"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2021"
+        },
+        {
+          "floor_id": null,
+          "number": "2082"
+        }
+      ],
+      "public_name": "L聖闘士星矢 黄金十二宮"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 44,
+      "model_id": "published:スロットソードアート・オンラインii",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2022"
+        }
+      ],
+      "public_name": "L SAO2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 4,
+      "model_id": "fixed34:4",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2023"
+        },
+        {
+          "floor_id": null,
+          "number": "2084"
+        }
+      ],
+      "public_name": "Lインデックス2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 19,
+      "model_id": "fixed34:19",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2024"
+        }
+      ],
+      "public_name": "L無職転生"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 36,
+      "model_id": "ga_rei_zero_re",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2025"
+        }
+      ],
+      "public_name": "L喰霊-零-Re"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 69,
+      "model_id": "published:麻雀格闘倶楽部覚醒",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2026"
+        },
+        {
+          "floor_id": null,
+          "number": "2088"
+        }
+      ],
+      "public_name": "麻雀格闘倶楽部 覚醒"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 17,
+      "model_id": "fixed34:17",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2027"
+        }
+      ],
+      "public_name": "L真打吉宗"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 15,
+      "model_id": "fixed34:15",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2028"
+        }
+      ],
+      "public_name": "L炎炎ノ消防隊2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 59,
+      "model_id": "published:lラブ嬢3~wご指名はいかがですか?~",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2029"
+        }
+      ],
+      "public_name": "ラブ嬢3"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 33,
+      "model_id": "fixed34:33",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2030"
+        }
+      ],
+      "public_name": "Lかぐや様"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 68,
+      "model_id": "published:沖ドキ!gold‐30",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2031"
+        },
+        {
+          "floor_id": null,
+          "number": "2032"
+        },
+        {
+          "floor_id": null,
+          "number": "2033"
+        },
+        {
+          "floor_id": null,
+          "number": "2034"
+        },
+        {
+          "floor_id": null,
+          "number": "2035"
+        }
+      ],
+      "public_name": "沖ドキGOLD-30"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 8,
+      "model_id": "fixed34:8",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2036"
+        },
+        {
+          "floor_id": null,
+          "number": "2038"
+        },
+        {
+          "floor_id": null,
+          "number": "2040"
+        }
+      ],
+      "public_name": "ヤバチバ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 101,
+      "model_id": "published:ローティス",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2037"
+        }
+      ],
+      "public_name": "Lローティス"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 9,
+      "model_id": "fixed34:9",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2039"
+        }
+      ],
+      "public_name": "L南国育ちSP"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 10,
+      "model_id": "fixed34:10",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2041"
+        },
+        {
+          "floor_id": null,
+          "number": "2042"
+        },
+        {
+          "floor_id": null,
+          "number": "2043"
+        },
+        {
+          "floor_id": null,
+          "number": "2044"
+        },
+        {
+          "floor_id": null,
+          "number": "2045"
+        },
+        {
+          "floor_id": null,
+          "number": "2046"
+        }
+      ],
+      "public_name": "L北斗転生2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2047"
+        },
+        {
+          "floor_id": null,
+          "number": "2048"
+        },
+        {
+          "floor_id": null,
+          "number": "2049"
+        },
+        {
+          "floor_id": null,
+          "number": "2050"
+        },
+        {
+          "floor_id": null,
+          "number": "2051"
+        },
+        {
+          "floor_id": null,
+          "number": "2052"
+        }
+      ],
+      "public_name": "北斗の拳 天昇"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2053"
+        },
+        {
+          "floor_id": null,
+          "number": "2054"
+        },
+        {
+          "floor_id": null,
+          "number": "2055"
+        },
+        {
+          "floor_id": null,
+          "number": "2056"
+        }
+      ],
+      "public_name": "Lラグナドール"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2057"
+        },
+        {
+          "floor_id": null,
+          "number": "2058"
+        },
+        {
+          "floor_id": null,
+          "number": "2059"
+        }
+      ],
+      "public_name": "スロット Vivy -Fluorite Eye's Song-"
+    },
+    {
+      "floor_ids": [
+        "1F"
+      ],
+      "machine_index": 6,
+      "model_id": "fixed34:6",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2060"
+        },
+        {
+          "floor_id": null,
+          "number": "2061"
+        },
+        {
+          "floor_id": null,
+          "number": "2062"
+        },
+        {
+          "floor_id": null,
+          "number": "2063"
+        },
+        {
+          "floor_id": null,
+          "number": "2064"
+        }
+      ],
+      "public_name": "Lミリオンゴッド"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 35,
+      "model_id": "lycoris_recoil",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2065"
+        },
+        {
+          "floor_id": null,
+          "number": "2066"
+        },
+        {
+          "floor_id": null,
+          "number": "2067"
+        },
+        {
+          "floor_id": null,
+          "number": "2068"
+        },
+        {
+          "floor_id": null,
+          "number": "2069"
+        }
+      ],
+      "public_name": "Lリコリス・リコイル"
+    },
+    {
+      "floor_ids": [
+        "1F"
+      ],
+      "machine_index": 37,
+      "model_id": "bakemonogatari",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2070"
+        },
+        {
+          "floor_id": null,
+          "number": "2071"
+        },
+        {
+          "floor_id": null,
+          "number": "2072"
+        },
+        {
+          "floor_id": null,
+          "number": "2073"
+        },
+        {
+          "floor_id": null,
+          "number": "2074"
+        }
+      ],
+      "public_name": "L化物語"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2075"
+        },
+        {
+          "floor_id": null,
+          "number": "2076"
+        },
+        {
+          "floor_id": null,
+          "number": "2077"
+        },
+        {
+          "floor_id": null,
+          "number": "2078"
+        },
+        {
+          "floor_id": null,
+          "number": "2079"
+        },
+        {
+          "floor_id": null,
+          "number": "2080"
+        }
+      ],
+      "public_name": "Lカバネリ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2081"
+        }
+      ],
+      "public_name": "L魔法少女にあこがれて"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 32,
+      "model_id": "fixed34:32",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2083"
+        },
+        {
+          "floor_id": null,
+          "number": "2091"
+        }
+      ],
+      "public_name": "Lモンハンライズ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2085"
+        }
+      ],
+      "public_name": "L牙狼 闇を照らす者"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 24,
+      "model_id": "fixed34:24",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2086"
+        },
+        {
+          "floor_id": null,
+          "number": "2093"
+        }
+      ],
+      "public_name": "Lとんスキ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 60,
+      "model_id": "published:l邪神ちゃんドロップキック",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2087"
+        }
+      ],
+      "public_name": "L邪神ちゃん"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 43,
+      "model_id": "mieruko_chan",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2089"
+        }
+      ],
+      "public_name": "L見える子ちゃん"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 45,
+      "model_id": "published:スロットワールドダイスター",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2090"
+        }
+      ],
+      "public_name": "Lワールドダイスター"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 64,
+      "model_id": "published:スマスロビッグドリームthegoldenpusher",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2094"
+        }
+      ],
+      "public_name": "Lビッグドリーム"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 1,
+      "model_id": "fixed34:1",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2095"
+        },
+        {
+          "floor_id": null,
+          "number": "2096"
+        },
+        {
+          "floor_id": null,
+          "number": "2097"
+        },
+        {
+          "floor_id": null,
+          "number": "2098"
+        },
+        {
+          "floor_id": null,
+          "number": "2099"
+        },
+        {
+          "floor_id": null,
+          "number": "2100"
+        },
+        {
+          "floor_id": null,
+          "number": "2101"
+        },
+        {
+          "floor_id": null,
+          "number": "2102"
+        },
+        {
+          "floor_id": null,
+          "number": "2103"
+        }
+      ],
+      "public_name": "L 東京喰種"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 13,
+      "model_id": "fixed34:13",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2104"
+        },
+        {
+          "floor_id": null,
+          "number": "2105"
+        },
+        {
+          "floor_id": null,
+          "number": "2106"
+        },
+        {
+          "floor_id": null,
+          "number": "2107"
+        },
+        {
+          "floor_id": null,
+          "number": "2108"
+        },
+        {
+          "floor_id": null,
+          "number": "2109"
+        },
+        {
+          "floor_id": null,
+          "number": "2110"
+        },
+        {
+          "floor_id": null,
+          "number": "2111"
+        }
+      ],
+      "public_name": "L戦国乙女5"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2112"
+        },
+        {
+          "floor_id": null,
+          "number": "2113"
+        },
+        {
+          "floor_id": null,
+          "number": "2114"
+        },
+        {
+          "floor_id": null,
+          "number": "2115"
+        },
+        {
+          "floor_id": null,
+          "number": "2116"
+        },
+        {
+          "floor_id": null,
+          "number": "2117"
+        },
+        {
+          "floor_id": null,
+          "number": "2118"
+        },
+        {
+          "floor_id": null,
+          "number": "2119"
+        }
+      ],
+      "public_name": "L獣王"
+    },
+    {
+      "floor_ids": [
+        "1F"
+      ],
+      "machine_index": 31,
+      "model_id": "fixed34:31",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2120"
+        },
+        {
+          "floor_id": null,
+          "number": "2121"
+        },
+        {
+          "floor_id": null,
+          "number": "2122"
+        },
+        {
+          "floor_id": null,
+          "number": "2123"
+        },
+        {
+          "floor_id": null,
+          "number": "2124"
+        },
+        {
+          "floor_id": null,
+          "number": "2125"
+        },
+        {
+          "floor_id": null,
+          "number": "2126"
+        },
+        {
+          "floor_id": null,
+          "number": "2127"
+        },
+        {
+          "floor_id": null,
+          "number": "2128"
+        }
+      ],
+      "public_name": "モンキーターンV"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 26,
+      "model_id": "fixed34:26",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2129"
+        },
+        {
+          "floor_id": null,
+          "number": "2130"
+        },
+        {
+          "floor_id": null,
+          "number": "2131"
+        },
+        {
+          "floor_id": null,
+          "number": "2132"
+        },
+        {
+          "floor_id": null,
+          "number": "2133"
+        }
+      ],
+      "public_name": "甲鉄城のカバネリ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 115,
+      "model_id": "published:パチスロこの素晴らしい世界に祝福を!",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2134"
+        },
+        {
+          "floor_id": null,
+          "number": "2139"
+        },
+        {
+          "floor_id": null,
+          "number": "2142"
+        }
+      ],
+      "public_name": "このすば"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 93,
+      "model_id": "published:パチスロガメラ2",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2135"
+        }
+      ],
+      "public_name": "ガメラ2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 94,
+      "model_id": "published:パチスロバイオハザードre:2",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2136"
+        }
+      ],
+      "public_name": "バイオRE:2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 137,
+      "model_id": "published:パチスロ交響詩篇エウレカセブンhi‐evolutionzerotype‐art",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2137"
+        },
+        {
+          "floor_id": null,
+          "number": "2150"
+        },
+        {
+          "floor_id": null,
+          "number": "2152"
+        }
+      ],
+      "public_name": "エウレカART"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 102,
+      "model_id": "published:回胴式遊技機グランベルム",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2138"
+        }
+      ],
+      "public_name": "グランベルム"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 95,
+      "model_id": "published:パチスロ炎炎ノ消防隊",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2140"
+        }
+      ],
+      "public_name": "炎炎ノ消防隊"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 96,
+      "model_id": "published:パチスロoverlord絶対支配者光臨ii",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2141"
+        }
+      ],
+      "public_name": "オバロII"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 124,
+      "model_id": "published:バーサスリヴァイズ",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2143"
+        },
+        {
+          "floor_id": null,
+          "number": "2145"
+        },
+        {
+          "floor_id": null,
+          "number": "2149"
+        }
+      ],
+      "public_name": "バーサスリヴァイズ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 126,
+      "model_id": "published:新ハナビ",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2144"
+        },
+        {
+          "floor_id": null,
+          "number": "2148"
+        },
+        {
+          "floor_id": null,
+          "number": "2151"
+        }
+      ],
+      "public_name": "新ハナビ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 133,
+      "model_id": "published:クランキークレスト",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2146"
+        }
+      ],
+      "public_name": "クランキークレスト"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 125,
+      "model_id": "published:パチスロディスクアップ2",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2147"
+        }
+      ],
+      "public_name": "ディスクアップ2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 136,
+      "model_id": "published:パチスロハイパーラッシュ",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2153"
+        }
+      ],
+      "public_name": "ハイパーラッシュ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 97,
+      "model_id": "published:パチスロナイツ",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2154"
+        }
+      ],
+      "public_name": "ナイツ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2155"
+        },
+        {
+          "floor_id": null,
+          "number": "2156"
+        },
+        {
+          "floor_id": null,
+          "number": "2157"
+        }
+      ],
+      "public_name": "L転天"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 23,
+      "model_id": "fixed34:23",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2158"
+        },
+        {
+          "floor_id": null,
+          "number": "2159"
+        },
+        {
+          "floor_id": null,
+          "number": "2160"
+        }
+      ],
+      "public_name": "L青ブタ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2161"
+        },
+        {
+          "floor_id": null,
+          "number": "2162"
+        },
+        {
+          "floor_id": null,
+          "number": "2163"
+        },
+        {
+          "floor_id": null,
+          "number": "2164"
+        },
+        {
+          "floor_id": null,
+          "number": "2165"
+        },
+        {
+          "floor_id": null,
+          "number": "2166"
+        }
+      ],
+      "public_name": "スマスロ モンスターハンターライズ:サンブレイク"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 109,
+      "model_id": "published:ゴーゴージャグラー3",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2167"
+        },
+        {
+          "floor_id": null,
+          "number": "2168"
+        },
+        {
+          "floor_id": null,
+          "number": "2169"
+        },
+        {
+          "floor_id": null,
+          "number": "2170"
+        },
+        {
+          "floor_id": null,
+          "number": "2171"
+        },
+        {
+          "floor_id": null,
+          "number": "2172"
+        },
+        {
+          "floor_id": null,
+          "number": "2173"
+        },
+        {
+          "floor_id": null,
+          "number": "2174"
+        },
+        {
+          "floor_id": null,
+          "number": "2175"
+        },
+        {
+          "floor_id": null,
+          "number": "2176"
+        },
+        {
+          "floor_id": null,
+          "number": "2177"
+        },
+        {
+          "floor_id": null,
+          "number": "2178"
+        }
+      ],
+      "public_name": "ゴージャグ3"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 110,
+      "model_id": "published:ジャグラーガールズss",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2179"
+        },
+        {
+          "floor_id": null,
+          "number": "2180"
+        },
+        {
+          "floor_id": null,
+          "number": "2181"
+        },
+        {
+          "floor_id": null,
+          "number": "2182"
+        },
+        {
+          "floor_id": null,
+          "number": "2183"
+        }
+      ],
+      "public_name": "ジャグラーガールズ"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 114,
+      "model_id": "published:ネオアイムジャグラーex",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2184"
+        },
+        {
+          "floor_id": null,
+          "number": "2185"
+        },
+        {
+          "floor_id": null,
+          "number": "2186"
+        },
+        {
+          "floor_id": null,
+          "number": "2187"
+        },
+        {
+          "floor_id": null,
+          "number": "2188"
+        },
+        {
+          "floor_id": null,
+          "number": "2189"
+        },
+        {
+          "floor_id": null,
+          "number": "2190"
+        }
+      ],
+      "public_name": "ネオアイム"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 116,
+      "model_id": "published:ハッピージャグラーviii",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2191"
+        },
+        {
+          "floor_id": null,
+          "number": "2192"
+        },
+        {
+          "floor_id": null,
+          "number": "2193"
+        },
+        {
+          "floor_id": null,
+          "number": "2194"
+        },
+        {
+          "floor_id": null,
+          "number": "2195"
+        }
+      ],
+      "public_name": "ハッピーV III"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 117,
+      "model_id": "published:ファンキージャグラー2",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2196"
+        },
+        {
+          "floor_id": null,
+          "number": "2197"
+        },
+        {
+          "floor_id": null,
+          "number": "2198"
+        },
+        {
+          "floor_id": null,
+          "number": "2199"
+        },
+        {
+          "floor_id": null,
+          "number": "2200"
+        },
+        {
+          "floor_id": null,
+          "number": "2201"
+        },
+        {
+          "floor_id": null,
+          "number": "2202"
+        },
+        {
+          "floor_id": null,
+          "number": "2203"
+        },
+        {
+          "floor_id": null,
+          "number": "2204"
+        },
+        {
+          "floor_id": null,
+          "number": "2205"
+        }
+      ],
+      "public_name": "ファンキー2"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": 108,
+      "model_id": "published:ウルトラミラクルジャグラー",
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2206"
+        },
+        {
+          "floor_id": null,
+          "number": "2207"
+        },
+        {
+          "floor_id": null,
+          "number": "2208"
+        },
+        {
+          "floor_id": null,
+          "number": "2209"
+        }
+      ],
+      "public_name": "ウルトラミラクルジャグラー"
+    },
+    {
+      "floor_ids": [
+        "2F"
+      ],
+      "machine_index": null,
+      "model_id": null,
+      "numbers": [
+        {
+          "floor_id": null,
+          "number": "2210"
+        },
+        {
+          "floor_id": null,
+          "number": "2211"
+        },
+        {
+          "floor_id": null,
+          "number": "2212"
+        },
+        {
+          "floor_id": null,
+          "number": "2213"
+        },
+        {
+          "floor_id": null,
+          "number": "2214"
+        },
+        {
+          "floor_id": null,
+          "number": "2215"
+        },
+        {
+          "floor_id": null,
+          "number": "2216"
+        },
+        {
+          "floor_id": null,
+          "number": "2217"
+        },
+        {
+          "floor_id": null,
+          "number": "2218"
+        },
+        {
+          "floor_id": null,
+          "number": "2219"
+        },
+        {
+          "floor_id": null,
+          "number": "2220"
+        },
+        {
+          "floor_id": null,
+          "number": "2221"
+        }
+      ],
+      "public_name": "マイジャグラーVI"
+    }
+  ],
+  "number_count": 240,
+  "number_floor_verified": false,
+  "provider": "HALL_GUIDE",
+  "report_date": "2026-12-04",
+  "source_url": "https://slot-data.com/halls/495/results/2026-12-04",
+  "store_id": "kaleido_shinjuku"
+}
