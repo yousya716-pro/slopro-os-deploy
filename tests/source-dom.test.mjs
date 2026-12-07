@@ -39,14 +39,14 @@ test('full production rendering stack preserves merged hint meaning for every co
    assert.ok(grid.has(row),'row '+row);assert.equal(grid.get(row)[1].textContent,expected,'row '+row);
   }
   const condition=root.querySelector('tr[data-row="39"]');assert.ok(condition.classList.contains('source-condition-only'));assert.equal(condition.querySelector('.active-value'),null);assert.match(condition.textContent,/当該CZ間220G/);
-  const disclosure=condition.querySelector('details.source-condition-details');assert.ok(disclosure);assert.equal(disclosure.open,false);assert.equal(disclosure.querySelector('summary').textContent,'補足条件を表示');disclosure.open=true;assert.match(disclosure.textContent,/当該CZ間220G/);
+  assert.equal(condition.querySelector('details'),null);assert.ok(condition.querySelector('.source-condition-visible'));assert.match(condition.textContent,/当該CZ間220G/);
   const headings=[...root.querySelectorAll('h3,h4,h5')].filter(n=>n.textContent==='ヤメ時');assert.equal(headings.length,1);assert.ok(headings[0].parentElement.querySelector('[data-source-row="219"]'));
   assert.equal(root.querySelector('template.fr-source-provenance').content.querySelectorAll('[data-raw-row]').length,machine.source_details.rows.reduce((n,r)=>n+r.cells.filter(v=>v!==null).length,0));
   assert.equal(JSON.stringify(machine),before);
  }finally{close();}
 });
 
-test('repeated condition disclosures preserve skip boundaries and all literal cells without inventing AT results',()=>{
+test('always-visible condition rows preserve skip boundaries and all literal cells without inventing AT results',()=>{
  const {w,close}=renderer();try{
   const rows=[{row:1,cells:['▼AT間狙い'],section:'normal'},{row:2,cells:['当該CZ間','50貸50交換','46貸52交換'],section:'normal'}];
   for(let i=0;i<3;i++){
@@ -55,14 +55,14 @@ test('repeated condition disclosures preserve skip boundaries and all literal ce
    rows.push({row:rows.length+1,cells:['・当該CZ間12G','AT間不問','当該CZ間34G'],section:'normal'});
   }
   const before=JSON.stringify(rows),root=w.document.createElement('div');root.innerHTML=w.__SLOPRO_SOURCE_ROWS__.renderRows(rows);
-  const details=[...root.querySelectorAll('details')];assert.equal(details.length,3);assert.ok(details.every(d=>!d.open));
+  const details=[...root.querySelectorAll('.source-condition-visible')];assert.equal(details.length,3);assert.equal(root.querySelector('details'),null);
   assert.deepEqual([...root.querySelectorAll('.active-value')].map(c=>c.textContent),['234G〜','234G〜','234G〜']);
   for(const d of details){
    const tr=d.closest('tr');assert.equal(tr.previousElementSibling.querySelector('.active-value').textContent,'234G〜');
    assert.match(tr.previousElementSibling.previousElementSibling.textContent,/スルー/);
    assert.equal(tr.querySelector('.active-value'),null);
    for(const p of d.querySelectorAll('[data-source-row][data-source-col]'))assert.equal(p.textContent,rows.find(r=>r.row===Number(p.dataset.sourceRow)).cells[Number(p.dataset.sourceCol)]);
-   d.open=true;assert.match(d.textContent,/AT間不問/);
+   assert.match(d.textContent,/AT間不問/);
   }
   assert.equal(JSON.stringify(rows),before);
  }finally{close();}
