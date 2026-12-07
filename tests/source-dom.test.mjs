@@ -8,7 +8,7 @@ function renderer(){
  w.fetch=async()=>({ok:false});
  const NativeObserver=w.MutationObserver,observers=[];w.MutationObserver=class extends NativeObserver{constructor(callback){super(callback);observers.push(this);}};
  w.__SLOPRO_FOUR_STORE_MAPS__={mount:()=>{},home:()=>'',back:()=>false,reset:()=>{},clear:()=>{},selection:()=>null};
- for(const name of ['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','source-zero-memo-20261005.js','source-reference-single-20261011.js'])w.eval(read(name));
+ for(const name of ['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','owner-live-guidance-20261207.js','source-zero-memo-20261005.js','source-reference-single-20261011.js'])w.eval(read(name));
  return {dom,w,close:()=>{observers.forEach(o=>o.disconnect());dom.window.close();}};
 }
 function fixture(){
@@ -65,5 +65,16 @@ test('always-visible condition rows preserve skip boundaries and all literal cel
    assert.match(d.textContent,/AT間不問/);
   }
   assert.equal(JSON.stringify(rows),before);
+ }finally{close();}
+});
+
+test('owner live guidance remains primary through the map/detail memo rendering stack; old Sheet cannot escape its reference disclosure',()=>{
+ const {w,close}=renderer();try{
+  const machine={machine_index:2,model_id:'fixed34:2',source_details:{rows:[{row:1,cells:['通常'],section:'normal'},{row:2,cells:['旧条件987G〜'],section:'normal'},{row:3,cells:['朝イチ'],section:'morning'},{row:4,cells:['旧条件876G〜'],section:'morning'}]},owner_live_guidance:{schema:'FOX_OWNER_LIVE_GUIDANCE_V1',machine_index:2,model_id:'fixed34:2',approval_id:'synthetic',basis:'OWNER_PROVIDED_FOX_LIVE',sample_label:'合成検証',confirmed_on_jst:'2026-12-07',automatically_evaluable:false,sections:[{title:'通常',rows:[{condition:'合成状態',start:'123G〜',note:'条件を保持'}]}],conditions:['追加の判定条件'],notes:['狐の注記']}};
+  const root=w.document.createElement('div');root.innerHTML=w.__SLOPRO_ALL_TARGETS__.render(machine,w.__SLOPRO_ORIGINAL_SOURCE_REFERENCE__.render);
+  assert.ok(root.querySelector('.owner-live-guidance'));assert.match(root.querySelector('.owner-live-guidance').textContent,/123G〜/);assert.match(root.querySelector('.owner-live-badge').textContent,/合成検証/);
+  for(const n of [...root.querySelectorAll('td,p')].filter(n=>/旧条件/.test(n.textContent)))assert.ok(n.closest('details.owner-live-previous-sheet'),'old Sheet must remain historical');
+  assert.match(root.querySelector('.owner-live-guidance').textContent,/追加の判定条件/);assert.match(root.querySelector('.owner-live-guidance').textContent,/狐の注記/);
+  const html=read('index.html');assert.ok(html.indexOf('all-targets-sheet-priority-20261004.js')<html.indexOf('owner-live-guidance-20261207.js'));assert.ok(html.indexOf('owner-live-guidance-20261207.js')<html.indexOf('source-reference-single-20261011.js'));assert.ok(read('sw.js').includes('./owner-live-guidance-20261207.js?v=125'));
  }finally{close();}
 });
