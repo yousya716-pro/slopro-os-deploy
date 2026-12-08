@@ -17,7 +17,7 @@ def parse_inventory(raw,source,now):
  if not date:raise ValueError('PROVIDER_PUBLISHED_DATE_UNVERIFIED')
  published=dt.date(*map(int,date.groups()))
  if not dt.date(2020,1,1)<=published<=now.astimezone(JST).date():raise ValueError('PROVIDER_PUBLISHED_DATE_UNVERIFIED')
- items=soup.select('li._pw-machine-item-slot')
+ items=[n for n in soup.select('li._pw-machine-item-slot')if n.get_text(strip=True)or n.find(['a','img'])]
  if not 1<=len(items)<=600:raise ValueError('PROVIDER_TABLE_STRUCTURE_UNVERIFIED')
  header=re.compile(r'^[【\[]\s*([^】\]]+)[】\]]\s*(スロ|パチ)\s*$')
  current=None;rows=[];rates={};seen=0
@@ -29,6 +29,7 @@ def parse_inventory(raw,source,now):
     match=header.fullmatch(value)
     if match:current=(re.sub(r'\s','',match[1]),match[2])
   if node.name!='li'or '_pw-machine-item-slot'not in node.get('class',[]):continue
+  if not node.get_text(strip=True)and not node.find(['a','img']):continue
   if 'js-hallKisyuList-item'not in node.get('class',[])or not current or current[1]!='スロ':raise ValueError('PROVIDER_RATE_SCOPE_UNVERIFIED')
   links=node.find_all('a',href=re.compile(r'machine/database/'))
   if len(links)!=1:raise ValueError('PROVIDER_TABLE_STRUCTURE_UNVERIFIED')
