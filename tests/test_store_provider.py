@@ -1,6 +1,7 @@
-import contextlib,datetime as dt,importlib.util,io,pathlib,unittest,urllib.error
+import contextlib,datetime as dt,importlib.util,io,pathlib,sys,unittest,urllib.error
 from unittest.mock import patch
 p=pathlib.Path(__file__).parents[1]/'scripts/check-installation-provider.py'
+sys.path.insert(0,str(p.parent))
 spec=importlib.util.spec_from_file_location('provider_check',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class ProviderTests(unittest.TestCase):
  def setUp(self):self.now=dt.datetime(2026,12,8,tzinfo=dt.timezone.utc);self.source={'store_id':'kaleido_shinjuku','url':'https://www.p-world.co.jp/tokyo/kaleido.htm'}
