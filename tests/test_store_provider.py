@@ -38,4 +38,28 @@ class ProviderTests(unittest.TestCase):
  def test_vendor_extension_marker_is_retained_without_corrupting_valid_machine_text(self):
   raw='<title>合成店舗</title><h3>1000円/46枚</h3><li><a href="/machine/database/123.html">合成機種</a>10台</li>'.encode('euc_jp')+b'\xff'
   value=m.page_observation(raw);self.assertGreater(value['decode_replacements'],0);self.assertEqual(value['machine_rows'][0]['name'],'合成機種')
+ def test_fallback_skips_only_a_complete_same_jst_day_attempt(self):
+  now=dt.datetime(2026,12,8,23,10,tzinfo=dt.timezone.utc)
+  sources=[{'store_id':'a'},{'store_id':'b'}]
+  old={'schema':m.SCHEMA,'checked_at_utc':'2026-12-08T22:40:00+00:00','stores':[{'store_id':'a','status':'INVENTORY_SNAPSHOT_VERIFIED'},{'store_id':'b','status':'PROVIDER_HELD'}]}
+  self.assertTrue(m.completed_today(old,sources,now))
+  # Yesterday's HTTP 200 is never evidence of today's acquisition.
+  self.assertFalse(m.completed_today({**old,'checked_at_utc':'2026-12-08T06:27:03+00:00'},sources,now))
+  self.assertFalse(m.completed_today({**old,'stores':old['stores'][:1]},sources,now))
+  self.assertFalse(m.completed_today({**old,'checked_at_utc':'2026-12-09T22:40:00+00:00'},sources,now))
+  self.assertFalse(m.completed_today({**old,'checked_at_utc':'2026-12-08T22:40:00'},sources,now))
+ def test_scheduled_fallback_does_not_probe_or_rewrite_today_even_when_held(self):
+  import base64,json
+  sources=json.loads(p.with_name('store-installation-sources.json').read_text())['stores']
+  now=dt.datetime.now(m.UTC)
+  old={'schema':m.SCHEMA,'checked_at_utc':now.isoformat(),'stores':[{'store_id':s['store_id'],'status':'PROVIDER_HELD'}for s in sources]}
+  calls=[]
+  def api(path='',body=None):
+   calls.append((path,body))
+   return {'id':1368731652,'private':False}if not path else {'content':base64.b64encode(json.dumps(old).encode()).decode()}
+  output=io.StringIO()
+  with patch.dict(m.os.environ,{'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'schedule'}),patch.object(m,'api',side_effect=api),patch.object(m,'observe')as observe,contextlib.redirect_stdout(output):m.main()
+  observe.assert_not_called();self.assertTrue(all(body is None for _,body in calls))
+  self.assertEqual(json.loads(output.getvalue())['status'],'ALREADY_CHECKED_TODAY')
+  self.assertFalse(json.loads(output.getvalue())['new_acquisition_success'])
 if __name__=='__main__':unittest.main()

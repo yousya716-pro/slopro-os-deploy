@@ -6,6 +6,16 @@ from pworld_inventory import parse_inventory,decode_page
 REPO='yousya716-pro/slopro-os-deploy';PATH='store-installation-health-current.json'
 SNAPSHOT_PATH='store-installations-current.json';SNAPSHOT_SCHEMA='SLOPRO_STORE_INSTALLATIONS_CURRENT_V1'
 SCHEMA='SLOPRO_INSTALLATION_PROVIDER_HEALTH_V1';UTC=dt.timezone.utc
+JST=dt.timezone(dt.timedelta(hours=9))
+def completed_today(document,sources,now):
+ """The fallback must neither fetch twice nor turn a held result into success."""
+ try:
+  if document.get('schema')!=SCHEMA:return False
+  checked=dt.datetime.fromisoformat(document['checked_at_utc'])
+  if checked.tzinfo is None or checked>now or checked.astimezone(JST).date()!=now.astimezone(JST).date():return False
+  rows=document['stores']
+  return len(rows)==len(sources) and {r['store_id']for r in rows}=={s['store_id']for s in sources} and all(r.get('status')not in {None,'READING'} for r in rows)
+ except (KeyError,TypeError,ValueError):return False
 def page_observation(raw):
  text,encoding=decode_page(raw)
  soup=BeautifulSoup(text,'html.parser');rows=[]
@@ -69,9 +79,11 @@ def main(diagnostic=False):
  if old.get('schema')!=SCHEMA:raise ValueError('HEALTH_STATE_UNVERIFIED')
  sources=json.loads(Path(__file__).with_name('store-installation-sources.json').read_text());assert sources['schema']=='SLOPRO_INSTALLATION_PROVIDER_SOURCES_V1'
  now=dt.datetime.now(UTC);rows=[]
+ if not diagnostic and os.environ.get('GITHUB_EVENT_NAME')in {'schedule','push'} and completed_today(old,sources['stores'],now):
+  print(json.dumps({'schema':SCHEMA,'status':'ALREADY_CHECKED_TODAY','previous_checked_at_utc':old['checked_at_utc'],'provider_fetches':0,'installation_updates':0,'new_acquisition_success':False}));return
  for source in sources['stores']:
   rows.append(observe(source,next((r for r in old['stores']if r['store_id']==source['store_id']),{}),now));time.sleep(4)
- value={'schema':SCHEMA,'checked_at_utc':now.isoformat(),'stores':rows,'installation_updates':0,'last_good_installations_changed':False}
+ value={'schema':SCHEMA,'checked_at_utc':now.isoformat(),'stores':rows,'installation_updates':0,'last_good_installations_changed':False,'execution':{'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'event':os.environ.get('GITHUB_EVENT_NAME'),'schedule':os.environ.get('PROVIDER_SCHEDULE')}}
  if diagnostic:
   for row in rows:
    o=row.get('page_observation',{});chosen=[r for r in o.get('machine_rows',[])if any(s in r['name']for s in ['サンブレイク','魔法少女に','パリピ','とんでも'])]

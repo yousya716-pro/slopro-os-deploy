@@ -1,0 +1,15 @@
+{
+  "description": "Frozen owner reviewed placement cases. Current feeds are checked independently and are allowed to change daily.",
+  "repository": "yousya716-pro/slopro-os-deploy",
+  "commit": "3bec52b4bdadebd73f587de453666bab11d2d6bc",
+  "files": [
+    {
+      "file": "reviewed-20261206-other-store-number-floors-current.json",
+      "sha256": "5fd1807bf9681de3f5deee368abde0ac192320ef881629f9e4e1a57248687b7f"
+    },
+    {
+      "file": "reviewed-20261206-vegas-number-floor-current.json",
+      "sha256": "a6c0bde2430fa9c396ce5baf1a4ad1b42798edcfc1c31f156de6630c7fd36683"
+    }
+  ]
+}
