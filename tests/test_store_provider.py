@@ -1,4 +1,4 @@
-import datetime as dt,importlib.util,pathlib,unittest,urllib.error
+import contextlib,datetime as dt,importlib.util,io,pathlib,unittest,urllib.error
 from unittest.mock import patch
 p=pathlib.Path(__file__).parents[1]/'scripts/check-installation-provider.py'
 spec=importlib.util.spec_from_file_location('provider_check',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -27,4 +27,14 @@ class ProviderTests(unittest.TestCase):
  def test_euc_jp_names_rate_headings_and_single_model_container_remain_readable(self):
   html='<title>合成店舗</title><h3>パチスロ【1000円/46枚】</h3><ul><li><a href="/machine/database/123.html">合成機種</a><span>10台</span></li></ul>最終更新日＜2026/12/08＞'
   value=m.page_observation(html.encode('euc_jp'));self.assertEqual(value['encoding'],'euc_jp');self.assertEqual(value['machine_rows'][0]['name'],'合成機種');self.assertIn('46枚',value['machine_rows'][0]['preceding_heading']);self.assertEqual(value['observed_page_date'],'2026-12-08');self.assertEqual(value['machine_rows'][0]['containers'][0]['machine_links'],1)
+ def test_diagnostic_mode_has_no_metadata_or_inventory_write(self):
+  calls=[]
+  def api(path='',body=None):
+   calls.append(body);return {'id':1368731652,'private':False}if not path else None
+  def observation(source,old,now):return {'store_id':source['store_id'],'status':'SYNTHETIC','http_status':200}
+  with patch.dict(m.os.environ,{'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/synthetic-test'}),patch.object(m,'api',side_effect=api),patch.object(m,'observe',side_effect=observation),patch.object(m.time,'sleep'),contextlib.redirect_stdout(io.StringIO()):m.main(True)
+  self.assertTrue(calls);self.assertTrue(all(body is None for body in calls))
+ def test_vendor_extension_marker_is_retained_without_corrupting_valid_machine_text(self):
+  raw='<title>合成店舗</title><h3>1000円/46枚</h3><li><a href="/machine/database/123.html">合成機種</a>10台</li>'.encode('euc_jp')+b'\xff'
+  value=m.page_observation(raw);self.assertGreater(value['decode_replacements'],0);self.assertEqual(value['machine_rows'][0]['name'],'合成機種')
 if __name__=='__main__':unittest.main()
