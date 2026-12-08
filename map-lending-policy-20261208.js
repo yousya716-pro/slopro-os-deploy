@@ -24,7 +24,7 @@
    let storeRemoved=0;const removedByModel=new Map();
    for(const floor of store.floors){
     const rows=floor.runtime_numbers??floor.seats??[],removed=rows.filter(row=>{
-     const ownerLowRate=store.store_id==='seibu_shinjuku'&&floor.floor_id==='4F'&&row.machine_number==='4075'&&row.machine_index===104291438;
+     const ownerLowRate=!store.daily_installation&&store.store_id==='seibu_shinjuku'&&floor.floor_id==='4F'&&row.machine_number==='4075'&&row.machine_index===104291438;
      return ownerLowRate||!eligible(row,floor);
     });
     if(!removed.length)continue;
@@ -46,6 +46,6 @@
   }
   return out;
  }
- const explanation=(store,floor)=>'表示区分：1000円／46枚のみ。6.25円貸し等は対象外'+((floor?.rate_excluded_count??store?.rate_excluded_count)?'（確認済み'+(floor?.rate_excluded_count??store.rate_excluded_count)+'台を非表示）':'')+'。'+(store?.installation_provider_health?store.installation_provider_health.http_status===403?' 設置の自動取得は提供元403のため保留。前回の確認済み配置を表示しています。':store.installation_provider_health.status==='REACHABLE_PARSER_VALIDATION_REQUIRED'?' 提供元への到達確認済み。最新の設置表・階・区分は検証待ちです。':' 設置の自動取得は未確認のため前回配置を保持しています。':'');
+ const explanation=(store,floor)=>'表示区分：1000円／46枚のみ。6.25円貸し等は対象外'+((floor?.rate_excluded_count??store?.rate_excluded_count)?'（確認済み'+(floor?.rate_excluded_count??store.rate_excluded_count)+'台を非表示）':'')+'。'+(store?.daily_installation?'':store?.installation_provider_health?store.installation_provider_health.http_status===403?' 設置の自動取得は提供元403のため保留。前回の確認済み配置を表示しています。':store.installation_provider_health.status==='REACHABLE_PARSER_VALIDATION_REQUIRED'?' 提供元への到達確認済み。最新の設置表・階・区分は検証待ちです。':' 設置の自動取得は未確認のため前回配置を保持しています。':'');
  globalThis.__SLOPRO_MAP_RATE_POLICY__=Object.freeze({apply,eligible,explanation,loadHealth});
 })();

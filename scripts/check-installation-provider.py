@@ -1,15 +1,13 @@
 """Daily bounded access observation. No unvalidated installation is published."""
-import base64,datetime as dt,hashlib,json,os,re,subprocess,time,unicodedata,urllib.request,urllib.error
+import base64,datetime as dt,hashlib,json,os,re,subprocess,sys,time,unicodedata,urllib.request,urllib.error
 from pathlib import Path
 from bs4 import BeautifulSoup
+from pworld_inventory import parse_inventory,decode_page
 REPO='yousya716-pro/slopro-os-deploy';PATH='store-installation-health-current.json'
+SNAPSHOT_PATH='store-installations-current.json';SNAPSHOT_SCHEMA='SLOPRO_STORE_INSTALLATIONS_CURRENT_V1'
 SCHEMA='SLOPRO_INSTALLATION_PROVIDER_HEALTH_V1';UTC=dt.timezone.utc
 def page_observation(raw):
- text=None;encoding=None
- for codec in ['utf-8','euc_jp','cp932']:
-  try:text=raw.decode(codec);encoding=codec;break
-  except UnicodeDecodeError:continue
- if text is None:raise ValueError('PROVIDER_ENCODING_UNVERIFIED')
+ text,encoding=decode_page(raw)
  soup=BeautifulSoup(text,'html.parser');rows=[]
  rate=re.compile(r'(?:1,000|1000)\s*円\s*[/／]\s*[0-9]+\s*(?:枚|玉)')
  for a in soup.find_all('a',href=re.compile(r'machine/database/'))[:600]:
@@ -21,7 +19,7 @@ def page_observation(raw):
  for a in soup.find_all('a',href=True):
   if '西武' in a.get_text()and re.fullmatch(r'https://www\.p-world\.co\.jp/tokyo/[a-z0-9-]+\.htm',a['href']):related.append({'name':a.get_text(' ',strip=True)[:100],'url':a['href']})
  normalized=unicodedata.normalize('NFKC',soup.get_text(' ',strip=True));date=re.search(r'最終更新日.{0,40}?(20\d\d)[/年](\d{1,2})[/月](\d{1,2})',normalized,re.S)
- return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':encoding,'machine_anchor_count':len(rows),'machine_rows':rows,'related_store_links':related,'observed_page_date':dt.date(*map(int,date.groups())).isoformat()if date else None}
+ return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':encoding,'decode_replacements':text.count('\ufffd'),'machine_anchor_count':len(rows),'machine_rows':rows,'slot_structure_anomalies':[{'text':n.get_text(' ',strip=True)[:180],'class':n.get('class',[]),'links':[a.get('href')for a in n.find_all('a')][:3]}for n in soup.select('li._pw-machine-item-slot')if len(n.find_all('a',href=re.compile(r'machine/database/')))!=1 or 'js-hallKisyuList-item'not in n.get('class',[])][:5],'related_store_links':related,'observed_page_date':dt.date(*map(int,date.groups())).isoformat()if date else None}
 def api(path='',body=None):
  cmd=['gh','api','repos/'+REPO+('/'+path if path else '')]
  if body is not None:cmd+=['--method','PUT','--input','-']
@@ -43,16 +41,29 @@ def observe(source,previous,now):
    if len(raw)>2000000:raise ValueError('PROVIDER_RESPONSE_TOO_LARGE')
    row.update(http_status=r.status,status='REACHABLE_PARSER_VALIDATION_REQUIRED')
    row['page_observation']=page_observation(raw)
+   try:row['inventory_candidate']=parse_inventory(raw,source,now)
+   except ValueError as error:row['inventory_reason']=str(error)if re.fullmatch('[A-Z_]{1,80}',str(error))else'PROVIDER_TABLE_UNVERIFIED'
    # Reachability/date alone never proves a complete rate/floor inventory.
    text=raw.decode('utf-8',errors='replace');m=re.search(r'最終更新日.{0,40}?(20\d\d)[/年](\d{1,2})[/月](\d{1,2})',text,re.S)
    if m:row['observed_page_date']=dt.date(*map(int,m.groups())).isoformat()
  except urllib.error.HTTPError as e:
   row.update(http_status=e.code,status='PROVIDER_HELD'if e.code in {401,403,429}else'PROVIDER_HTTP_UNVERIFIED')
   if e.code in {401,403,429}:row['retry_after_utc']=(now+dt.timedelta(hours=24)).isoformat()
- except Exception:row['status']='PROVIDER_CONNECTION_OR_FORMAT_UNVERIFIED'
+ except Exception as e:
+  row['status']='PROVIDER_CONNECTION_OR_FORMAT_UNVERIFIED';row['reason']=str(e)if str(e)in {'PROVIDER_ENCODING_UNVERIFIED','PROVIDER_RESPONSE_TOO_LARGE','PROVIDER_REDIRECT_UNVERIFIED'}else'PROVIDER_RESPONSE_FORMAT_UNVERIFIED'
  return row
-def main():
- if os.environ.get('GITHUB_REPOSITORY')!=REPO or os.environ.get('GITHUB_REF')!='refs/heads/main':raise ValueError('REPOSITORY_SCOPE_UNVERIFIED')
+def save_document(path,value,prior):
+ if path not in {PATH,SNAPSHOT_PATH}:raise ValueError('PUBLICATION_SCOPE_UNVERIFIED')
+ raw=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode();body={'branch':'main','message':'Save and verify dated public installation observations','content':base64.b64encode(raw).decode()}
+ if prior:body['sha']=prior['sha']
+ api('contents/'+path,body)
+ for attempt in range(3):
+  saved=api('contents/'+path+'?ref=main')
+  if saved and base64.b64decode(saved['content'])==raw:return
+  if attempt==2:raise ValueError('PUBLICATION_READBACK_UNVERIFIED')
+  time.sleep(1)
+def main(diagnostic=False):
+ if os.environ.get('GITHUB_REPOSITORY')!=REPO or not diagnostic and os.environ.get('GITHUB_REF')!='refs/heads/main':raise ValueError('REPOSITORY_SCOPE_UNVERIFIED')
  repo=api();assert repo['id']==1368731652 and repo['private']is False
  prior=api('contents/'+PATH+'?ref=main');old=json.loads(base64.b64decode(prior['content']))if prior else {'schema':SCHEMA,'stores':[]}
  if old.get('schema')!=SCHEMA:raise ValueError('HEALTH_STATE_UNVERIFIED')
@@ -61,15 +72,27 @@ def main():
  for source in sources['stores']:
   rows.append(observe(source,next((r for r in old['stores']if r['store_id']==source['store_id']),{}),now));time.sleep(4)
  value={'schema':SCHEMA,'checked_at_utc':now.isoformat(),'stores':rows,'installation_updates':0,'last_good_installations_changed':False}
- raw=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode();body={'branch':'main','message':'Record daily installation provider availability; preserve verified placement','content':base64.b64encode(raw).decode()}
- if prior:body['sha']=prior['sha']
- api('contents/'+PATH,body)
- for attempt in range(3):
-  saved=api('contents/'+PATH+'?ref=main')
-  if saved and base64.b64decode(saved['content'])==raw:break
-  if attempt==2:raise ValueError('HEALTH_READBACK_UNVERIFIED')
-  time.sleep(1)
- print(json.dumps({'schema':SCHEMA,'health_readback_verified':True,'installation_updates':0,'stores':[{'store_id':r['store_id'],'status':r['status'],'http_status':r['http_status']}for r in rows]}))
+ if diagnostic:
+  for row in rows:
+   o=row.get('page_observation',{});chosen=[r for r in o.get('machine_rows',[])if any(s in r['name']for s in ['サンブレイク','魔法少女に','パリピ','とんでも'])]
+   candidate=row.get('inventory_candidate');summary={k:candidate[k]for k in ['provider_published_on','model_row_count','installed_total','all_slot_rate_totals','basic_slot_total']}if candidate else None
+   print(json.dumps({'schema':'P_WORLD_READONLY_DIAGNOSTIC_V1','store_id':row['store_id'],'status':row['status'],'reason':row.get('reason'),'inventory_reason':row.get('inventory_reason'),'inventory_summary':summary,'inventory_candidate':candidate,'observation':{**o,'machine_rows':o.get('machine_rows',[])[:1]+chosen}},ensure_ascii=False))
+  return
+ snapshot_file=api('contents/'+SNAPSHOT_PATH+'?ref=main');snapshot=json.loads(base64.b64decode(snapshot_file['content']))if snapshot_file else {'schema':SNAPSHOT_SCHEMA,'scope':'46_ONLY','stores':[]}
+ if snapshot.get('schema')!=SNAPSHOT_SCHEMA or snapshot.get('scope')!='46_ONLY':raise ValueError('SNAPSHOT_STATE_UNVERIFIED')
+ kept={s['store_id']:s for s in snapshot['stores']};adopted=[];changed=0
+ for row in rows:
+  candidate=row.pop('inventory_candidate',None)
+  if candidate:
+   previous=kept.get(row['store_id'])
+   if previous and candidate['provider_published_on']<previous['provider_published_on']:row['status']='PROVIDER_DATE_ROLLBACK';continue
+   if not previous or previous['table_signature_sha256']!=candidate['table_signature_sha256']:changed+=1
+   kept[row['store_id']]=candidate;adopted.append(row['store_id']);row['status']='INVENTORY_SNAPSHOT_VERIFIED'
+  if 'page_observation'in row:row['page_observation']={k:v for k,v in row['page_observation'].items()if k not in {'machine_rows','related_store_links'}}
+ if adopted:
+  snapshot.update(checked_at_utc=now.isoformat(),stores=[kept[s['store_id']]for s in sources['stores']if s['store_id']in kept]);save_document(SNAPSHOT_PATH,snapshot,snapshot_file)
+ value.update(installation_updates=changed,last_good_installations_changed=bool(changed),snapshot_readback_verified=bool(adopted));save_document(PATH,value,prior)
+ print(json.dumps({'schema':SCHEMA,'health_readback_verified':True,'snapshot_readback_verified':bool(adopted),'installation_updates':changed,'verified_stores':adopted,'stores':[{'store_id':r['store_id'],'status':r['status'],'http_status':r['http_status']}for r in rows]}))
 if __name__=='__main__':
- try:main()
+ try:main(diagnostic=sys.argv[1:]==['--diagnostic'])
  except Exception:print(json.dumps({'schema':SCHEMA,'status':'HEALTH_OBSERVATION_UNVERIFIED','installation_updates':0}));raise SystemExit(2)

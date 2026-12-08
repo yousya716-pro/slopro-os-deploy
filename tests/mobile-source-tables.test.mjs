@@ -34,5 +34,5 @@ test('legacy fallback is not presented as current Source; verified offline data 
 });
 test('readability assets load after Source transforms, before app, and share the new service-worker shell',()=>{
  const html=read('index.html'),sw=read('sw.js');assert.ok(html.indexOf('source-reference-single-20261011.js')<html.indexOf('source-table-readability-20261206.js?v=123'));assert.ok(html.indexOf('source-table-readability-20261206.js?v=123')<html.indexOf('app-sheet-priority-20261004.js'));
- for(const a of ['source-table-readability-20261206.js?v=123','source-table-readability-20261206.css?v=124'])assert.ok(html.includes(a)&&sw.includes(a));assert.ok(sw.includes('slopro-public-shell-v126-store-map-status-cache-rate'));
+ for(const a of ['source-table-readability-20261206.js?v=123','source-table-readability-20261206.css?v=124'])assert.ok(html.includes(a)&&sw.includes(a));assert.ok(sw.includes('slopro-public-shell-v127-store-map-daily-inventory'));
 });
