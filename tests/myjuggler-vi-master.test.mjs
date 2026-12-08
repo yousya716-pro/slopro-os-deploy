@@ -1,10 +1,11 @@
+// Historical owner-identification cases use fixed evidence, independent of daily current feeds.
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
 const read=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8');
 const box=vm.createContext({Intl,Date,Map,Set,structuredClone});box.window=box;
 vm.runInContext(read('installation-model-bindings-20261203.js'),box);vm.runInContext(read('all-targets-sheet-priority-20261004.js'),box);
 const binding=box.__SLOPRO_INSTALLATION_BINDINGS__,vi=binding.approved.find(b=>b.machine_index===154);
 const model=b=>({machine_index:b.machine_index,model_id:b.model_id,machine_name:b.canonical_name,target_status:'TARGET_STATUS_UNKNOWN',go_ready:false,field_validated:false,research_only:true,profiles:{eq:[],non_eq:[]}});
-const feeds=()=>[...JSON.parse(read('other-store-number-floors-current.json')).stores,JSON.parse(read('vegas-number-floor-current.json'))];
+const feeds=()=>[...JSON.parse(read('tests/fixtures/reviewed-20261206-other-store-number-floors-current.json')).stores,JSON.parse(read('tests/fixtures/reviewed-20261206-vegas-number-floor-current.json'))];
 const roster=()=>[...new Map([...feeds().flatMap(s=>s.models.filter(m=>m.machine_index!==null).map(m=>({machine_index:m.machine_index,model_id:m.model_id,machine_name:m.public_name}))),...binding.approved.map(model),...binding.scopedApprovals.map(b=>model({...b,canonical_name:b.canonical_name}))].map(m=>[m.machine_index,m])).values()];
 test('VI connects exactly 97 numbered seats across four stores without changing V or installation evidence',()=>{
  assert.equal(vi.model_id,'published:マイジャグラーvi');

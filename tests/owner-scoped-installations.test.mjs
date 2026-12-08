@@ -1,6 +1,7 @@
+// Historical owner-identification cases use fixed evidence, independent of daily current feeds.
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import{readFileSync}from'node:fs';
 const read=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8'),ctx=vm.createContext({Intl,Date,Map,Set,structuredClone});vm.runInContext(read('installation-model-bindings-20261203.js'),ctx);
-const rules=ctx.__SLOPRO_INSTALLATION_BINDINGS__,other=JSON.parse(read('other-store-number-floors-current.json')),vegas=JSON.parse(read('vegas-number-floor-current.json'));
+const rules=ctx.__SLOPRO_INSTALLATION_BINDINGS__,other=JSON.parse(read('tests/fixtures/reviewed-20261206-other-store-number-floors-current.json')),vegas=JSON.parse(read('tests/fixtures/reviewed-20261206-vegas-number-floor-current.json'));
 const stores=[...other.stores,vegas],roster=[...new Map([...stores.flatMap(s=>s.models.filter(m=>m.machine_index!==null)),...rules.approved,...rules.scopedApprovals].map(m=>[m.machine_index,m])).values()];
 const feed=s=>s.store_id==='shinjuku_southeast'?s:{schema:'SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1',stores:[s]},resolve=(s,models=roster)=>{const r=rules.resolveFeed(feed(s),models);return r.stores?.[0]??r;};
 test('the six owner-identified rows bind all remaining25 seats without changing original labels or numbers',()=>{

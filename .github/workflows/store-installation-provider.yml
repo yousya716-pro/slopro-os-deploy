@@ -1,7 +1,8 @@
 name: 店舗設置情報の取得経路を日次確認
 on:
   schedule:
-    - cron: '40 22 * * *' # 07:40 JST; no change to Fox/number/image/SAP schedules.
+    - cron: '40 22 * * 0-6' # 07:40 JST. Re-register the daily schedule.
+    - cron: '10 23 * * 0-6' # 08:10 JST fallback; same-day completed attempts are skipped.
   workflow_dispatch:
     inputs:
       diagnostic_only:
@@ -15,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   observe:
-    if: github.repository == 'yousya716-pro/slopro-os-deploy' && github.ref == 'refs/heads/main' && inputs.diagnostic_only != true
+    if: github.repository == 'yousya716-pro/slopro-os-deploy' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.diagnostic_only != true)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -27,6 +28,7 @@ jobs:
       - name: 提供元の状態を読戻し保存（取得不能時は前回配置を保持）
         env:
           GH_TOKEN: ${{ github.token }}
+          PROVIDER_SCHEDULE: ${{ github.event.schedule }}
         run: |
           python3 -c 'import bs4' || python3 -m pip install beautifulsoup4==4.15.0
           python3 scripts/check-installation-provider.py

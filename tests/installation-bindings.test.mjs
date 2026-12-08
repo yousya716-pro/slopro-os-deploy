@@ -1,3 +1,4 @@
+// Historical owner-identification cases use fixed evidence, independent of daily current feeds.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -43,7 +44,7 @@ test('integration loads before the floor renderer and both URLs are cached with 
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={validateOther:G,validateVegas:J,applyOther:Re,applyVegas:be,renderFloor:(payload,machines,store,floor)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M(store,floor);}};window.__SLOPRO_FOUR_STORE_MAPS__=');
 try{vm.runInContext(source,box);}catch(error){if(!box.integration)throw error;}
 test('actual frontend validators allow only approved large IDs and rendering joins preserve floor and number evidence',()=>{
- const other=JSON.parse(read('other-store-number-floors-current.json')),vegas=JSON.parse(read('vegas-number-floor-current.json'));
+ const other=JSON.parse(read('tests/fixtures/reviewed-20261206-other-store-number-floors-current.json')),vegas=JSON.parse(read('tests/fixtures/reviewed-20261206-vegas-number-floor-current.json'));
  box.integration.validateOther(other);box.integration.validateVegas(vegas);
  const existing=other.stores.concat([vegas]).flatMap(s=>s.models).filter(m=>m.machine_index!==null);
  const models=[...new Map(existing.map(m=>[m.machine_index,{machine_index:m.machine_index,model_id:m.model_id,machine_name:m.public_name}])).values(),...roster.filter(r=>!existing.some(m=>m.machine_index===r.machine_index))];
