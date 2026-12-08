@@ -1,0 +1,55 @@
+"""Daily bounded access observation. No unvalidated installation is published."""
+import base64,datetime as dt,hashlib,json,os,re,subprocess,time,urllib.request,urllib.error
+from pathlib import Path
+REPO='yousya716-pro/slopro-os-deploy';PATH='store-installation-health-current.json'
+SCHEMA='SLOPRO_INSTALLATION_PROVIDER_HEALTH_V1';UTC=dt.timezone.utc
+def api(path='',body=None):
+ cmd=['gh','api','repos/'+REPO+('/'+path if path else '')]
+ if body is not None:cmd+=['--method','PUT','--input','-']
+ r=subprocess.run(cmd,input=json.dumps(body).encode()if body is not None else None,capture_output=True,timeout=45)
+ if r.returncode:
+  if body is None and b'HTTP 404'in r.stderr:return None
+  raise ValueError('HEALTH_CAS_OR_CONNECTION_UNVERIFIED')
+ return json.loads(r.stdout)
+class Redirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args):raise ValueError('PROVIDER_REDIRECT_UNVERIFIED')
+def observe(source,previous,now):
+ row={'store_id':source['store_id'],'source_url':source['url'],'status':'SOURCE_URL_UNCONFIRMED','checked_at_utc':now.isoformat(),'retry_after_utc':None,'http_status':None,'installation_updates':0}
+ if not source['url']:return row
+ if not re.fullmatch(r'https://www\.p-world\.co\.jp/tokyo/[a-z0-9-]+\.htm',source['url']):raise ValueError('PROVIDER_SCOPE_UNVERIFIED')
+ if previous.get('retry_after_utc')and dt.datetime.fromisoformat(previous['retry_after_utc'])>now:return {**previous,'status':'PROVIDER_COOLDOWN','installation_updates':0}
+ try:
+  with urllib.request.build_opener(Redirect()).open(urllib.request.Request(source['url'],headers={'User-Agent':'Mozilla/5.0'}),timeout=20)as r:
+   raw=r.read(2000001)
+   if len(raw)>2000000:raise ValueError('PROVIDER_RESPONSE_TOO_LARGE')
+   row.update(http_status=r.status,status='REACHABLE_PARSER_VALIDATION_REQUIRED')
+   # Reachability/date alone never proves a complete rate/floor inventory.
+   text=raw.decode('utf-8',errors='replace');m=re.search(r'最終更新日.{0,40}?(20\d\d)[/年](\d{1,2})[/月](\d{1,2})',text,re.S)
+   if m:row['observed_page_date']=dt.date(*map(int,m.groups())).isoformat()
+ except urllib.error.HTTPError as e:
+  row.update(http_status=e.code,status='PROVIDER_HELD'if e.code in {401,403,429}else'PROVIDER_HTTP_UNVERIFIED')
+  if e.code in {401,403,429}:row['retry_after_utc']=(now+dt.timedelta(hours=24)).isoformat()
+ except Exception:row['status']='PROVIDER_CONNECTION_OR_FORMAT_UNVERIFIED'
+ return row
+def main():
+ if os.environ.get('GITHUB_REPOSITORY')!=REPO or os.environ.get('GITHUB_REF')!='refs/heads/main':raise ValueError('REPOSITORY_SCOPE_UNVERIFIED')
+ repo=api();assert repo['id']==1368731652 and repo['private']is False
+ prior=api('contents/'+PATH+'?ref=main');old=json.loads(base64.b64decode(prior['content']))if prior else {'schema':SCHEMA,'stores':[]}
+ if old.get('schema')!=SCHEMA:raise ValueError('HEALTH_STATE_UNVERIFIED')
+ sources=json.loads(Path(__file__).with_name('store-installation-sources.json').read_text());assert sources['schema']=='SLOPRO_INSTALLATION_PROVIDER_SOURCES_V1'
+ now=dt.datetime.now(UTC);rows=[]
+ for source in sources['stores']:
+  rows.append(observe(source,next((r for r in old['stores']if r['store_id']==source['store_id']),{}),now));time.sleep(4)
+ value={'schema':SCHEMA,'checked_at_utc':now.isoformat(),'stores':rows,'installation_updates':0,'last_good_installations_changed':False}
+ raw=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode();body={'branch':'main','message':'Record daily installation provider availability; preserve verified placement','content':base64.b64encode(raw).decode()}
+ if prior:body['sha']=prior['sha']
+ api('contents/'+PATH,body)
+ for attempt in range(3):
+  saved=api('contents/'+PATH+'?ref=main')
+  if saved and base64.b64decode(saved['content'])==raw:break
+  if attempt==2:raise ValueError('HEALTH_READBACK_UNVERIFIED')
+  time.sleep(1)
+ print(json.dumps({'schema':SCHEMA,'health_readback_verified':True,'installation_updates':0,'stores':[{'store_id':r['store_id'],'status':r['status'],'http_status':r['http_status']}for r in rows]}))
+if __name__=='__main__':
+ try:main()
+ except Exception:print(json.dumps({'schema':SCHEMA,'status':'HEALTH_OBSERVATION_UNVERIFIED','installation_updates':0}));raise SystemExit(2)

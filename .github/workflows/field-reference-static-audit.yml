@@ -19,6 +19,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate source headings, product copy and production renderer
         run: node --test tests/*.test.mjs
+      - name: Validate provider holds without network access
+        run: python3 -m unittest discover -s tests -p 'test_store_provider.py'
       - name: Validate production field research shell
         run: |
           set -euo pipefail
@@ -67,7 +69,7 @@ jobs:
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
           assert "'./app-sheet-priority-20261004.js'" in sw
-          assert "slopro-public-shell-v125-owner-live-guidance" in sw
+          assert "slopro-public-shell-v126-store-map-status-cache-rate" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css

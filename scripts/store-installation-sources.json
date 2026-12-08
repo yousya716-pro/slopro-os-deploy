@@ -1,0 +1,9 @@
+{
+  "schema": "SLOPRO_INSTALLATION_PROVIDER_SOURCES_V1",
+  "stores": [
+    {"store_id":"shinjuku_kabukicho","url":"https://www.p-world.co.jp/tokyo/espace-kabuki.htm"},
+    {"store_id":"seibu_shinjuku","url":null},
+    {"store_id":"shinjuku_southeast","url":"https://www.p-world.co.jp/tokyo/vegas-shinjuku.htm"},
+    {"store_id":"kaleido_shinjuku","url":"https://www.p-world.co.jp/tokyo/kaleido.htm"}
+  ]
+}
