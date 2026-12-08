@@ -1,8 +1,18 @@
 """Daily bounded access observation. No unvalidated installation is published."""
 import base64,datetime as dt,hashlib,json,os,re,subprocess,time,urllib.request,urllib.error
 from pathlib import Path
+from bs4 import BeautifulSoup
 REPO='yousya716-pro/slopro-os-deploy';PATH='store-installation-health-current.json'
 SCHEMA='SLOPRO_INSTALLATION_PROVIDER_HEALTH_V1';UTC=dt.timezone.utc
+def page_observation(raw):
+ soup=BeautifulSoup(raw,'html.parser');rows=[]
+ for a in soup.find_all('a',href=re.compile(r'machine/database/'))[:600]:
+  tr=a.find_parent('tr');table=a.find_parent('table');context=a.find_previous(string=re.compile(r'1000.{0,12}(?:枚|円)|パチスロ|スロット'))
+  rows.append({'name':a.get_text(' ',strip=True)[:100],'row_text':tr.get_text(' ',strip=True)[:240]if tr else a.parent.get_text(' ',strip=True)[:240],'table_id':table.get('id')if table else None,'table_class':table.get('class',[])if table else [],'preceding_heading':str(context).strip()[:100]if context else None})
+ related=[]
+ for a in soup.find_all('a',href=True):
+  if '西武' in a.get_text()and re.fullmatch(r'https://www\.p-world\.co\.jp/tokyo/[a-z0-9-]+\.htm',a['href']):related.append({'name':a.get_text(' ',strip=True)[:100],'url':a['href']})
+ return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':soup.original_encoding,'machine_anchor_count':len(rows),'machine_rows':rows,'related_store_links':related}
 def api(path='',body=None):
  cmd=['gh','api','repos/'+REPO+('/'+path if path else '')]
  if body is not None:cmd+=['--method','PUT','--input','-']
@@ -23,6 +33,7 @@ def observe(source,previous,now):
    raw=r.read(2000001)
    if len(raw)>2000000:raise ValueError('PROVIDER_RESPONSE_TOO_LARGE')
    row.update(http_status=r.status,status='REACHABLE_PARSER_VALIDATION_REQUIRED')
+   row['page_observation']=page_observation(raw)
    # Reachability/date alone never proves a complete rate/floor inventory.
    text=raw.decode('utf-8',errors='replace');m=re.search(r'最終更新日.{0,40}?(20\d\d)[/年](\d{1,2})[/月](\d{1,2})',text,re.S)
    if m:row['observed_page_date']=dt.date(*map(int,m.groups())).isoformat()

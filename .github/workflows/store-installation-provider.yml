@@ -22,4 +22,6 @@ jobs:
       - name: 提供元の状態を読戻し保存（取得不能時は前回配置を保持）
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/check-installation-provider.py
+        run: |
+          python3 -c 'import bs4' || python3 -m pip install beautifulsoup4==4.15.0
+          python3 scripts/check-installation-provider.py
