@@ -20,7 +20,9 @@ jobs:
       - name: Validate source headings, product copy and production renderer
         run: node --test tests/*.test.mjs
       - name: Validate provider holds without network access
-        run: python3 -m unittest discover -s tests -p 'test_store_provider.py'
+        run: |
+          python3 -c 'import bs4' || python3 -m pip install beautifulsoup4==4.15.0
+          python3 -m unittest discover -s tests -p 'test_store_provider.py'
       - name: Validate production field research shell
         run: |
           set -euo pipefail
