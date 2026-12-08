@@ -79,7 +79,7 @@ def main(diagnostic=False):
  if old.get('schema')!=SCHEMA:raise ValueError('HEALTH_STATE_UNVERIFIED')
  sources=json.loads(Path(__file__).with_name('store-installation-sources.json').read_text());assert sources['schema']=='SLOPRO_INSTALLATION_PROVIDER_SOURCES_V1'
  now=dt.datetime.now(UTC);rows=[]
- if not diagnostic and os.environ.get('GITHUB_EVENT_NAME')=='schedule' and completed_today(old,sources['stores'],now):
+ if not diagnostic and os.environ.get('GITHUB_EVENT_NAME')in {'schedule','push'} and completed_today(old,sources['stores'],now):
   print(json.dumps({'schema':SCHEMA,'status':'ALREADY_CHECKED_TODAY','previous_checked_at_utc':old['checked_at_utc'],'provider_fetches':0,'installation_updates':0,'new_acquisition_success':False}));return
  for source in sources['stores']:
   rows.append(observe(source,next((r for r in old['stores']if r['store_id']==source['store_id']),{}),now));time.sleep(4)
