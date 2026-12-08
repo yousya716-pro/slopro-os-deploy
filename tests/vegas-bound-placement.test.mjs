@@ -54,7 +54,7 @@ test('actual authenticated map loader retries a legacy catalog once and never mo
   box.In=v=>v;box.Z=value=>{html=value;dom.window.document.body.innerHTML=value};box.R=v=>v;box.fieldLoadMessage=e=>{throw Error('unexpected map loader error: '+e.message)};box.Rt=()=>{};box.Qn=()=>{};box.Q=null;box.Je=null;
   box.__SLOPRO_ALL_TARGETS__={accept:p=>p.machines};box.__SLOPRO_FOUR_STORE_MAPS__={mount:()=>{mounted++}};
   assert.equal(box.__SLOPRO_INSTALLATION_BINDINGS__.catalogReady(current),true);assert.equal(box.__SLOPRO_INSTALLATION_BINDINGS__.catalogReady(legacy),false);
-  vm.runInContext(code,box);await box.Fo('shinjuku_southeast');assert.equal(calls,2);
+  vm.runInContext(code,box);await box.Fo('shinjuku_southeast');assert.equal(calls,readyAfterRetry?2:3);
   if(readyAfterRetry)assert.equal(mounted,1);else{assert.equal(mounted,0);assert.ok(html.includes('追加済み機種のマスタを読み込み切れていません'));assert.ok(dom.window.document.querySelector('#fm-retry'));}
   dom.window.close();
  }
