@@ -76,7 +76,7 @@ def main(diagnostic=False):
   for row in rows:
    o=row.get('page_observation',{});chosen=[r for r in o.get('machine_rows',[])if any(s in r['name']for s in ['サンブレイク','魔法少女に','パリピ','とんでも'])]
    candidate=row.get('inventory_candidate');summary={k:candidate[k]for k in ['provider_published_on','model_row_count','installed_total','all_slot_rate_totals','basic_slot_total']}if candidate else None
-   print(json.dumps({'schema':'P_WORLD_READONLY_DIAGNOSTIC_V1','store_id':row['store_id'],'status':row['status'],'reason':row.get('reason'),'inventory_reason':row.get('inventory_reason'),'inventory_summary':summary,'observation':{**o,'machine_rows':o.get('machine_rows',[])[:1]+chosen}},ensure_ascii=False))
+   print(json.dumps({'schema':'P_WORLD_READONLY_DIAGNOSTIC_V1','store_id':row['store_id'],'status':row['status'],'reason':row.get('reason'),'inventory_reason':row.get('inventory_reason'),'inventory_summary':summary,'inventory_candidate':candidate,'observation':{**o,'machine_rows':o.get('machine_rows',[])[:1]+chosen}},ensure_ascii=False))
   return
  snapshot_file=api('contents/'+SNAPSHOT_PATH+'?ref=main');snapshot=json.loads(base64.b64decode(snapshot_file['content']))if snapshot_file else {'schema':SNAPSHOT_SCHEMA,'scope':'46_ONLY','stores':[]}
  if snapshot.get('schema')!=SNAPSHOT_SCHEMA or snapshot.get('scope')!='46_ONLY':raise ValueError('SNAPSHOT_STATE_UNVERIFIED')
