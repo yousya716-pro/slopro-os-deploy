@@ -24,4 +24,7 @@ class ProviderTests(unittest.TestCase):
    response=opener.return_value.open.return_value.__enter__.return_value;response.status=200;response.read.return_value=b'<title>synthetic fixture</title>'
    row=m.observe(self.source,{},self.now)
   self.assertEqual(row['status'],'REACHABLE_PARSER_VALIDATION_REQUIRED');self.assertEqual(row['installation_updates'],0)
+ def test_euc_jp_names_rate_headings_and_single_model_container_remain_readable(self):
+  html='<title>合成店舗</title><h3>パチスロ【1000円/46枚】</h3><ul><li><a href="/machine/database/123.html">合成機種</a><span>10台</span></li></ul>最終更新日＜2026/12/08＞'
+  value=m.page_observation(html.encode('euc_jp'));self.assertEqual(value['encoding'],'euc_jp');self.assertEqual(value['machine_rows'][0]['name'],'合成機種');self.assertIn('46枚',value['machine_rows'][0]['preceding_heading']);self.assertEqual(value['observed_page_date'],'2026-12-08');self.assertEqual(value['machine_rows'][0]['containers'][0]['machine_links'],1)
 if __name__=='__main__':unittest.main()

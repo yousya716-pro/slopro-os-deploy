@@ -1,18 +1,27 @@
 """Daily bounded access observation. No unvalidated installation is published."""
-import base64,datetime as dt,hashlib,json,os,re,subprocess,time,urllib.request,urllib.error
+import base64,datetime as dt,hashlib,json,os,re,subprocess,time,unicodedata,urllib.request,urllib.error
 from pathlib import Path
 from bs4 import BeautifulSoup
 REPO='yousya716-pro/slopro-os-deploy';PATH='store-installation-health-current.json'
 SCHEMA='SLOPRO_INSTALLATION_PROVIDER_HEALTH_V1';UTC=dt.timezone.utc
 def page_observation(raw):
- soup=BeautifulSoup(raw,'html.parser');rows=[]
+ text=None;encoding=None
+ for codec in ['utf-8','euc_jp','cp932']:
+  try:text=raw.decode(codec);encoding=codec;break
+  except UnicodeDecodeError:continue
+ if text is None:raise ValueError('PROVIDER_ENCODING_UNVERIFIED')
+ soup=BeautifulSoup(text,'html.parser');rows=[]
+ rate=re.compile(r'(?:1,000|1000)\s*円\s*[/／]\s*[0-9]+\s*(?:枚|玉)')
  for a in soup.find_all('a',href=re.compile(r'machine/database/'))[:600]:
-  tr=a.find_parent('tr');table=a.find_parent('table');context=a.find_previous(string=re.compile(r'1000.{0,12}(?:枚|円)|パチスロ|スロット'))
-  rows.append({'name':a.get_text(' ',strip=True)[:100],'row_text':tr.get_text(' ',strip=True)[:240]if tr else a.parent.get_text(' ',strip=True)[:240],'table_id':table.get('id')if table else None,'table_class':table.get('class',[])if table else [],'preceding_heading':str(context).strip()[:100]if context else None})
+  tr=a.find_parent('tr');table=a.find_parent('table');context=a.find_previous(string=lambda s:bool(rate.search(unicodedata.normalize('NFKC',str(s)))))
+  containers=[]
+  for node in a.find_parents(['li','div','p','td'],limit=4):containers.append({'tag':node.name,'class':node.get('class',[]),'text':node.get_text(' ',strip=True)[:240],'machine_links':len(node.find_all('a',href=re.compile(r'machine/database/')))})
+  rows.append({'name':a.get_text(' ',strip=True)[:100],'row_text':tr.get_text(' ',strip=True)[:240]if tr else a.parent.get_text(' ',strip=True)[:240],'table_id':table.get('id')if table else None,'table_class':table.get('class',[])if table else [],'preceding_heading':str(context).strip()[:100]if context else None,'containers':containers})
  related=[]
  for a in soup.find_all('a',href=True):
   if '西武' in a.get_text()and re.fullmatch(r'https://www\.p-world\.co\.jp/tokyo/[a-z0-9-]+\.htm',a['href']):related.append({'name':a.get_text(' ',strip=True)[:100],'url':a['href']})
- return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':soup.original_encoding,'machine_anchor_count':len(rows),'machine_rows':rows,'related_store_links':related}
+ normalized=unicodedata.normalize('NFKC',soup.get_text(' ',strip=True));date=re.search(r'最終更新日.{0,40}?(20\d\d)[/年](\d{1,2})[/月](\d{1,2})',normalized,re.S)
+ return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':encoding,'machine_anchor_count':len(rows),'machine_rows':rows,'related_store_links':related,'observed_page_date':dt.date(*map(int,date.groups())).isoformat()if date else None}
 def api(path='',body=None):
  cmd=['gh','api','repos/'+REPO+('/'+path if path else '')]
  if body is not None:cmd+=['--method','PUT','--input','-']
