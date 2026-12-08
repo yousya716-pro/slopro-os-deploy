@@ -19,7 +19,7 @@ def page_observation(raw):
  for a in soup.find_all('a',href=True):
   if '西武' in a.get_text()and re.fullmatch(r'https://www\.p-world\.co\.jp/tokyo/[a-z0-9-]+\.htm',a['href']):related.append({'name':a.get_text(' ',strip=True)[:100],'url':a['href']})
  normalized=unicodedata.normalize('NFKC',soup.get_text(' ',strip=True));date=re.search(r'最終更新日.{0,40}?(20\d\d)[/年](\d{1,2})[/月](\d{1,2})',normalized,re.S)
- return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':encoding,'decode_replacements':text.count('\ufffd'),'machine_anchor_count':len(rows),'machine_rows':rows,'related_store_links':related,'observed_page_date':dt.date(*map(int,date.groups())).isoformat()if date else None}
+ return {'page_title':soup.title.get_text(' ',strip=True)[:200]if soup.title else None,'encoding':encoding,'decode_replacements':text.count('\ufffd'),'machine_anchor_count':len(rows),'machine_rows':rows,'slot_structure_anomalies':[{'text':n.get_text(' ',strip=True)[:180],'class':n.get('class',[]),'links':[a.get('href')for a in n.find_all('a')][:3]}for n in soup.select('li._pw-machine-item-slot')if len(n.find_all('a',href=re.compile(r'machine/database/')))!=1 or 'js-hallKisyuList-item'not in n.get('class',[])][:5],'related_store_links':related,'observed_page_date':dt.date(*map(int,date.groups())).isoformat()if date else None}
 def api(path='',body=None):
  cmd=['gh','api','repos/'+REPO+('/'+path if path else '')]
  if body is not None:cmd+=['--method','PUT','--input','-']
