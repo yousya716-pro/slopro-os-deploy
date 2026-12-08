@@ -36,9 +36,9 @@ test('missing, duplicated, or changed live model identities cannot connect',()=>
 });
 test('integration loads before the floor renderer and both URLs are cached with the new shell',()=>{
  const html=read('index.html'),sw=read('sw.js');
- assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=118')<html.indexOf('four-store-maps-number-floor-20261004.js?v=127'));
- for(const file of ['installation-model-bindings-20261203.js?v=118','four-store-maps-number-floor-20261004.js?v=127'])assert.ok(sw.includes(file));
- assert.ok(sw.includes('slopro-public-shell-v128-store-map-daily-inventory'));
+ assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=118')<html.indexOf('four-store-maps-number-floor-20261004.js?v=129'));
+ for(const file of ['installation-model-bindings-20261203.js?v=118','four-store-maps-number-floor-20261004.js?v=129'])assert.ok(sw.includes(file));
+ assert.ok(sw.includes('slopro-public-shell-v129-map-catalog-status'));
 });
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={validateOther:G,validateVegas:J,applyOther:Re,applyVegas:be,renderFloor:(payload,machines,store,floor)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M(store,floor);}};window.__SLOPRO_FOUR_STORE_MAPS__=');
 try{vm.runInContext(source,box);}catch(error){if(!box.integration)throw error;}
