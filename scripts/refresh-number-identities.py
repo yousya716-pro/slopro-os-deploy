@@ -66,7 +66,7 @@ def main():
   old=next((r for r in health['stores']if r['store_id']==rule['store_id']),{});row={'store_id':rule['store_id'],'status':'PREVIOUS_RETAINED','reason':None,'checked_at_utc':now.isoformat(),'retry_after_utc':old.get('retry_after_utc')}
   for key in ['verified_checked_at_utc','verified_identity_sha256','verified_run_id']:
    if key in old:row[key]=old[key]
-  if not rule['hall_id']:row['reason']='PROVIDER_ROUTE_UNCONFIRMED'
+  if not rule['hall_id']:row['reason']='PROVIDER_NOT_LISTED'if rule.get('provider_status')=='NOT_LISTED'else'PROVIDER_ROUTE_UNCONFIRMED'
   elif old.get('retry_after_utc')and dt.datetime.fromisoformat(old['retry_after_utc'])>now:row['reason']='PROVIDER_COOLDOWN'
   else:
    try:
