@@ -61,7 +61,7 @@ jobs:
           css=Path("field-reference-rollout-v6.css").read_text()
           assert chr(92)+"n" not in html, "literal backslash-n found in index.html"
           assert '<link rel="stylesheet" href="./field-reference-rollout-v6.css">' in html
-          assert '<script src="./app-sheet-priority-20261004.js?v=131"></script>' in html
+          assert '<script src="./app-sheet-priority-20261004.js?v=132"></script>' in html
           assert '<script src="./source-zero-memo-20261005.js"></script>' in html
           assert '<link rel="stylesheet" href="./source-zero-memo-20261005.css">' in html
           assert '<script src="./field-target-ui-v5.js"></script>' in html
@@ -70,8 +70,8 @@ jobs:
           assert 'field-reference-v12.css' not in html
           assert 'field-carousel-v25.css' not in html
           assert "'./field-reference-rollout-v6.css'" in sw
-          assert "'./app-sheet-priority-20261004.js?v=131'" in sw
-          assert "slopro-public-shell-v131-verified-number-recovery" in sw
+          assert "'./app-sheet-priority-20261004.js?v=132'" in sw
+          assert "slopro-public-shell-v132-retain-verified-numbers" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css
