@@ -40,5 +40,5 @@
    }
   }return out;
  }
- function explanation(s){const d=s?.daily_number_identity;if(!d)return'';return d.status==='NUMBER_IDENTITIES_READBACK_READY'?'台番号対応は'+d.report_date+'分を再生成。階は保存済み番号照合の根拠を使用し、根拠不足は階未確認のままです。':'台番号対応は再生成を確認できないため前回を保持しています。設置台数と対応しない分は階未確認です。';}
+ function explanation(s){const d=s?.daily_number_identity;if(!d)return'';if(d.floor_assignment_basis==='SAVED_EXCLUSIVE_FIRST_FLOOR_SET_REVALIDATED')return '機種別台番号は'+d.report_date+'分を再生成。1F専用10機種19台の一致を確認して機種単位で階分類。個別の台番号→階・画像位置は未確認です。';return d.status==='NUMBER_IDENTITIES_READBACK_READY'?'台番号対応は'+d.report_date+'分を再生成。階は保存済み番号照合の根拠を使用し、根拠不足は階未確認のままです。':'台番号対応は再生成を確認できないため前回を保持しています。設置台数と対応しない分は階未確認です。';}
  globalThis.__SLOPRO_DAILY_NUMBER_IDENTITIES__=Object.freeze({load,validate,apply,explanation});})();
