@@ -130,6 +130,40 @@ const approved=[
     "public_names": [
       "マイジャグラーVI"
     ]
+  },
+  {
+    "machine_index": 172254798,
+    "model_id": "fox-new:a35240e822e542a80eaee4af02aae8c0520a4bd3a2fa47396c471f2d7939781c",
+    "canonical_name": "L押忍!番長番付",
+    "public_names": [
+      "L押忍!番長番付",
+      "押忍！番長番付"
+    ]
+  },
+  {
+    "machine_index": 155,
+    "model_id": "installation-approved:10564",
+    "canonical_name": "スマスロ 快盗天使ツインエンジェル2",
+    "public_names": [
+      "スマスロ 快盗天使ツインエンジェル2"
+    ]
+  },
+  {
+    "machine_index": 195437749,
+    "model_id": "fox-new:b96e275f5d032f997307f6e71b9ade65b205db4a39bc21355c8fae952e908ccc",
+    "canonical_name": "Lアサルトリリィ",
+    "public_names": [
+      "Lアサルトリリィ"
+    ]
+  },
+  {
+    "machine_index": 40406570,
+    "model_id": "fox-new:2594bea0979699a0753a72900272deb6c3618364c158ae66244d4e76ac6cb05b",
+    "canonical_name": "LゼーガペインETR",
+    "public_names": [
+      "スマスロゼーガペインETR",
+      "LゼーガペインETR"
+    ]
   }
 ];
 const scopedApprovals=[
