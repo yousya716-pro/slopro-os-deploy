@@ -14,8 +14,8 @@ const roster=approved.map(b=>({machine_index:b.machine_index,model_id:b.model_id
 const row=name=>({public_name:name,machine_index:null,model_id:null,floor_ids:['2F'],numbers:[{number:'1',floor_id:null}]});
 const feed=m=>({schema:'SLOPRO_OTHER_STORE_NUMBER_FLOORS_V1',stores:[{models:[m]}]});
 const resolve=(m,models=roster)=>rules.resolveFeed(feed(m),models).stores[0].models[0];
-test('only the 15 individually approved products and 23 exact public labels are bound',()=>{
- assert.equal(approved.length,15);assert.equal(approved.reduce((n,b)=>n+b.public_names.length,0),23);
+test('only the 19 individually approved products and 29 exact public labels are bound',()=>{
+ assert.equal(approved.length,19);assert.equal(approved.reduce((n,b)=>n+b.public_names.length,0),29);
  for(const b of approved)for(const name of b.public_names){
   const before=row(name),after=resolve(before);
   assert.equal(after.machine_index,b.machine_index);assert.equal(after.model_id,b.model_id);
@@ -37,9 +37,9 @@ test('missing, duplicated, or changed live model identities cannot connect',()=>
 });
 test('integration loads before the floor renderer and both URLs are cached with the new shell',()=>{
  const html=read('index.html'),sw=read('sw.js');
- assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=118')<html.indexOf('four-store-maps-number-floor-20261004.js?v=129'));
- for(const file of ['installation-model-bindings-20261203.js?v=118','four-store-maps-number-floor-20261004.js?v=129'])assert.ok(sw.includes(file));
- assert.ok(sw.includes('slopro-public-shell-v129-map-catalog-status'));
+ assert.ok(html.indexOf('installation-model-bindings-20261203.js?v=118')<html.indexOf('four-store-maps-number-floor-20261004.js?v=130'));
+ for(const file of ['installation-model-bindings-20261203.js?v=118','four-store-maps-number-floor-20261004.js?v=130'])assert.ok(sw.includes(file));
+ assert.ok(sw.includes('slopro-public-shell-v130-daily-number-identities'));
 });
 const source=read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.integration={validateOther:G,validateVegas:J,applyOther:Re,applyVegas:be,renderFloor:(payload,machines,store,floor)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),layout:html=>document.body.innerHTML=html,showSource:()=>{},home:()=>{}};M(store,floor);}};window.__SLOPRO_FOUR_STORE_MAPS__=');
 try{vm.runInContext(source,box);}catch(error){if(!box.integration)throw error;}

@@ -17,5 +17,5 @@ test('a detail refresh updates map labels from the fresh model without changing 
 });
 test('shell version is visible on the actual shared header and agrees with HTML metadata and cache generation',()=>{
  const app=read('app-sheet-priority-20261004.js'),dom=new JSDOM('<main id="app"></main>'),box=vm.createContext({document:dom.window.document,Gn:dom.window.document.querySelector('#app'),U:null,Zo:()=>{}});
- vm.runInContext(app.slice(app.indexOf('function Z('),app.indexOf('function ts(')),box);box.Z('<p>合成画面</p>');assert.equal(dom.window.document.querySelector('.shell-version').textContent,'v129');assert.ok(read('index.html').includes('name="slopro-shell-version" content="129"'));assert.ok(read('sw.js').includes('slopro-public-shell-v129-map-catalog-status'));dom.window.close();
+ vm.runInContext(app.slice(app.indexOf('function Z('),app.indexOf('function ts(')),box);box.Z('<p>合成画面</p>');assert.equal(dom.window.document.querySelector('.shell-version').textContent,'v130');assert.ok(read('index.html').includes('name="slopro-shell-version" content="130"'));assert.ok(read('sw.js').includes('slopro-public-shell-v130-daily-number-identities'));dom.window.close();
 });

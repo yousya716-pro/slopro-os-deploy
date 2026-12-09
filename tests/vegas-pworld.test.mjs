@@ -34,5 +34,5 @@ test('invalid provenance, rates, duplicate numbers and misplaced floors fail clo
 });
 test('new validator loads before rendering and has matching service worker asset',()=>{
  const html=read('index.html'),sw=read('sw.js'),asset='vegas-pworld-placement-20261206.js?v=118';
- assert.ok(html.indexOf(asset)>0);assert.ok(html.indexOf(asset)<html.indexOf('four-store-maps-number-floor-20261004.js?v=129'));assert.ok(sw.includes(asset));
+ assert.ok(html.indexOf(asset)>0);assert.ok(html.indexOf(asset)<html.indexOf('four-store-maps-number-floor-20261004.js?v=130'));assert.ok(sw.includes(asset));
 });
