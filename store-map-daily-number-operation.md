@@ -11,3 +11,9 @@
 ベガスはslot-data未掲載。P-WORLDスマフロ・みんレポ・アナスロは今回の通常接続で403、従来SLO_NAVIの最新掲載は2026-11-29。新しい入力が確定するまで元配置を保持する。
 
 次回発火の確認はActions「店舗設置情報の取得経路を日次確認」の event=schedule を確認し、「前日台番号の再生成と読戻し」の終了結果とhealth.execution.run_id/run_attemptを照合する。健康状態のchecked_at_utcが当日、正常店舗のreport_dateが前日であることを確認する。pushやworkflow_dispatchの成功を翌日の定期発火へ読み替えない。
+
+## 2026-12-09の保存入力復旧
+
+GitHubの初回自動取得は3店舗ともHTTP429。元の当日attemptと24時間cooldownを保持する。429の前に通常接続で取得・全件検証済みの同日前日データ1258台を、固定hash付き verification/number-identities-capture-20261209.json として保存した。手動の number_saved_recovery=true はサイトアクセス0でこの固定入力だけを公開し、別のrun/attempt・hash・読戻し証拠をsaved_input_recoveriesへ追記する。初回日次取得を成功へ書き換えず、同じ入力を重複公開しない。
+
+原文状況：番長番付は期待値表なし、アサルトリリィとゼーガペインETRは作成中、ツインエンジェル2は記事未確認。3記事の404保護ページを永久的な不存在とは扱わない。4機種とも本文未採用のまま設置マスタのみ登録する。
