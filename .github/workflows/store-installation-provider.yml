@@ -8,6 +8,10 @@ on:
     - cron: '10 23 * * 0-6' # 08:10 JST fallback; same-day completed attempts are skipped.
   workflow_dispatch:
     inputs:
+      number_saved_recovery:
+        description: サイト再取得なしで承認済み保存番号だけを公開・読戻しする
+        type: boolean
+        default: false
       diagnostic_only:
         description: 読取診断のみ。設置・health・Sourceを保存しない
         type: boolean
@@ -29,6 +33,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 提供元の状態を読戻し保存（取得不能時は前回配置を保持）
+        if: inputs.number_saved_recovery != true
         env:
           GH_TOKEN: ${{ github.token }}
           PROVIDER_SCHEDULE: ${{ github.event.schedule }}
@@ -36,10 +41,17 @@ jobs:
           python3 -c 'import bs4' || python3 -m pip install beautifulsoup4==4.15.0
           python3 scripts/check-installation-provider.py
       - name: 前日台番号の再生成と読戻し（失敗店舗は前回保持）
-        if: always()
+        if: always() && inputs.number_saved_recovery != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh-number-identities.py
+      - name: 通常接続で検証済みの保存番号を公開・読戻し（外部取得0）
+        if: inputs.number_saved_recovery == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c 'import bs4' || python3 -m pip install beautifulsoup4==4.15.0
+          python3 scripts/refresh-number-identities.py --publish-saved
   diagnose:
     if: github.repository == 'yousya716-pro/slopro-os-deploy' && inputs.diagnostic_only == true
     runs-on: ubuntu-24.04

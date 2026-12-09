@@ -1,4 +1,6 @@
 import importlib.util,json,datetime as dt,pathlib,unittest
+import copy,hashlib,contextlib,io
+from unittest.mock import patch
 P=pathlib.Path(__file__).parents[1]/'scripts/refresh-number-identities.py'
 spec=importlib.util.spec_from_file_location('identities',P);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Identities(unittest.TestCase):
@@ -22,4 +24,21 @@ class Identities(unittest.TestCase):
    with self.assertRaises(ValueError):self.parse(r,p,x)
  def test_unverified_floor_is_not_invented(self):
   r,p,x=self.fixture();r['number_floors']={};v=self.parse(r,p,x);self.assertFalse(v['number_floor_verified']);self.assertTrue(all(z['floor_id']is None for z in v['rows']))
+ def test_fixed_capture_validates_age_hash_and_identity_without_network(self):
+  raw=(P.parents[1]/'verification/number-identities-capture-20261209.json').read_bytes();d=json.loads(raw);rules=json.loads(P.with_name('store-number-sources.json').read_text())['stores'];now=max(dt.datetime.fromisoformat(s['checked_at_utc'])for s in d['stores'])+dt.timedelta(minutes=1)
+  self.assertEqual(sum(s['number_count']for s in m.validated_saved(raw,rules,now)['stores']),1258)
+  with self.assertRaises(ValueError):m.validated_saved(raw+b' ',rules,now)
+  with self.assertRaises(ValueError):m.validated_saved(raw,rules,now+dt.timedelta(hours=28))
+ def test_saved_publication_does_not_fetch_or_clear_original_failed_attempt_and_cooldown(self):
+  raw=(P.parents[1]/'verification/number-identities-capture-20261209.json').read_bytes();d=json.loads(raw);rules=json.loads(P.with_name('store-number-sources.json').read_text())['stores'];now=max(dt.datetime.fromisoformat(s['checked_at_utc'])for s in d['stores'])+dt.timedelta(minutes=1)
+  class Clock(dt.datetime):
+   @classmethod
+   def now(cls,tz=None):return now.astimezone(tz)
+  original={'schema':'SLOPRO_STORE_NUMBER_HEALTH_V1','attempt_day_jst':'2026-12-09','attempt_status':'COMPLETED','execution':{'run_id':'original-denial'},'stores':[{'store_id':r['store_id'],'status':'PREVIOUS_RETAINED','reason':'NUMBER_PROVIDER_DENIED','http_status':429,'retry_after_utc':'2026-12-10T06:45:23+00:00'}for r in rules]};health=copy.deepcopy(original);writes={}
+  def load(path,schema):return ({'sha':'old'},health if path==m.HEALTH else {'schema':schema,'stores':[]})
+  def save(path,value,prior):writes[path]=copy.deepcopy(value);return {'sha':'new'}
+  with patch.dict(m.os.environ,{'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1','GITHUB_EVENT_NAME':'workflow_dispatch'}),patch.object(m.dt,'datetime',Clock),patch.object(m,'api',return_value={'id':1368731652,'private':False}),patch.object(m,'load',side_effect=load),patch.object(m,'save',side_effect=save),patch.object(m,'get')as get,contextlib.redirect_stdout(io.StringIO()):m.publish_saved()
+  get.assert_not_called();after=writes[m.HEALTH];self.assertEqual(after['attempt_day_jst'],original['attempt_day_jst']);self.assertEqual(after['execution'],original['execution'])
+  for a,b in zip(after['stores'],original['stores']):self.assertEqual({k:a[k]for k in b},b)
+  self.assertEqual(len(after['saved_input_recoveries']),1);self.assertEqual(len(writes[m.FEED]['stores']),3)
 if __name__=='__main__':unittest.main()
