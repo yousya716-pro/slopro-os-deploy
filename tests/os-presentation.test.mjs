@@ -33,10 +33,10 @@ test('product copy states the correct loan-rate scope without changing source te
 });
 test('helper loads before both renderers and the service worker caches matching URLs',()=>{
  const html=read('index.html'),sw=read('sw.js'),helper='source-row-semantics-20261201.js';
- for(const asset of ['original-source-reference-received-fox-20261003.js?v=124','all-targets-sheet-priority-20261004.js?v=133']){
+ for(const asset of ['original-source-reference-received-fox-20261003.js?v=124','all-targets-sheet-priority-20261004.js?v=134']){
   assert.ok(html.indexOf(helper)<html.indexOf(asset));assert.ok(sw.includes(asset));
  }
- assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v133-new-machine-sheet-guidance'));
+ assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v134-late-start-borders'));
 });
 
 test('comment headings use matched markers and literal column headings are th',()=>{

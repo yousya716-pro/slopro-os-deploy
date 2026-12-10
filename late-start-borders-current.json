@@ -1,0 +1,1285 @@
+{
+  "schema": "SLOPRO_LATE_START_BORDERS_V1",
+  "revision": "owner-pilot-20261210-v1",
+  "source_read_on_jst": "2026-12-10",
+  "provenance": "OWNER_CONFIRMED_FOX_SHEET_PILOT",
+  "schedule": {
+    "timezone": "Asia/Tokyo",
+    "close": "22:45",
+    "G3_from": "18:45",
+    "G2_from": "19:45",
+    "new_start_cutoff": "20:00",
+    "G1_reference_only": true
+  },
+  "payment": {
+    "loan_medals_per_1000_yen": 46,
+    "exchange_medals_per_1000_yen": 52,
+    "replay_medals": 460
+  },
+  "calculation": {
+    "method": "STEP_NO_INTERPOLATION",
+    "grid_g": 10,
+    "border_definition": "MINIMUM_G_WITH_ALL_SUBSEQUENT_ROWS_AT_OR_ABOVE_THRESHOLD",
+    "deduction_transfer": "ESTIMATED_BY_START_G_NOT_CATEGORY_SPECIFIC",
+    "formula_id": "OWNER_46_52_460_V1",
+    "formula": "total_yen=equal_ev/(equal_return-1);total_medals=total_yen/20;cash=max(0,460+total_medals*0.1-460)*2.5;non_equal_ev=equal_ev*0.96-cash;return=1+non_equal_ev/total_yen"
+  },
+  "notes": [
+    "全店22:45遊技終了。ベガスの22:50延長は使用しない。",
+    "46貸/52交換・再プレイ460枚で統一。ベガスの500枚再プレイによる緩和は適用しない。",
+    "区分別の閉店減算は、開始Gによる減算額移転の推定。狐が区分別に計算した値ではない。",
+    "ボーダー前後20Gは条件確認。設定1想定・座って30〜50Gは当たらない前提・通常時消化中ヤメも含む。",
+    "到達なし＝表範囲内に、以降すべて閾値を維持する開始値がない。未登録・未提供とは区別する。",
+    "ゾーン狙いなど短時間完結プレイ・シャッター確認・救済狙いには転用しない。"
+  ],
+  "models": [
+    {
+      "machine_index": 1,
+      "model_id": "fixed34:1",
+      "name": "東京喰種",
+      "article_url": "https://www.slot-kitsune.com/l%E6%9D%B1%E4%BA%AC%E5%96%B0%E7%A8%AE%EF%BC%88%E3%82%B0%E3%83%BC%E3%83%AB%EF%BC%89/",
+      "risk": "HARSH_B",
+      "threshold_percent": 107,
+      "risk_reason": "閉店1時間前の割低下Δ13.0pt。上位AT依存と閉店切り取りの影響。",
+      "deduction_mode": "CLOSING_DEDUCTION",
+      "input_unit": "G",
+      "display_unit": "G",
+      "display_multiplier": 1,
+      "notes": [
+        "AT間1スルー詳細の数値は当該CZ間G。始まりAT間の条件も必ず一致させる。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "CZ間0スルー・前回単発",
+          "borders": {
+            "105": {
+              "G0": 300,
+              "G3": 340,
+              "G2": 420,
+              "G1": null
+            },
+            "107": {
+              "G0": 320,
+              "G3": 360,
+              "G2": 430,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "condition": "CZ間0スルー・前回200〜500枚",
+          "borders": {
+            "105": {
+              "G0": 310,
+              "G3": 360,
+              "G2": 430,
+              "G1": null
+            },
+            "107": {
+              "G0": 330,
+              "G3": 400,
+              "G2": 500,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "condition": "CZ間0スルー・前回500〜1000枚",
+          "borders": {
+            "105": {
+              "G0": 320,
+              "G3": 380,
+              "G2": 440,
+              "G1": null
+            },
+            "107": {
+              "G0": 340,
+              "G3": 400,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "condition": "CZ間0スルー・前回1000〜1500枚",
+          "borders": {
+            "105": {
+              "G0": 320,
+              "G3": 360,
+              "G2": 430,
+              "G1": null
+            },
+            "107": {
+              "G0": 330,
+              "G3": 390,
+              "G2": 450,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "condition": "CZ間0スルー・前回1500〜2000枚",
+          "borders": {
+            "105": {
+              "G0": 310,
+              "G3": 350,
+              "G2": 500,
+              "G1": null
+            },
+            "107": {
+              "G0": 330,
+              "G3": 390,
+              "G2": 500,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r6",
+          "condition": "CZ間0スルー・前回2000〜2500枚",
+          "borders": {
+            "105": {
+              "G0": 340,
+              "G3": 410,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 360,
+              "G3": 430,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r7",
+          "condition": "CZ間0スルー・前回2500枚以上",
+          "borders": {
+            "105": {
+              "G0": 320,
+              "G3": 370,
+              "G2": 430,
+              "G1": null
+            },
+            "107": {
+              "G0": 340,
+              "G3": 400,
+              "G2": 440,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r8",
+          "condition": "CZ間1スルー・前回200枚以下",
+          "borders": {
+            "105": {
+              "G0": 240,
+              "G3": 330,
+              "G2": 410,
+              "G1": null
+            },
+            "107": {
+              "G0": 300,
+              "G3": 340,
+              "G2": 420,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r9",
+          "condition": "CZ間2スルー・前回200枚以下",
+          "borders": {
+            "105": {
+              "G0": 150,
+              "G3": 230,
+              "G2": 390,
+              "G1": null
+            },
+            "107": {
+              "G0": 170,
+              "G3": 310,
+              "G2": 410,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r10",
+          "condition": "CZ間3スルー・前回200枚以下",
+          "borders": {
+            "105": {
+              "G0": 110,
+              "G3": 160,
+              "G2": 260,
+              "G1": 390
+            },
+            "107": {
+              "G0": 130,
+              "G3": 220,
+              "G2": 310,
+              "G1": 400
+            }
+          }
+        },
+        {
+          "id": "r11",
+          "condition": "CZ間4スルー・前回200枚以下",
+          "borders": {
+            "105": {
+              "G0": 370,
+              "G3": 430,
+              "G2": 450,
+              "G1": null
+            },
+            "107": {
+              "G0": 370,
+              "G3": 440,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r12",
+          "condition": "CZ間1スルー・前回200〜1000枚",
+          "borders": {
+            "105": {
+              "G0": 260,
+              "G3": 340,
+              "G2": 420,
+              "G1": null
+            },
+            "107": {
+              "G0": 310,
+              "G3": 350,
+              "G2": 430,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r13",
+          "condition": "CZ間2スルー・前回200〜1000枚",
+          "borders": {
+            "105": {
+              "G0": 210,
+              "G3": 310,
+              "G2": 400,
+              "G1": null
+            },
+            "107": {
+              "G0": 230,
+              "G3": 340,
+              "G2": 420,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r14",
+          "condition": "CZ間3スルー・前回200〜1000枚",
+          "borders": {
+            "105": {
+              "G0": 120,
+              "G3": 210,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 160,
+              "G3": 230,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r15",
+          "condition": "CZ間4スルー・前回200〜1000枚",
+          "borders": {
+            "105": {
+              "G0": 20,
+              "G3": 320,
+              "G2": 400,
+              "G1": 450
+            },
+            "107": {
+              "G0": 30,
+              "G3": 330,
+              "G2": 400,
+              "G1": 480
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "condition": "CZ間1スルー・前回1000枚以上",
+          "borders": {
+            "105": {
+              "G0": 310,
+              "G3": 350,
+              "G2": 430,
+              "G1": null
+            },
+            "107": {
+              "G0": 330,
+              "G3": 390,
+              "G2": 430,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r17",
+          "condition": "CZ間2スルー・前回1000枚以上",
+          "borders": {
+            "105": {
+              "G0": 230,
+              "G3": 310,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 250,
+              "G3": 320,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r18",
+          "condition": "CZ間3スルー・前回1000枚以上",
+          "borders": {
+            "105": {
+              "G0": 220,
+              "G3": 500,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 320,
+              "G3": 500,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r19",
+          "condition": "CZ間4スルー・前回1000枚以上",
+          "borders": {
+            "105": {
+              "G0": 240,
+              "G3": 300,
+              "G2": 410,
+              "G1": 450
+            },
+            "107": {
+              "G0": 250,
+              "G3": 310,
+              "G2": 420,
+              "G1": 450
+            }
+          }
+        },
+        {
+          "id": "r20",
+          "condition": "AT間1スルー詳細・始まりAT間150G（当該CZ間G）",
+          "borders": {
+            "105": {
+              "G0": 210,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": null,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r21",
+          "condition": "AT間1スルー詳細・始まりAT間250G（当該CZ間G）",
+          "borders": {
+            "105": {
+              "G0": 130,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 230,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r22",
+          "condition": "AT間1スルー詳細・始まりAT間350G（当該CZ間G）",
+          "borders": {
+            "105": {
+              "G0": 170,
+              "G3": 230,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 220,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r23",
+          "condition": "AT間1スルー詳細・始まりAT間450G（当該CZ間G）",
+          "borders": {
+            "105": {
+              "G0": 170,
+              "G3": 240,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 230,
+              "G3": 270,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r24",
+          "condition": "AT間1スルー詳細・始まりAT間550G（当該CZ間G）",
+          "borders": {
+            "105": {
+              "G0": 120,
+              "G3": 170,
+              "G2": 250,
+              "G1": null
+            },
+            "107": {
+              "G0": 160,
+              "G3": 230,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r25",
+          "condition": "AT間1スルー詳細・始まりAT間650G（当該CZ間G）",
+          "borders": {
+            "105": {
+              "G0": 40,
+              "G3": 130,
+              "G2": 210,
+              "G1": null
+            },
+            "107": {
+              "G0": 120,
+              "G3": 160,
+              "G2": 230,
+              "G1": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "machine_index": 2,
+      "model_id": "fixed34:2",
+      "name": "戦コレ6",
+      "article_url": "https://www.slot-kitsune.com/l%E6%88%A6%E5%9B%BD%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B36/",
+      "risk": "NORMAL",
+      "threshold_percent": 105,
+      "risk_reason": "Δ6.4pt。通常105%を採用。",
+      "deduction_mode": "CLOSING_DEDUCTION",
+      "input_unit": "G",
+      "display_unit": "G",
+      "display_multiplier": 1,
+      "notes": [
+        "示唆が取れない台は107%列を推奨。「示唆が多いので期待値表より辛めに考える」。",
+        "周期狙い・救済狙いは本表の対象外。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "朝一以外 天井狙い",
+          "borders": {
+            "105": {
+              "G0": 410,
+              "G3": 430,
+              "G2": 470,
+              "G1": 560
+            },
+            "107": {
+              "G0": 470,
+              "G3": 490,
+              "G2": 520,
+              "G1": 600
+            }
+          }
+        }
+      ]
+    },
+    {
+      "machine_index": 10,
+      "model_id": "fixed34:10",
+      "name": "転生2",
+      "article_url": "https://www.slot-kitsune.com/l%E5%8C%97%E6%96%97%E3%81%AE%E6%8B%B3-%E8%BB%A2%E7%94%9F%E3%81%AE%E7%AB%A02/",
+      "risk": "NORMAL",
+      "threshold_percent": 105,
+      "risk_reason": "Δ7.2pt。境界域でAT消化は長め。通常105%。",
+      "deduction_mode": "CLOSING_DEDUCTION",
+      "input_unit": "G",
+      "display_unit": "あべし",
+      "display_multiplier": 2,
+      "notes": [
+        "入力はG。表示は本人確認済みの×2あべし換算。",
+        "シャッター確認プレイ（複合固定値+625円）は本表の対象外。遅い開始では確認プレイを見送る提案。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "朝一以外 天井狙い（あべし）",
+          "borders": {
+            "105": {
+              "G0": 400,
+              "G3": 430,
+              "G2": 480,
+              "G1": 570
+            },
+            "107": {
+              "G0": 460,
+              "G3": 490,
+              "G2": 530,
+              "G1": 610
+            }
+          }
+        }
+      ]
+    },
+    {
+      "machine_index": 195437749,
+      "model_id": "fox-new:b96e275f5d032f997307f6e71b9ade65b205db4a39bc21355c8fae952e908ccc",
+      "name": "アサルトリリィ",
+      "article_url": "https://www.slot-kitsune.com/l%E3%82%A2%E3%82%B5%E3%83%AB%E3%83%88%E3%83%AA%E3%83%AA%E3%82%A3/",
+      "risk": "HARSH_B",
+      "threshold_percent": 107,
+      "risk_reason": "310万Gサンプル＋閉店割低下Δ9.1pt。更新ライブ追随が必要。",
+      "deduction_mode": "CLOSING_DEDUCTION",
+      "input_unit": "G",
+      "display_unit": "G",
+      "display_multiplier": 1,
+      "notes": [
+        "区分ごとの前提を原表と照合する。朝一・ゾーン狙いにはこの天井表を転用しない。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "ボーナス間0スルー",
+          "borders": {
+            "105": {
+              "G0": 600,
+              "G3": 620,
+              "G2": 630,
+              "G1": 690
+            },
+            "107": {
+              "G0": 620,
+              "G3": 630,
+              "G2": 640,
+              "G1": 700
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "condition": "ボーナス間1スルー",
+          "borders": {
+            "105": {
+              "G0": 520,
+              "G3": 620,
+              "G2": 630,
+              "G1": null
+            },
+            "107": {
+              "G0": 620,
+              "G3": 630,
+              "G2": 640,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "condition": "ボーナス間2スルー",
+          "borders": {
+            "105": {
+              "G0": 650,
+              "G3": 660,
+              "G2": 660,
+              "G1": 720
+            },
+            "107": {
+              "G0": 660,
+              "G3": 660,
+              "G2": 670,
+              "G1": 730
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "condition": "ボーナス間3スルー",
+          "borders": {
+            "105": {
+              "G0": 420,
+              "G3": 420,
+              "G2": 430,
+              "G1": 590
+            },
+            "107": {
+              "G0": 430,
+              "G3": 440,
+              "G2": 520,
+              "G1": 600
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "condition": "AT間0スルー",
+          "borders": {
+            "105": {
+              "G0": 630,
+              "G3": 640,
+              "G2": 650,
+              "G1": 720
+            },
+            "107": {
+              "G0": 650,
+              "G3": 660,
+              "G2": 670,
+              "G1": 750
+            }
+          }
+        },
+        {
+          "id": "r6",
+          "condition": "AT間1スルー",
+          "borders": {
+            "105": {
+              "G0": 890,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": null,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r7",
+          "condition": "AT間2スルー",
+          "borders": {
+            "105": {
+              "G0": 1050,
+              "G3": 1050,
+              "G2": 1050,
+              "G1": 1080
+            },
+            "107": {
+              "G0": 1050,
+              "G3": 1050,
+              "G2": 1060,
+              "G1": 1090
+            }
+          }
+        },
+        {
+          "id": "r8",
+          "condition": "AT間3スルー",
+          "borders": {
+            "105": {
+              "G0": 950,
+              "G3": 950,
+              "G2": 950,
+              "G1": 950
+            },
+            "107": {
+              "G0": 950,
+              "G3": 950,
+              "G2": 950,
+              "G1": 960
+            }
+          }
+        }
+      ]
+    },
+    {
+      "machine_index": 40406570,
+      "model_id": "fox-new:2594bea0979699a0753a72900272deb6c3618364c158ae66244d4e76ac6cb05b",
+      "name": "ゼーガペインETR",
+      "article_url": "https://www.slot-kitsune.com/l%E3%82%BC%E3%83%BC%E3%82%AC%E3%83%9A%E3%82%A4%E3%83%B3etr/",
+      "risk": "HARSH_B",
+      "threshold_percent": 107,
+      "risk_reason": "350万Gサンプル＋Δ8.9pt。ゼーガシステムLv・サブ液晶の状態判別に依存。",
+      "deduction_mode": "CLOSING_DEDUCTION",
+      "input_unit": "G",
+      "display_unit": "G",
+      "display_multiplier": 1,
+      "notes": [
+        "天井狙い①は上位後・単発後を除く。",
+        "天井狙い②の表値が低くても状態確定が難しい。狐メモの実戦下限300G〜を確認し、表値だけで開始を決めない。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "天井狙い①下位AT後1000枚以下",
+          "borders": {
+            "105": {
+              "G0": 490,
+              "G3": 510,
+              "G2": 560,
+              "G1": 630
+            },
+            "107": {
+              "G0": 520,
+              "G3": 560,
+              "G2": 590,
+              "G1": 660
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "condition": "天井狙い②前回1000枚以上後",
+          "borders": {
+            "105": {
+              "G0": 40,
+              "G3": 60,
+              "G2": 240,
+              "G1": 470
+            },
+            "107": {
+              "G0": 70,
+              "G3": 250,
+              "G2": 310,
+              "G1": 560
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "condition": "単発後",
+          "borders": {
+            "105": {
+              "G0": 260,
+              "G3": 280,
+              "G2": 460,
+              "G1": 510
+            },
+            "107": {
+              "G0": 280,
+              "G3": 460,
+              "G2": 480,
+              "G1": 560
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "condition": "単発2連後",
+          "borders": {
+            "105": {
+              "G0": 200,
+              "G3": 210,
+              "G2": 430,
+              "G1": 540
+            },
+            "107": {
+              "G0": 430,
+              "G3": 450,
+              "G2": 460,
+              "G1": 550
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "condition": "単発3連後",
+          "borders": {
+            "105": {
+              "G0": 70,
+              "G3": 110,
+              "G2": 140,
+              "G1": 410
+            },
+            "107": {
+              "G0": 120,
+              "G3": 140,
+              "G2": 150,
+              "G1": 430
+            }
+          }
+        }
+      ]
+    },
+    {
+      "machine_index": 25,
+      "model_id": "fixed34:25",
+      "name": "スマスロ北斗の拳",
+      "article_url": "https://www.slot-kitsune.com/l%E5%8C%97%E6%96%97%E3%81%AE%E6%8B%B3/",
+      "risk": "HARSH_A",
+      "threshold_percent": 107,
+      "risk_reason": "閉店減算タブ未提供。終日107%を全時刻へ代用。",
+      "deduction_mode": "NO_TAB_DAILY_107",
+      "input_unit": "G",
+      "display_unit": "G",
+      "display_multiplier": 1,
+      "notes": [
+        "閉店減算は未検証。107%終日値の代用であり、時間別の減算計算ではない。",
+        "提案の21:00上限は使わず、本人決定の20:00で統一。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "朝一以外 天井狙い 0スルー",
+          "borders": {
+            "105": {
+              "G0": 490,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 550,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "condition": "朝2・差枚-1000〜-500枚後",
+          "borders": {
+            "105": {
+              "G0": 390,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 570,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "condition": "朝2・差枚-500〜0枚後",
+          "borders": {
+            "105": {
+              "G0": 410,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 500,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "condition": "朝2・差枚0〜500枚後",
+          "borders": {
+            "105": {
+              "G0": 500,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 570,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "condition": "朝2・差枚500〜1000枚後",
+          "borders": {
+            "105": {
+              "G0": 560,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 600,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r6",
+          "condition": "朝2・差枚1000〜1500枚後",
+          "borders": {
+            "105": {
+              "G0": 750,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 770,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "machine_index": 87,
+      "model_id": "published:スマスロキン肉マン~7人の悪魔超人編~",
+      "name": "スマスロキン肉マン",
+      "article_url": "https://www.slot-kitsune.com/%E3%82%AD%E3%83%B3%E8%82%89%E3%83%9E%E3%83%B3-7%E4%BA%BA%E3%81%AE%E6%82%AA%E9%AD%94%E8%B6%85%E4%BA%BA%E7%B7%A8-2/",
+      "risk": "HARSH_A",
+      "threshold_percent": 107,
+      "risk_reason": "閉店減算タブ未提供。成熟サンプルでも終日107%で代用。",
+      "deduction_mode": "NO_TAB_DAILY_107",
+      "input_unit": "G",
+      "display_unit": "G",
+      "display_multiplier": 1,
+      "notes": [
+        "朝回数の条件を一致させる。",
+        "閉店減算は未検証。107%終日値の代用であり、時間別の減算計算ではない。"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "condition": "朝一以外 天井狙い",
+          "borders": {
+            "105": {
+              "G0": 150,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 170,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "condition": "朝1",
+          "borders": {
+            "105": {
+              "G0": 210,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 230,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "condition": "朝2",
+          "borders": {
+            "105": {
+              "G0": 190,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 200,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "condition": "朝3",
+          "borders": {
+            "105": {
+              "G0": 160,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 180,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "condition": "朝4",
+          "borders": {
+            "105": {
+              "G0": 160,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 180,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r6",
+          "condition": "朝5",
+          "borders": {
+            "105": {
+              "G0": 130,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 150,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r7",
+          "condition": "朝6",
+          "borders": {
+            "105": {
+              "G0": 120,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 150,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r8",
+          "condition": "朝7",
+          "borders": {
+            "105": {
+              "G0": 100,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 120,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r9",
+          "condition": "朝8",
+          "borders": {
+            "105": {
+              "G0": 100,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 120,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r10",
+          "condition": "朝9",
+          "borders": {
+            "105": {
+              "G0": 20,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 60,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r11",
+          "condition": "朝10",
+          "borders": {
+            "105": {
+              "G0": 210,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 220,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r12",
+          "condition": "朝11",
+          "borders": {
+            "105": {
+              "G0": 230,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 250,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r13",
+          "condition": "朝12",
+          "borders": {
+            "105": {
+              "G0": 230,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 250,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r14",
+          "condition": "朝13",
+          "borders": {
+            "105": {
+              "G0": 240,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 250,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r15",
+          "condition": "朝14",
+          "borders": {
+            "105": {
+              "G0": 260,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 270,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "condition": "朝15",
+          "borders": {
+            "105": {
+              "G0": 230,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            },
+            "107": {
+              "G0": 240,
+              "G3": null,
+              "G2": null,
+              "G1": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sequence": 1
+}
