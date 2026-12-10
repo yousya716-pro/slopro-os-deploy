@@ -1,0 +1,236 @@
+[
+  {
+    "schema": "FOX_OWNER_LIVE_GUIDANCE_V1",
+    "machine_index": 195437749,
+    "model_id": "fox-new:b96e275f5d032f997307f6e71b9ade65b205db4a39bc21355c8fae952e908ccc",
+    "approval_id": "owner-new-machine-memo-summary-20261210-195437749",
+    "confirmed_on_jst": "2026-12-10",
+    "basis": "OWNER_PROVIDED_FOX_MEMO_SUMMARY",
+    "sample_label": "310万G",
+    "automatically_evaluable": false,
+    "sections": [
+      {
+        "title": "朝一以外・ボーナス間天井（下位AT後）",
+        "rows": [
+          {
+            "condition": "0〜2スルー",
+            "start": "570G〜",
+            "note": ""
+          },
+          {
+            "condition": "3スルー",
+            "start": "400G〜",
+            "note": ""
+          },
+          {
+            "condition": "4スルー以降",
+            "start": "0G〜",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "朝一以外・ボーナス間天井（上位AT後）",
+        "rows": [
+          {
+            "condition": "0スルー",
+            "start": "0〜300Gゾーン狙い",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "朝一以外・AT間天井（ボーナス間50G以下想定）",
+        "rows": [
+          {
+            "condition": "0〜2スルー",
+            "start": "1000G〜",
+            "note": ""
+          },
+          {
+            "condition": "3スルー",
+            "start": "840G〜",
+            "note": ""
+          },
+          {
+            "condition": "4スルー以降",
+            "start": "0G〜",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "朝一・ボーナス間",
+        "rows": [
+          {
+            "condition": "0スルー",
+            "start": "60G〜",
+            "note": ""
+          },
+          {
+            "condition": "1スルー",
+            "start": "600G〜",
+            "note": ""
+          },
+          {
+            "condition": "2スルー",
+            "start": "500G〜",
+            "note": ""
+          },
+          {
+            "condition": "3スルー以降",
+            "start": "0G〜",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "朝一・AT間",
+        "rows": [
+          {
+            "condition": "2スルー",
+            "start": "750G〜",
+            "note": ""
+          },
+          {
+            "condition": "3スルー以降",
+            "start": "0G〜",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "ボーダー・やめどき",
+        "rows": [
+          {
+            "condition": "ポイント",
+            "start": "460ptぐらいから",
+            "note": ""
+          },
+          {
+            "condition": "上位AT後",
+            "start": "引き戻しフォロー50G",
+            "note": "狙い目で打てる状況でなければやめる"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "notes": [
+      "表構成：朝一以外 ボーナス間/AT間 0〜3スルー、朝一 0〜2スルー、前回枚数別ボーナス間0スルー（300枚以内〜2500枚以上 7区分）、閉店減算（なし/3h/2h/1h前）"
+    ],
+    "sheet_status": "VERIFIED_EXPECTATION_TABLE_WITH_SEPARATE_OWNER_MEMO_SUMMARY"
+  },
+  {
+    "schema": "FOX_OWNER_LIVE_GUIDANCE_V1",
+    "machine_index": 40406570,
+    "model_id": "fox-new:2594bea0979699a0753a72900272deb6c3618364c158ae66244d4e76ac6cb05b",
+    "approval_id": "owner-new-machine-memo-summary-20261210-40406570",
+    "confirmed_on_jst": "2026-12-10",
+    "basis": "OWNER_PROVIDED_FOX_MEMO_SUMMARY",
+    "sample_label": "350万G",
+    "automatically_evaluable": false,
+    "sections": [
+      {
+        "title": "朝一以外・ボーナス単発連狙い",
+        "rows": [
+          {
+            "condition": "単発後",
+            "start": "160G〜",
+            "note": ""
+          },
+          {
+            "condition": "単発2連続以上後",
+            "start": "140G〜",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "朝一以外・前回枚数別",
+        "rows": [
+          {
+            "condition": "1000枚以下",
+            "start": "450G〜",
+            "note": ""
+          },
+          {
+            "condition": "1000枚以上・上位AT後",
+            "start": "300G〜",
+            "note": "ハル決戦敗北後は200G回す"
+          }
+        ]
+      },
+      {
+        "title": "朝一以外・CZ間天井／規定回数",
+        "rows": [
+          {
+            "condition": "CZ間天井（短縮）",
+            "start": "280G〜",
+            "note": ""
+          },
+          {
+            "condition": "CZ規定回数狙い",
+            "start": "6スルー〜",
+            "note": "ボーナスでもリセットされない"
+          }
+        ]
+      },
+      {
+        "title": "ゼーガシステム",
+        "rows": [
+          {
+            "condition": "レベル6以上",
+            "start": "打つ",
+            "note": "ボーナス2連するまで"
+          },
+          {
+            "condition": "サブ液晶 赤・紫・黒",
+            "start": "CZまで打つ",
+            "note": "LV6以上ならボーナス2連まで。赤は示唆"
+          }
+        ]
+      },
+      {
+        "title": "やめどき",
+        "rows": [
+          {
+            "condition": "CZ後",
+            "start": "10G様子見",
+            "note": ""
+          },
+          {
+            "condition": "ボーナス・AT後",
+            "start": "20G回してハズレ3連を引くまで",
+            "note": "続いてそうなら継続。狙い目メモで打てなさそうならやめる"
+          }
+        ]
+      },
+      {
+        "title": "朝一",
+        "rows": [
+          {
+            "condition": "天井狙い",
+            "start": "300G〜",
+            "note": ""
+          },
+          {
+            "condition": "CZ間天井",
+            "start": "80G〜",
+            "note": ""
+          },
+          {
+            "condition": "CZ規定回数",
+            "start": "5スルー〜",
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "notes": [
+      "表構成：朝一以外天井狙い①（下位AT後1000枚以下、上位後・単発後除く）②（前回1000枚以上後）、朝一、前回枚数別（200枚以内〜2500枚以上 7区分）、単発連（単発/2連/3連後）、閉店減算"
+    ],
+    "sheet_status": "VERIFIED_EXPECTATION_TABLE_WITH_SEPARATE_OWNER_MEMO_SUMMARY"
+  }
+]

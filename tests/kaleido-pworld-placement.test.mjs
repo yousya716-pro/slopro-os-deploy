@@ -54,6 +54,6 @@ test('wrong floors, counts, fabricated numbers and changed live identity fail cl
  dom.window.close();
 });
 test('owner floor scripts precede renderer and are cached with matching version',()=>{
- const html=read('index.html'),sw=read('sw.js');for(const f of ['kaleido-pworld-data-20261206.js?v=119','kaleido-pworld-placement-20261206.js?v=119']){assert.ok(html.indexOf(f)>0&&html.indexOf(f)<html.indexOf('four-store-maps-number-floor-20261004.js?v=132'));assert.ok(sw.includes(f));}
- assert.ok(sw.includes('slopro-public-shell-v132-retain-verified-numbers'));
+ const html=read('index.html'),sw=read('sw.js');for(const f of ['kaleido-pworld-data-20261206.js?v=119','kaleido-pworld-placement-20261206.js?v=119']){assert.ok(html.indexOf(f)>0&&html.indexOf(f)<html.indexOf('four-store-maps-number-floor-20261004.js?v=133'));assert.ok(sw.includes(f));}
+ assert.ok(sw.includes('slopro-public-shell-v133-new-machine-sheet-guidance'));
 });
