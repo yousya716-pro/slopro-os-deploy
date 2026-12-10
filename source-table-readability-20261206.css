@@ -29,3 +29,9 @@
 .source-condition-visible > small {display:block;font-size:10px;opacity:.85}
 .source-condition-values {display:flex;flex-wrap:wrap;gap:2px 8px}
 .source-condition-values > span {white-space:normal;overflow-wrap:anywhere;font-size:11px}
+
+/* Owner-confirmed memo summaries: keep thresholds visible with their conditions. */
+.owner-memo-guidance .conditions{table-layout:fixed;width:100%}
+.owner-memo-guidance .conditions td{padding:3px 4px;overflow-wrap:anywhere;line-height:1.25;vertical-align:top}
+.owner-memo-guidance .conditions td:first-child{width:64%;font-size:10px}
+.owner-memo-guidance .conditions td:last-child{width:36%;font-size:13px;font-weight:700}
