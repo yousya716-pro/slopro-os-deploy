@@ -75,7 +75,7 @@ test('owner live guidance remains primary through the map/detail memo rendering 
   assert.ok(root.querySelector('.owner-live-guidance'));assert.match(root.querySelector('.owner-live-guidance').textContent,/123G〜/);assert.match(root.querySelector('.owner-live-badge').textContent,/合成検証/);
   for(const n of [...root.querySelectorAll('td,p')].filter(n=>/旧条件/.test(n.textContent)))assert.ok(n.closest('details.owner-live-previous-sheet'),'old Sheet must remain historical');
   assert.match(root.querySelector('.owner-live-guidance').textContent,/追加の判定条件/);assert.match(root.querySelector('.owner-live-guidance').textContent,/狐の注記/);
-  const html=read('index.html');assert.ok(html.indexOf('all-targets-sheet-priority-20261004.js')<html.indexOf('owner-live-guidance-20261207.js'));assert.ok(html.indexOf('owner-live-guidance-20261207.js')<html.indexOf('source-reference-single-20261011.js'));assert.ok(read('sw.js').includes('./owner-live-guidance-20261207.js?v=135'));
+  const html=read('index.html');assert.ok(html.indexOf('all-targets-sheet-priority-20261004.js')<html.indexOf('owner-live-guidance-20261207.js'));assert.ok(html.indexOf('owner-live-guidance-20261207.js')<html.indexOf('source-reference-single-20261011.js'));assert.ok(read('sw.js').includes('./owner-live-guidance-20261207.js?v=136'));
  }finally{close();}
 });
 
