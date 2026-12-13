@@ -2,6 +2,13 @@
   "name": "slopro-production-presentation-tests",
   "private": true,
   "type": "module",
-  "scripts": {"test": "node scripts/validate-late-start-borders.mjs && node --test tests/*.test.mjs"},
-  "devDependencies": {"jsdom": "26.1.0"}
+  "scripts": {
+    "test": "node scripts/validate-late-start-borders.mjs && node --test tests/*.test.mjs",
+    "build": "node scripts/build-shell.mjs",
+    "check:build": "node scripts/build-shell.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9",
+    "jsdom": "26.1.0"
+  }
 }

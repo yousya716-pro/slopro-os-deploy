@@ -1,0 +1,75 @@
+{
+  "schema": "SLOPRO_STATIC_SHELL_V1",
+  "version": 137,
+  "cache_name": "slopro-public-shell-v137-3495d66add2e64af",
+  "bundles": [
+    "./assets/os-shell.f66df3dc7dcf3159.js",
+    "./assets/os-shell.b511573eeec24a50.css"
+  ],
+  "precache": [
+    "./index.html",
+    "./assets/os-shell.f66df3dc7dcf3159.js",
+    "./assets/os-shell.b511573eeec24a50.css",
+    "./manifest.webmanifest"
+  ],
+  "inputs": {
+    "js": [
+      "./config.js",
+      "./carousel-source-diagnostic-20261002.js",
+      "./source-row-semantics-20261201.js?v=124",
+      "./original-source-reference-received-fox-20261003.js?v=124",
+      "./fox-model-search-20261024.js?v=104",
+      "./all-targets-sheet-priority-20261004.js?v=137",
+      "./owner-live-guidance-20261207.js?v=137",
+      "./fox-auto-source-20261024.js?v=102",
+      "./source-zero-memo-20261005.js",
+      "./source-visibility-20261203.js?v=112",
+      "./installation-model-bindings-20261203.js?v=118",
+      "./vegas-pworld-placement-20261206.js?v=118",
+      "./kaleido-pworld-data-20261206.js?v=119",
+      "./kaleido-pworld-placement-20261206.js?v=119",
+      "./map-lending-policy-20261208.js?v=137",
+      "./daily-store-installations-20261208.js?v=137",
+      "./store-number-identities-20261209.js?v=137",
+      "./four-store-maps-number-floor-20261004.js?v=137",
+      "./source-reference-single-20261011.js",
+      "./source-table-readability-20261206.js?v=123",
+      "./store-map-loading-20261208.js?v=137",
+      "./late-start-borders-20261210.js?v=137",
+      "./field-source-session-20261213.js",
+      "./app-sheet-priority-20261004.js?v=137",
+      "./shell-update-20261213.js",
+      "./field-target-ui-v5.js",
+      "./sap-kitano-live-20261023.js",
+      "./sap-manual-20261101.js"
+    ],
+    "css": [
+      "./styles.css",
+      "./decision-ui.css",
+      "./field-reference-rollout-v6.css",
+      "./original-source-reference-20261002-dense.css",
+      "./all-targets-reference-20261002.css",
+      "./four-store-maps-header-compact-20261003.css",
+      "./patrol-ceiling-20261002.css",
+      "./received-fox-source-20261003.css",
+      "./fox-quick-reference-20261003.css",
+      "./source-zero-memo-20261005.css",
+      "./morning-postplay-20261005.css",
+      "./morning-opening-ev-20261005.css",
+      "./source-reference-links-20261011.css",
+      "./sap-kitano-live-20261022.css",
+      "./sap-manual-20261101.css",
+      "./source-table-readability-20261206.css?v=137",
+      "./late-start-borders-20261210.css?v=137",
+      "./loading-performance-20261213.css"
+    ]
+  },
+  "metrics": {
+    "before_files": 46,
+    "after_files": 2,
+    "before_bytes": 962438,
+    "after_bytes": 875878,
+    "before_gzip_bytes": 239262,
+    "after_gzip_bytes": 226646
+  }
+}

@@ -1,40 +1,16 @@
-const CACHE_NAME = 'slopro-public-shell-v136-morning-mode';
-const FILES = ['./late-start-borders-20261210.js?v=136','./late-start-borders-20261210.css?v=136','./late-start-borders-current.json','./store-map-loading-20261208.js?v=136', './map-lending-policy-20261208.js?v=136','./daily-store-installations-20261208.js?v=136', './owner-live-guidance-20261207.js?v=136', './source-table-readability-20261206.js?v=123', './source-table-readability-20261206.css?v=136', './kaleido-pworld-data-20261206.js?v=119', './kaleido-pworld-placement-20261206.js?v=119', './vegas-pworld-placement-20261206.js?v=118', './source-visibility-20261203.js?v=112', './source-row-semantics-20261201.js?v=124', './sap-manual-20261101.js', './sap-manual-20261101.css', './sap-kitano-live-20261023.js', './sap-kitano-live-20261022.css', './other-store-number-floors-current.json', './vegas-number-floor-current.json', './source-reference-single-20261011.js', './source-reference-overview-20261011.js', './source-reference-links-20261011.js', './source-reference-links-20261011.css', './morning-opening-ev-20261005.js', './morning-opening-ev-20261005.css', './morning-opening-20261005.js', './morning-postplay-20261005.css', './morning-postplay-20261005.js', './morning-floor-20261005.css', './morning-floor-20261005.js', './source-zero-memo-20261005.css', './source-zero-memo-20261005.js', './fox-quick-reference-20261003.css', './received-fox-source-20261003.css', './', './index.html', './styles.css', './decision-ui.css', './field-reference-rollout-v6.css', './config.js', './app-sheet-priority-20261004.js?v=136', './installation-model-bindings-20261203.js?v=118', './store-number-identities-20261209.js?v=136','./four-store-maps-number-floor-20261004.js?v=136', './four-store-maps-header-compact-20261003.css', './patrol-ceiling-20261002.css', './fourmaps-kabuki-b1-20261002.jpg', './fourmaps-kabuki-2-20261002.jpg', './fourmaps-kabuki-3-20261002.jpg', './fourmaps-kabuki-4-20261002.jpg', './fourmaps-kabuki-new2-20261002.jpg', './fourmaps-seibu-3-20261002.jpg', './fourmaps-seibu-4-20261002.jpg', './fourmaps-vegas-1-20261003.jpg',
-  './fourmaps-vegas-b1-20261002.jpg', './fourmaps-vegas-b2-20261002.jpg', './fourmaps-vegas-b3-20261002.jpg', './fourmaps-kaleido-1-20261002.jpg', './fourmaps-kaleido-2-20261002.jpg',
-  './fourmaps-kaleido-2-20261004.jpg', './fox-model-search-20261024.js?v=104', './all-targets-sheet-priority-20261004.js?v=136', './fox-auto-source-20261024.js?v=102', './all-targets-reference-20261002.css', './original-source-reference-received-fox-20261003.js?v=124', './original-source-reference-20261002-dense.css',
-  './field-target-ui-v5.js', './carousel-source-diagnostic-20261002.js', './carousel-diagnostic-20261001.css', './manifest.webmanifest'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES)));
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys
-        .filter((key) => key.startsWith('slopro-public-shell-') && key !== CACHE_NAME)
-        .map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)));
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data?.type === 'SLOPRO_CAROUSEL_DIAG_VERSION' && event.ports?.[0]) event.ports[0].postMessage({cache_name: CACHE_NAME});
+const BUILD={"cache_name":"slopro-public-shell-v137-3495d66add2e64af","bundles":["./assets/os-shell.f66df3dc7dcf3159.js","./assets/os-shell.b511573eeec24a50.css"],"precache":["./index.html","./assets/os-shell.f66df3dc7dcf3159.js","./assets/os-shell.b511573eeec24a50.css","./manifest.webmanifest"]};
+const CACHE_NAME=BUILD.cache_name,RUNTIME='slopro-public-images-v1';
+const scope=new URL('./',self.location.href),core=BUILD.precache.map(p=>new URL(p,scope).href),immutable=new Set(BUILD.bundles.map(p=>new URL(p,scope).href));
+async function checked(url,response){if(!response.ok)throw Error('SHELL_FETCH_FAILED');if(immutable.has(url)){const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('').slice(0,16);if(!url.includes('.'+digest+'.'))throw Error('SHELL_HASH_MISMATCH');}return response;}
+self.addEventListener('install',event=>event.waitUntil((async()=>{const responses=await Promise.all(core.map(async url=>checked(url,await fetch(url,{cache:'reload'}))));const html=await responses[0].clone().text();if(BUILD.bundles.some(path=>!html.includes(path)))throw Error('SHELL_INDEX_VERSION_MISMATCH');const cache=await caches.open(CACHE_NAME);await Promise.all(core.map((url,i)=>cache.put(url,responses[i])));})()));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('slopro-public-shell-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('message',event=>{if(event.data?.type==='SLOPRO_APPLY_SHELL_UPDATE')void self.skipWaiting();if(event.data?.type==='SLOPRO_CAROUSEL_DIAG_VERSION'&&event.ports?.[0])event.ports[0].postMessage({cache_name:CACHE_NAME});});
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+ // Never intercept API/auth requests, mutable inventory/Source JSON or arbitrary URLs.
+ if(immutable.has(url.href)){event.respondWith(caches.open(CACHE_NAME).then(async cache=>(await cache.match(request))??fetch(request).then(response=>checked(url.href,response)).then(response=>{event.waitUntil(cache.put(request,response.clone()));return response;})));return;}
+ const navigation=request.mode==='navigate'&&(url.pathname===scope.pathname||url.pathname===scope.pathname+'index.html');
+ if(navigation){event.respondWith(caches.open(CACHE_NAME).then(async cache=>(await cache.match(new URL('./index.html',scope).href))??fetch(request)));return;}
+ if(url.pathname===scope.pathname+'manifest.webmanifest'){event.respondWith(caches.open(CACHE_NAME).then(async cache=>(await cache.match(url.href))??fetch(request)));return;}
+ if(/^fourmaps-[a-z0-9-]+\.jpg$/.test(url.pathname.slice(scope.pathname.length))){event.respondWith(caches.open(RUNTIME).then(async cache=>{const cached=await cache.match(url.href);if(cached)return cached;const response=await fetch(request);if(response.ok){event.waitUntil((async()=>{await cache.put(url.href,response.clone());const keys=await cache.keys();for(const key of keys.slice(0,-20))await cache.delete(key);})());}return response;}));}
 });

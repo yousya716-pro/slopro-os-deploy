@@ -29,14 +29,14 @@ test('product copy states the correct loan-rate scope without changing source te
  const decoded=js.replace(/\\u([a-f\d]{4})/gi,(_,x)=>String.fromCharCode(parseInt(x,16)));
  assert.ok(decoded.includes('21.7円貸しの台を対象に、5.3円貸しの台を除外。'));
  assert.ok(!decoded.includes('21.7円・5.3円貸しの台を除外'));
- for(const file of ['index.html',...Array.from(read('index.html').matchAll(/<script[^>]+src="\.\/([^"?]+)/g),m=>m[1])])assert.ok(!read(file).includes('\uFFFD'),file);
+ for(const file of ['shell-template.html',...Array.from(read('shell-template.html').matchAll(/<script[^>]+src="\.\/([^"?]+)/g),m=>m[1])])assert.ok(!read(file).includes('\uFFFD'),file);
 });
 test('helper loads before both renderers and the service worker caches matching URLs',()=>{
- const html=read('index.html'),sw=read('sw.js'),helper='source-row-semantics-20261201.js';
- for(const asset of ['original-source-reference-received-fox-20261003.js?v=124','all-targets-sheet-priority-20261004.js?v=136']){
+ const html=read('shell-template.html'),sw=read('shell-assets.json'),helper='source-row-semantics-20261201.js';
+ for(const asset of ['original-source-reference-received-fox-20261003.js?v=124','all-targets-sheet-priority-20261004.js?v=137']){
   assert.ok(html.indexOf(helper)<html.indexOf(asset));assert.ok(sw.includes(asset));
  }
- assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v136-morning-mode'));
+ assert.ok(sw.includes(helper));assert.ok(sw.includes('slopro-public-shell-v137-'));
 });
 
 test('comment headings use matched markers and literal column headings are th',()=>{
