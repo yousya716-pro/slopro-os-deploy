@@ -1,0 +1,5 @@
+.number-order-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0;font-size:12px}
+.number-order-controls select{max-width:100%;min-width:0;background:#172c24;color:inherit;border:1px solid #486355;padding:5px}
+.number-order-controls small{flex-basis:100%}
+.machine-number-range{display:block;white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.35;margin-top:3px;color:#c2d9ca}
+.fr-rail-machine .machine-number-range{font-size:10px}
