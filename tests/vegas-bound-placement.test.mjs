@@ -50,7 +50,7 @@ test('actual authenticated map loader retries a legacy catalog once and never mo
   const {box,dom}=setup(),roster=box.__SLOPRO_INSTALLATION_BINDINGS__.approved;
   const current=roster.map(b=>({machine_index:b.machine_index,model_id:b.model_id}));
   const legacy=current.filter(m=>m.machine_index<=153);let calls=0,mounted=0,html='';
-  box.rs=async()=>{calls++;return{machines:calls>=2&&readyAfterRetry?current:legacy,legacy_rules:{1:[]},store_maps:{fixture:true}}};
+  box.U={id:"owner"};box.H="home";box.rs=async()=>{calls++;return{machines:calls>=2&&readyAfterRetry?current:legacy,legacy_rules:{1:[]},store_maps:{fixture:true}}};
   box.In=v=>v;box.Z=value=>{html=value;dom.window.document.body.innerHTML=value};box.R=v=>v;box.fieldLoadMessage=e=>{throw Error('unexpected map loader error: '+e.message)};box.Rt=()=>{};box.Qn=()=>{};box.Q=null;box.Je=null;
   box.__SLOPRO_ALL_TARGETS__={accept:p=>p.machines};box.__SLOPRO_FOUR_STORE_MAPS__={mount:()=>{mounted++}};
   assert.equal(box.__SLOPRO_INSTALLATION_BINDINGS__.catalogReady(current),true);assert.equal(box.__SLOPRO_INSTALLATION_BINDINGS__.catalogReady(legacy),false);
