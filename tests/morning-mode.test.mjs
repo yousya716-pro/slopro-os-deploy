@@ -3,7 +3,7 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const wait=()=>new Promise(resolve=>setTimeout(resolve,0));
 function setup(){
  const dom=new JSDOM('<main id="app"></main>',{runScripts:'outside-only',url:'https://offline.test/'}),w=dom.window,observers=[];const Observer=w.MutationObserver;w.MutationObserver=class extends Observer{constructor(fn){super(fn);observers.push(this)}};w.structuredClone=structuredClone;w.fetch=async()=>({ok:false});w.CSS={escape:s=>s};
- for(const f of['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','owner-live-guidance-20261207.js'])w.eval(read(f));
+ for(const f of['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','owner-live-guidance-20261207.js','number-order-20261213.js'])w.eval(read(f));
  w.eval(read('four-store-maps-number-floor-20261004.js').replace('window.__SLOPRO_FOUR_STORE_MAPS__=','globalThis.seedMap=(payload,machines,options)=>{D={payload,machines:new Map(machines.map(m=>[m.machine_index,m])),...options};M(options.initialStore??payload.stores[0].store_id);};window.__SLOPRO_FOUR_STORE_MAPS__='));
  // The API envelope validator is covered separately; feed already accepted model rows here.
  w.__SLOPRO_ALL_TARGETS__.accept=p=>p.machines;
@@ -28,4 +28,14 @@ test('morning details and rail changes show morning only, preserve conditions an
 });
 test('detail rail is always rebound even when map context is unavailable',()=>{
  const env=setup(),{w}=env;try{w.__SLOPRO_FOUR_STORE_MAPS__.context=()=>'';let calls=0;w.Qn=()=>{calls++};w.renderFieldMachine(2);w.document.querySelector('[data-field-rail="11"]').click();assert.equal(calls,1);}finally{env.close()}
+});
+
+test('morning and opening-zero lists use local floor minimum numbers and show accurate non-contiguous ranges',async()=>{
+ const env=setup(),{w,models,payload,options}=env;try{
+ for(const store of payload.stores)for(const floor of store.floors)floor.runtime_numbers=[{machine_index:2,machine_number:'100'},{machine_index:2,machine_number:'11'},{machine_index:11,machine_number:'9'}];
+ await w.__SLOPRO_FOUR_STORE_MAPS__.mount(payload,models,options);await w.__SLOPRO_MORNING_FLOOR__.open();
+ assert.deepEqual([...w.document.querySelectorAll('[data-morning-machine]')].map(n=>Number(n.dataset.morningMachine)),[11,2]);
+ assert.equal(w.document.querySelector('[data-morning-machine="2"] .machine-number-range').textContent,'台 11・100');
+ assert.match(w.document.querySelector('.morning-main').textContent,/140G〜/);assert.match(w.document.querySelector('.morning-main').textContent,/80G〜/);
+ }finally{env.close()}
 });
