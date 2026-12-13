@@ -35,5 +35,5 @@ test('actual map renderer hides missing Source using the full roster and preserv
 });
 test('policy requires an explicit no-ceiling choice and loads after the catalog, before map rendering',()=>{
  const box=vm.createContext({});vm.runInContext(read('source-visibility-20261203.js'),box);assert.throws(()=>box.__SLOPRO_SOURCE_VISIBILITY__.createPolicy({}),/UNAPPROVED/);
- const html=read('index.html'),sw=read('sw.js');assert.ok(html.indexOf('all-targets-sheet-priority')<html.indexOf('source-visibility-20261203'));assert.ok(html.indexOf('source-visibility-20261203')<html.indexOf('four-store-maps-number-floor'));assert.ok(sw.includes('source-visibility-20261203.js?v=112'));
+ const html=read('shell-template.html'),sw=read('shell-assets.json');assert.ok(html.indexOf('all-targets-sheet-priority')<html.indexOf('source-visibility-20261203'));assert.ok(html.indexOf('source-visibility-20261203')<html.indexOf('four-store-maps-number-floor'));assert.ok(sw.includes('source-visibility-20261203.js?v=112'));
 });

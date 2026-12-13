@@ -19,6 +19,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate source headings, product copy and production renderer
         run: |
+          npm run check:build
           node scripts/validate-late-start-borders.mjs
           node --test tests/*.test.mjs
       - name: Validate provider holds without network access
@@ -58,22 +59,22 @@ jobs:
               assert image["current_on_site_verified"] is False and image["geometry_verified"] is True and image["image_content_updated_at"] is None
               raw=base64.b64decode(image["image_base64"],validate=True)
               assert raw[:3]==bytes([255,216,255]) and len(raw)<=500000 and hashlib.sha256(raw).hexdigest()==image["image_sha256"]
-          html=Path("index.html").read_text()
-          sw=Path("sw.js").read_text()
+          html=Path("shell-template.html").read_text()
+          sw=Path("shell-assets.json").read_text()
           css=Path("field-reference-rollout-v6.css").read_text()
           assert chr(92)+"n" not in html, "literal backslash-n found in index.html"
           assert '<link rel="stylesheet" href="./field-reference-rollout-v6.css">' in html
-          assert '<script src="./app-sheet-priority-20261004.js?v=136"></script>' in html
+          assert '<script src="./app-sheet-priority-20261004.js?v=137"></script>' in html
           assert '<script src="./source-zero-memo-20261005.js"></script>' in html
           assert '<link rel="stylesheet" href="./source-zero-memo-20261005.css">' in html
           assert '<script src="./field-target-ui-v5.js"></script>' in html
-          assert "'./field-target-ui-v5.js'" in sw
+          assert "./field-target-ui-v5.js" in sw
           assert 'field-reference-v5.js' not in html
           assert 'field-reference-v12.css' not in html
           assert 'field-carousel-v25.css' not in html
-          assert "'./field-reference-rollout-v6.css'" in sw
-          assert "'./app-sheet-priority-20261004.js?v=136'" in sw
-          assert "slopro-public-shell-v136-morning-mode" in sw
+          assert "./field-reference-rollout-v6.css" in sw
+          assert "./app-sheet-priority-20261004.js?v=137" in sw
+          assert "slopro-public-shell-v137-" in sw
           assert 'sap-kitano-live-20261023.js' in html and 'sap-kitano-live-20261023.js' in sw and Path('sap-kitano-live-20261023.js').is_file()
           assert "calc(66.6667% - 4px)" in css
           assert "scroll-snap-type:x mandatory" in css
@@ -98,7 +99,7 @@ jobs:
               assert asset in html and asset in sw and Path(asset).is_file()
           map_images=list(Path(".").glob("fourmaps-*-20261002.jpg"))
           assert len(map_images)==12
-          assert all("./"+p.name in sw for p in map_images)
+          assert all(p.stat().st_size > 0 for p in map_images)  # Loaded and cached on demand, not during shell install.
           for asset in ["fox-quick-reference-20261003.css", "received-fox-source-20261003.css", "all-targets-sheet-priority-20261004.js", "all-targets-reference-20261002.css"]:
               assert asset in html and asset in sw and Path(asset).is_file()
           for asset in ["fox-quick-reference-20261003.css", "original-source-reference-received-fox-20261003.js", "carousel-source-diagnostic-20261002.js", "original-source-reference-20261002-dense.css"]:
@@ -117,7 +118,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib,json,pathlib,time,urllib.request
-          names=['late-start-borders-20261210.js','late-start-borders-20261210.css','late-start-borders-current.json','daily-store-installations-20261208.js','store-map-loading-20261208.js','map-lending-policy-20261208.js','owner-live-guidance-20261207.js','source-table-readability-20261206.js','source-table-readability-20261206.css','kaleido-pworld-data-20261206.js','kaleido-pworld-placement-20261206.js','kaleido-pworld-placement-20261206.json','app-sheet-priority-20261004.js','vegas-pworld-placement-20261206.js','vegas-number-floor-current.json','sap-manual-20261101.js','sap-manual-20261101.css','index.html','sw.js','source-row-semantics-20261201.js','all-targets-sheet-priority-20261004.js','original-source-reference-received-fox-20261003.js','sap-kitano-live-20261023.js','installation-model-bindings-20261203.js','four-store-maps-number-floor-20261004.js']
+          names=json.loads(pathlib.Path('shell-assets.json').read_text())['bundles']+['index.html','sw.js','manifest.webmanifest','shell-assets.json']
+          names=[name.removeprefix('./') for name in names]
           expected={name:hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest() for name in names}
           verified={}
           deadline=time.monotonic()+150
@@ -127,8 +129,8 @@ jobs:
                   try:
                       url='https://yousya716-pro.github.io/slopro-os-deploy/'+name+'?os_release=20261207-owner-live-guidance'
                       with urllib.request.urlopen(url,timeout=12) as response:
-                          body=response.read(500001)
-                          if response.status==200 and len(body)<=500000 and hashlib.sha256(body).hexdigest()==expected[name]:
+                          body=response.read(1500001)
+                          if response.status==200 and len(body)<=1500000 and hashlib.sha256(body).hexdigest()==expected[name]:
                               verified[name]={'name':name,'http_status':200,'sha256_match':True}
                   except Exception:pass
               if len(verified)==len(names):break

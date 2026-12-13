@@ -12,7 +12,7 @@ test('browser layout keeps CZ and AT values plus skip counts in the initial narr
   closeBrowser=()=>send('Browser.close');
   socket.addEventListener('close',()=>{for(const item of pending.values())item.reject(Error('CHROME_CONNECTION_CLOSED'));pending.clear()});
   const target=await send('Target.createTarget',{url:'about:blank'}),{sessionId}=await send('Target.attachToTarget',{targetId:target.targetId,flatten:true});
-  const styles=[...read('index.html').matchAll(/<link rel="stylesheet" href="\.\/([^"?]+)(?:\?[^\"]*)?">/g)].map(m=>read(m[1])).join('\n');
+  const styles=[...read('shell-template.html').matchAll(/<link rel="stylesheet" href="\.\/([^"?]+)(?:\?[^\"]*)?">/g)].map(m=>read(m[1])).join('\n');
   const scripts=['source-row-semantics-20261201.js','original-source-reference-received-fox-20261003.js','all-targets-sheet-priority-20261004.js','source-zero-memo-20261005.js','source-reference-single-20261011.js','source-table-readability-20261206.js'].map(read);
   for(const viewport of [320,390,768])for(const pane of (viewport>=390?[180,256,305]:[180,256])){
    await send('Emulation.setDeviceMetricsOverride',{width:viewport,height:900,deviceScaleFactor:1,mobile:true},sessionId);

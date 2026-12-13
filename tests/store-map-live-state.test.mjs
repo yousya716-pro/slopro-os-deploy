@@ -42,6 +42,6 @@ test('46-only lending projection removes the uniquely identified 6.25 snapshot e
  assert.equal(JSON.stringify(p.apply(out)),JSON.stringify(out));
 });
 test('production shell loads the cache service before app and gives only the store API an eight-second deadline',()=>{
- const html=read('index.html'),app=read('app-sheet-priority-20261004.js');assert.ok(html.indexOf('store-map-loading-20261208.js')<html.indexOf('app-sheet-priority-20261004.js'));
+ const html=read('shell-template.html'),app=read('app-sheet-priority-20261004.js');assert.ok(html.indexOf('store-map-loading-20261208.js')<html.indexOf('app-sheet-priority-20261004.js'));
  assert.ok(app.includes('s==="pwa-store-map-api"?8000:'));assert.ok(app.includes('scope:U?.id'));assert.ok(app.includes('slopro-store-map-refreshed'));
 });
