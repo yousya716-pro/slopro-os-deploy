@@ -30,12 +30,12 @@ test('detail rail is always rebound even when map context is unavailable',()=>{
  const env=setup(),{w}=env;try{w.__SLOPRO_FOUR_STORE_MAPS__.context=()=>'';let calls=0;w.Qn=()=>{calls++};w.renderFieldMachine(2);w.document.querySelector('[data-field-rail="11"]').click();assert.equal(calls,1);}finally{env.close()}
 });
 
-test('morning and opening-zero lists use local floor minimum numbers and show accurate non-contiguous ranges',async()=>{
+test('morning and opening-zero lists use local floor minimum numbers and omit number labels',async()=>{
  const env=setup(),{w,models,payload,options}=env;try{
  for(const store of payload.stores)for(const floor of store.floors)floor.runtime_numbers=[{machine_index:2,machine_number:'100'},{machine_index:2,machine_number:'11'},{machine_index:11,machine_number:'9'}];
  await w.__SLOPRO_FOUR_STORE_MAPS__.mount(payload,models,options);await w.__SLOPRO_MORNING_FLOOR__.open();
  assert.deepEqual([...w.document.querySelectorAll('[data-morning-machine]')].map(n=>Number(n.dataset.morningMachine)),[11,2]);
- assert.equal(w.document.querySelector('[data-morning-machine="2"] .machine-number-range').textContent,'台 11・100');
+ assert.equal(w.document.querySelector('.machine-number-range'),null);
  assert.match(w.document.querySelector('.morning-main').textContent,/140G〜/);assert.match(w.document.querySelector('.morning-main').textContent,/80G〜/);
  }finally{env.close()}
 });
