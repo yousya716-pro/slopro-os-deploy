@@ -11,3 +11,17 @@ export function syntheticQuickSource(){
  const rows=['【通常】','『合成前提』','0スルー','234G〜','2スルー以降','345G〜'].map((text,i)=>({row:i+1,section:'normal',cells:[text]}));
  return{machine_index:232917677,machine_name:'合成ガンゲイル早見表',target_status:'TARGET_COMPLETE',source_details:{rows,blocks:[{type:'RECEIVED_FOX_COMMENT',title:'合成検証',rows}]}};
 }
+
+// The mirror may leave a data row as meta; explicit phase headings own its display scope.
+export function syntheticMorningSource(){
+ const model=syntheticSource();model.source_details.rows.push(
+  {row:58,section:'morning',cells:['朝一']},
+  {row:60,section:'morning',cells:[null,'CZ間天井狙い']},
+  {row:61,section:'morning',cells:[null,'スルー',null,null,'50貸50交換','46貸52交換 460枚再プレイ']},
+  {row:62,section:'morning',cells:[null,'0スルー',null,null,'111G～','222G～（333G～）']},
+  {row:65,section:'morning',cells:[null,'AT間天井狙い（CZ間50G以下想定）']},
+  {row:66,section:'morning',cells:[null,'スルー',null,null,'50貸50交換','46貸52交換 460枚再プレイ']},
+  {row:67,section:'meta',cells:[null,'2スルー以降',null,null,'666G～','777G～']},
+  {row:69,section:'morning',cells:['ボーダー調整要素']}
+ );return model;
+}
