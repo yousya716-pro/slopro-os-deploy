@@ -168,12 +168,12 @@ function mount(w) {
     const home = app.querySelector('.home-panel');
     if (home && !home.querySelector('[data-sap-manual-open]')) {
       const button = doc.createElement('button'); button.type = 'button'; button.className = 'store-entry sap-manual-entry';
-      button.setAttribute('data-sap-manual-open', ''); button.innerHTML = '<strong>ジャグラー · 手入力判定</strong><span>機種・BB・RB・合算から計算</span>'; home.append(button);
+      button.setAttribute('data-sap-manual-open', ''); button.hidden = window.__SLOPRO_HOME_MENU__?.juggler === false; button.innerHTML = '<strong>ジャグラー · 手入力判定</strong><span>機種・BB・RB・合算から計算</span>'; home.append(button);
     }
     for (const heading of app.querySelectorAll('.sap-heading')) {
       if (!heading.parentElement.querySelector('.sap-manual-toolbar')) {
         const row = doc.createElement('div'); row.className = 'sap-manual-toolbar';
-        const button = doc.createElement('button'); button.type = 'button'; button.setAttribute('data-sap-manual-open', ''); button.textContent = '手入力で判定';
+        const button = doc.createElement('button'); button.type = 'button'; button.setAttribute('data-sap-manual-open', ''); button.hidden = window.__SLOPRO_HOME_MENU__?.juggler === false; button.textContent = '手入力で判定';
         row.append(button); heading.after(row);
       }
     }
