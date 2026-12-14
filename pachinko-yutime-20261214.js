@@ -3,7 +3,7 @@
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const label = row => row.kind === 'provisional' && row.line === '0〜' ? '0〜（仮）' : row.line;
   function rows(store) {
-    return store.rows.slice().sort((a,b) => a.number-b.number).map(row => `<li class="yt-row" data-yt-number="${row.number}"><strong class="yt-number">${row.number}</strong><div class="yt-model"><span>${esc(row.name)}</span><small>${row.kind === 'provisional' ? '<b class="yt-badge">仮</b> 仮回転率 ' + esc(row.rate.replaceAll('回転率','').replaceAll('仮','')) : row.kind === 'unknown' ? '回転率未確定・算出不可' : '実測回転率 ' + esc(row.rate)}${row.kind === 'unknown' ? '' : '／千円'}</small></div><strong class="yt-line">${esc(label(row)).replace('／','／<wbr>')}</strong></li>`).join('');
+    return store.rows.slice().sort((a,b) => a.number-b.number).map(row => `<li class="yt-row" data-yt-number="${row.number}"><strong class="yt-number">${row.number}</strong><div class="yt-model"><span>${esc(row.name)}</span><small>${row.kind === 'provisional' ? '<b class="yt-badge">仮</b> 仮回転率 ' + esc(row.rate.replaceAll('回転率','').replaceAll('仮','')) : row.kind === 'unknown' ? '回転率未確定・算出不可' : (row.kind === 'measured8' ? '実測回転率（8日分） ' : '実測回転率 ') + esc(row.rate)}${row.kind === 'unknown' ? '' : '／千円'}</small></div><strong class="yt-line">${esc(label(row)).replace('／','／<wbr>')}</strong></li>`).join('');
   }
   function variables() {
     return data.variables.map(row => `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(row.activation)} · 単発後基準・仮前提</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${esc(line.endsWith('〜') ? line : line+'〜')}</dd></div>`).join('')}</dl></details>`).join('');

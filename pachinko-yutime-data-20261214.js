@@ -176,44 +176,44 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 3127,
           "name": "シンフォギア2 1/77",
-          "rate": "回転率17.9仮",
-          "line": "75〜",
-          "kind": "provisional"
+          "rate": "16.2",
+          "line": "110〜",
+          "kind": "measured8"
         },
         {
           "number": 3133,
           "name": "野生の王国6",
-          "rate": "回転率19.2仮",
-          "line": "139〜",
-          "kind": "provisional"
+          "rate": "15.2",
+          "line": "227〜",
+          "kind": "measured8"
         },
         {
           "number": 3142,
           "name": "超電磁砲最強御坂",
-          "rate": "回転率20.1仮",
-          "line": "77〜",
-          "kind": "provisional"
+          "rate": "15.9",
+          "line": "165〜",
+          "kind": "measured8"
         },
         {
           "number": 3143,
           "name": "花の慶次87",
-          "rate": "回転率18.7仮",
-          "line": "101〜",
-          "kind": "provisional"
+          "rate": "13.7",
+          "line": "170〜",
+          "kind": "measured8"
         },
         {
           "number": 3163,
           "name": "電音部4500",
-          "rate": "回転率32.7仮",
-          "line": "393〜",
-          "kind": "provisional"
+          "rate": "25.6",
+          "line": "455〜",
+          "kind": "measured8"
         },
         {
           "number": 3234,
           "name": "eACわんわん",
-          "rate": "77ver.回転率18.5仮／49ver.回転率19.7仮",
-          "line": "緑37〜／赤59〜",
-          "kind": "provisional"
+          "rate": "15.8",
+          "line": "緑66〜／赤93〜",
+          "kind": "measured8"
         },
         {
           "number": 3250,
@@ -281,16 +281,16 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 3405,
           "name": "PAわんわん",
-          "rate": "回転率18.7仮",
-          "line": "0〜",
-          "kind": "provisional"
+          "rate": "14.5",
+          "line": "91〜",
+          "kind": "measured8"
         },
         {
           "number": 3406,
           "name": "ギンギラ強99",
-          "rate": "回転率19.5仮",
-          "line": "103〜",
-          "kind": "provisional"
+          "rate": "15.3",
+          "line": "184〜",
+          "kind": "measured8"
         },
         {
           "number": 3407,
@@ -308,16 +308,16 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 1057,
           "name": "乃木坂46",
-          "rate": "回転率20.7仮",
-          "line": "105〜",
-          "kind": "provisional"
+          "rate": "14.6",
+          "line": "368〜",
+          "kind": "measured8"
         },
         {
           "number": 1058,
           "name": "乃木坂46",
-          "rate": "回転率20.7仮",
-          "line": "105〜",
-          "kind": "provisional"
+          "rate": "17.0",
+          "line": "294〜",
+          "kind": "measured8"
         },
         {
           "number": 1224,
@@ -371,16 +371,16 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 2057,
           "name": "eACわんわん",
-          "rate": "77ver.回転率18.5仮／49ver.回転率19.7仮",
-          "line": "緑37〜／赤59〜",
-          "kind": "provisional"
+          "rate": "15.3",
+          "line": "緑70〜／赤96〜",
+          "kind": "measured8"
         },
         {
           "number": 2064,
           "name": "華牌RR",
-          "rate": "回転率18.7仮",
-          "line": "37〜",
-          "kind": "provisional"
+          "rate": "16.4",
+          "line": "49〜",
+          "kind": "measured8"
         },
         {
           "number": 2066,
@@ -392,79 +392,79 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 2113,
           "name": "エウレカZERO",
-          "rate": "回転率18.6仮",
-          "line": "0〜",
-          "kind": "provisional"
+          "rate": "16.1",
+          "line": "36〜",
+          "kind": "measured8"
         },
         {
           "number": 2115,
           "name": "ガールフレンド99",
-          "rate": "回転率19.4仮",
-          "line": "95〜",
-          "kind": "provisional"
+          "rate": "15.7",
+          "line": "160〜",
+          "kind": "measured8"
         },
         {
           "number": 2117,
           "name": "コードギアスLight",
-          "rate": "回転率22.2仮",
-          "line": "0〜",
-          "kind": "provisional"
+          "rate": "15.6",
+          "line": "129〜",
+          "kind": "measured8"
         },
         {
           "number": 2118,
           "name": "蒼天の拳双龍",
-          "rate": "回転率20.2仮",
-          "line": "0〜",
-          "kind": "provisional"
+          "rate": "17.0",
+          "line": "65〜",
+          "kind": "measured8"
         },
         {
           "number": 2122,
           "name": "ヤマトLIGHT",
-          "rate": "回転率18.1仮",
-          "line": "49〜",
-          "kind": "provisional"
+          "rate": "15.1",
+          "line": "107〜",
+          "kind": "measured8"
         },
         {
           "number": 2123,
           "name": "デビルマン黄金",
-          "rate": "回転率18.6仮",
-          "line": "12〜",
-          "kind": "provisional"
+          "rate": "13.0",
+          "line": "129〜",
+          "kind": "measured8"
         },
         {
           "number": 2125,
           "name": "物語セカンド",
-          "rate": "回転率20.2仮",
-          "line": "0〜",
-          "kind": "provisional"
+          "rate": "15.7",
+          "line": "86〜",
+          "kind": "measured8"
         },
         {
           "number": 2126,
           "name": "シンフォギア2 1/77",
-          "rate": "回転率17.9仮",
-          "line": "75〜",
-          "kind": "provisional"
+          "rate": "16.8",
+          "line": "101〜",
+          "kind": "measured8"
         },
         {
           "number": 2127,
           "name": "戦国コレ天魔99",
-          "rate": "回転率19.3仮",
-          "line": "87〜",
-          "kind": "provisional"
+          "rate": "13.9",
+          "line": "196〜",
+          "kind": "measured8"
         },
         {
           "number": 2128,
           "name": "モモキュンGCA",
-          "rate": "回転率18.4仮",
-          "line": "30〜",
-          "kind": "provisional"
+          "rate": "16.9",
+          "line": "77〜",
+          "kind": "measured8"
         },
         {
           "number": 2129,
           "name": "ユニコーンLIGHT",
-          "rate": "回転率20.0仮",
-          "line": "102〜",
-          "kind": "provisional"
+          "rate": "16.6",
+          "line": "171〜",
+          "kind": "measured8"
         }
       ]
     }
@@ -727,10 +727,10 @@ window.__SLOPRO_YUTIME_DATA__ = {
     "ラインはカウンター表示値。表示以上で捨てられていたら時給1,500円以上見込み（持ち玉2,500玉・28玉交換・電サポ玉増減0前提）。",
     "遊タイムは大当り間で1回のみ。消化済みの台は表示が深くても狙えない。液晶カウントダウンが最終確認。",
     "表示ズレ機種：野生の王国6は表示349付近発動、蒼天の拳双龍は連チャン後270、デビルマン黄金は連チャン後320、ガールフレンド99は連チャン後369、PAわんわんはRUSH後300、エウレカZEROは連チャン後約350、戦国コレ天魔99は表示334発動。",
-    "仮ラインは回転率実測が進んだら実測値に置き換えます。",
-    "仮ライン0〜は朝一から無条件に打てる意味ではありません。実測までは変数表の回転率15〜17を保守側の目安にしてください。",
+    "海系以外の回転率は2026-12-07〜14の8日分実測（中央値）。時間当たり回転数は甘海系前提の仮置きのため、実測が進んだら再計算します",
+    "変数表の0〜は、指定の回転率・計算前提での参考値です。朝一から無条件に打てる意味ではありません。",
     "eACわんわんは緑枠77ver.／赤枠49ver.。座る前に枠色を確認してください。",
-    "海系以外はボーダー+1.5の仮回転率、消化速度・獲得玉数等も仮前提です。海系回転率は台データ蓄積の中央値です。",
+    "海系以外のラインは8日分の中央値で計算（有効日数4〜8日）。回転率30超・10未満・総スタート50未満の日や計算不可日は除外。海系回転率は従来の台データ蓄積の中央値です。消化速度・獲得玉数等の仮前提は残ります。",
     "回転率19超の海系（2196・2200・2201・2203・3255）はグラフ目視誤差の可能性があるため最初の千円で確認。3255はサンプル薄（n=2）。",
     "台番はみんレポ2026-12-12・13時点。入替で変わる場合があります。現在回転数・空席状態は取得していません。",
     "西武1222・1223は遊タイム非搭載のため対象外です。"
