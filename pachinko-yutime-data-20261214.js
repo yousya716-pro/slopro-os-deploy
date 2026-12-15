@@ -1,5 +1,5 @@
 window.__SLOPRO_YUTIME_DATA__ = {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "stores": [
     {
       "id": "kabuki",
@@ -315,8 +315,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 1058,
           "name": "乃木坂46",
-          "rate": "17.0",
-          "line": "294〜",
+          "rate": "18.1",
+          "line": "252〜",
           "kind": "measured8"
         },
         {
@@ -413,8 +413,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "number": 2118,
           "name": "蒼天の拳双龍",
-          "rate": "17.0",
-          "line": "65〜",
+          "rate": "18.15",
+          "line": "42〜",
           "kind": "measured8"
         },
         {
