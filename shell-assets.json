@@ -1,14 +1,14 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
-  "version": 145,
-  "cache_name": "slopro-public-shell-v145-23b5748f7ee86389",
+  "version": 146,
+  "cache_name": "slopro-public-shell-v146-735432622563b3ab",
   "bundles": [
-    "./assets/os-shell.1d957548a1fba308.js",
+    "./assets/os-shell.d5df76a52a185f5c.js",
     "./assets/os-shell.043d82c777b368d7.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.1d957548a1fba308.js",
+    "./assets/os-shell.d5df76a52a185f5c.js",
     "./assets/os-shell.043d82c777b368d7.css",
     "./manifest.webmanifest"
   ],
@@ -19,8 +19,8 @@
       "./source-row-semantics-20261201.js?v=124",
       "./original-source-reference-received-fox-20261003.js?v=124",
       "./fox-model-search-20261024.js?v=104",
-      "./all-targets-sheet-priority-20261004.js?v=145",
-      "./owner-live-guidance-20261207.js?v=145",
+      "./all-targets-sheet-priority-20261004.js?v=146",
+      "./owner-live-guidance-20261207.js?v=146",
       "./fox-auto-source-20261024.js?v=102",
       "./source-zero-memo-20261005.js",
       "./source-visibility-20261203.js?v=112",
@@ -28,20 +28,20 @@
       "./vegas-pworld-placement-20261206.js?v=118",
       "./kaleido-pworld-data-20261206.js?v=119",
       "./kaleido-pworld-placement-20261206.js?v=119",
-      "./map-lending-policy-20261208.js?v=145",
-      "./daily-store-installations-20261208.js?v=145",
-      "./store-number-identities-20261209.js?v=145",
+      "./map-lending-policy-20261208.js?v=146",
+      "./daily-store-installations-20261208.js?v=146",
+      "./store-number-identities-20261209.js?v=146",
       "./number-order-20261213.js",
-      "./four-store-maps-number-floor-20261004.js?v=145",
+      "./four-store-maps-number-floor-20261004.js?v=146",
       "./source-reference-single-20261011.js",
       "./source-table-readability-20261206.js?v=123",
-      "./store-map-loading-20261208.js?v=145",
-      "./late-start-borders-20261210.js?v=145",
+      "./store-map-loading-20261208.js?v=146",
+      "./late-start-borders-20261210.js?v=146",
       "./field-source-session-20261213.js",
       "./home-menu-policy-20261214.js",
       "./pachinko-yutime-data-20261214.js",
       "./pachinko-yutime-20261214.js",
-      "./app-sheet-priority-20261004.js?v=145",
+      "./app-sheet-priority-20261004.js?v=146",
       "./shell-update-20261213.js",
       "./field-target-ui-v5.js",
       "./sap-kitano-live-20261023.js",
@@ -63,8 +63,8 @@
       "./source-reference-links-20261011.css",
       "./sap-kitano-live-20261022.css",
       "./sap-manual-20261101.css",
-      "./source-table-readability-20261206.css?v=145",
-      "./late-start-borders-20261210.css?v=145",
+      "./source-table-readability-20261206.css?v=146",
+      "./late-start-borders-20261210.css?v=146",
       "./loading-performance-20261213.css",
       "./number-order-20261213.css",
       "./pachinko-yutime-20261214.css"
@@ -73,9 +73,9 @@
   "metrics": {
     "before_files": 52,
     "after_files": 2,
-    "before_bytes": 992418,
-    "after_bytes": 895673,
-    "before_gzip_bytes": 247022,
-    "after_gzip_bytes": 232989
+    "before_bytes": 992419,
+    "after_bytes": 895674,
+    "before_gzip_bytes": 247026,
+    "after_gzip_bytes": 232993
   }
 }
