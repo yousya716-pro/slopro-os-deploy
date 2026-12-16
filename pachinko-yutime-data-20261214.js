@@ -224,7 +224,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.05",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "660〜"
         },
         {
           "store": "kabuki",
@@ -241,7 +242,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.18",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "683〜"
         },
         {
           "store": "kabuki",
@@ -258,7 +260,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.47",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "676〜"
         },
         {
           "store": "kabuki",
@@ -275,7 +278,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.97",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "617〜"
         },
         {
           "store": "kabuki",
@@ -292,7 +296,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.17",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "644〜"
         },
         {
           "store": "kabuki",
@@ -309,7 +314,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.27",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "641〜"
         },
         {
           "store": "kabuki",
@@ -326,7 +332,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.13",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "645〜"
         },
         {
           "store": "kabuki",
@@ -343,7 +350,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.11",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "611〜"
         },
         {
           "store": "kabuki",
@@ -360,7 +368,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "19.33",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "563〜"
         },
         {
           "store": "kabuki",
@@ -377,7 +386,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.09",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "612〜"
         },
         {
           "store": "kabuki",
@@ -394,7 +404,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.76",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "624〜"
         },
         {
           "store": "kabuki",
@@ -411,7 +422,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.94",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "652〜"
         },
         {
           "store": "kabuki",
@@ -428,7 +440,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "19.20",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "568〜"
         },
         {
           "store": "kabuki",
@@ -445,7 +458,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "20.40",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "512〜"
         },
         {
           "store": "kabuki",
@@ -462,7 +476,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.17",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "675〜"
         },
         {
           "store": "kabuki",
@@ -479,7 +494,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "20.07",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "529〜"
         },
         {
           "store": "kabuki",
@@ -496,7 +512,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.16",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "644〜"
         },
         {
           "store": "kabuki",
@@ -513,7 +530,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.42",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "600〜"
         },
         {
           "store": "kabuki",
@@ -530,7 +548,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.95",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "651〜"
         },
         {
           "store": "kabuki",
@@ -547,7 +566,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.63",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "629〜"
         },
         {
           "store": "kabuki",
@@ -564,7 +584,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.25",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "642〜"
         },
         {
           "store": "kabuki",
@@ -581,7 +602,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.45",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "635〜"
         },
         {
           "store": "kabuki",
@@ -598,7 +620,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.29",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "605〜"
         },
         {
           "store": "kabuki",
@@ -615,7 +638,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.53",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "632〜"
         },
         {
           "store": "kabuki",
@@ -802,7 +826,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.2",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "140〜"
         },
         {
           "store": "kabuki",
@@ -819,7 +844,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.2",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "251〜"
         },
         {
           "store": "kabuki",
@@ -836,7 +862,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.9",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "190〜"
         },
         {
           "store": "kabuki",
@@ -853,7 +880,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "13.7",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "185〜"
         },
         {
           "store": "kabuki",
@@ -870,7 +898,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "25.6",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "479〜"
         },
         {
           "store": "kabuki",
@@ -887,7 +916,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.8",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "緑83〜／赤106〜"
         },
         {
           "store": "kabuki",
@@ -904,7 +934,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.60",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "209〜"
         },
         {
           "store": "kabuki",
@@ -921,7 +952,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.50",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "210〜"
         },
         {
           "store": "kabuki",
@@ -938,7 +970,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.60",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "209〜"
         },
         {
           "store": "kabuki",
@@ -972,7 +1005,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.70",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "146〜"
         },
         {
           "store": "kabuki",
@@ -989,7 +1023,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "19.35",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "118〜"
         },
         {
           "store": "kabuki",
@@ -1006,7 +1041,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.45",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "139〜"
         },
         {
           "store": "kabuki",
@@ -1023,7 +1059,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.50",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "148〜"
         },
         {
           "store": "kabuki",
@@ -1040,7 +1077,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.65",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "137〜"
         },
         {
           "store": "kabuki",
@@ -1057,7 +1095,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.70",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "136〜"
         },
         {
           "store": "kabuki",
@@ -1074,7 +1113,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "14.5",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "118〜"
         },
         {
           "store": "kabuki",
@@ -1091,7 +1131,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.3",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "207〜"
         },
         {
           "store": "kabuki",
@@ -1108,7 +1149,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.00",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "195〜"
         }
       ],
       "island_order": [
@@ -1142,7 +1184,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "kind": "measured8",
           "target": true,
           "provisional": true,
-          "valid_days": 7
+          "valid_days": 7,
+          "line_2500": "388〜"
         },
         {
           "store": "seibu",
@@ -1160,7 +1203,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "kind": "measured8",
           "target": true,
           "provisional": true,
-          "valid_days": 6
+          "valid_days": 6,
+          "line_2500": "341〜"
         },
         {
           "store": "seibu",
@@ -1177,7 +1221,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.23",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "607〜"
         },
         {
           "store": "seibu",
@@ -1194,7 +1239,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.76",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "624〜"
         },
         {
           "store": "seibu",
@@ -1211,7 +1257,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "算出不可",
           "kind": "unknown",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "―"
         },
         {
           "store": "seibu",
@@ -1228,7 +1275,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.05",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "614〜"
         },
         {
           "store": "seibu",
@@ -1296,7 +1344,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "18.25",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "192〜"
         },
         {
           "store": "seibu",
@@ -1313,7 +1362,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.95",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "144〜"
         },
         {
           "store": "seibu",
@@ -1330,7 +1380,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "17.15",
           "kind": "measured",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "204〜"
         },
         {
           "store": "seibu",
@@ -1347,7 +1398,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.3",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "緑86〜／赤108〜"
         },
         {
           "store": "seibu",
@@ -1466,7 +1518,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.4",
           "kind": "measured8",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "62〜"
         },
         {
           "store": "seibu",
@@ -1500,7 +1553,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.70",
           "kind": "measured",
           "target": true,
-          "provisional": true
+          "provisional": true,
+          "line_2500": "155〜"
         },
         {
           "store": "seibu",
@@ -1517,7 +1571,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.1",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "74〜"
         },
         {
           "store": "seibu",
@@ -1551,7 +1606,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.7",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "182〜"
         },
         {
           "store": "seibu",
@@ -1585,7 +1641,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.6",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "149〜"
         },
         {
           "store": "seibu",
@@ -1603,7 +1660,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "valid_days": 9
+          "valid_days": 9,
+          "line_2500": "66〜"
         },
         {
           "store": "seibu",
@@ -1671,7 +1729,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.1",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "130〜"
         },
         {
           "store": "seibu",
@@ -1688,7 +1747,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "13.0",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "147〜"
         },
         {
           "store": "seibu",
@@ -1722,7 +1782,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "15.7",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "111〜"
         },
         {
           "store": "seibu",
@@ -1739,7 +1800,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.8",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "134〜"
         },
         {
           "store": "seibu",
@@ -1756,7 +1818,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "13.9",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "216〜"
         },
         {
           "store": "seibu",
@@ -1773,7 +1836,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.9",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "120〜"
         },
         {
           "store": "seibu",
@@ -1790,7 +1854,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "rotation": "16.6",
           "kind": "measured8",
           "target": true,
-          "provisional": false
+          "provisional": false,
+          "line_2500": "199〜"
         }
       ],
       "island_order": [
@@ -2066,7 +2131,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
     "海系以外のラインは全期間の中央値で計算（有効日数は台により異なります）。回転率30超・10未満・総スタート50未満の日や計算不可日は除外。海系回転率は従来の台データ蓄積の中央値です。消化速度・獲得玉数等の仮前提は残ります。",
     "回転率19超の海系（2196・2200・2201・2203・3255）はグラフ目視誤差の可能性があるため最初の千円で確認。3255はサンプル薄（n=2）。",
     "台番はみんレポ2026-12-12・13時点。入替で変わる場合があります。現在回転数・空席状態は取得していません。",
-    "西武1222・1223は遊タイム非搭載のため対象外です。"
+    "西武1222・1223は遊タイム非搭載のため対象外です。",
+    "小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）"
   ],
   "islands": [
     {
