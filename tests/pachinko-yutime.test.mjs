@@ -29,3 +29,10 @@ test('floor switches isolate every target, retain notes, and reset correctly on 
  }
  app.querySelector('[data-yt-store=kabuki]').click();assert.equal(app.querySelector('[data-yt-floor="新館1F"]').getAttribute('aria-pressed'),'true');assert.equal(app.querySelectorAll('.yt-tile').length,24);dom.window.close();
 });
+test('all 65 higher hourly borders match owner table across all four floors while primary values remain intact',()=>{
+ const{dom,app,data}=setup();const section=read('yutime-lines-all-20261214.md').split('## 2026-12-16 本人提供・時給2,500円ライン')[1];const expected=section.split('\n').filter(l=>/^\| (kabuki|seibu) \|/.test(l)).map(l=>l.split('|').slice(1,-1).map(v=>v.trim()));assert.equal(expected.length,65);const visited=new Set();
+ for(const store of data.stores){app.querySelector(`[data-yt-store=${store.id}]`).click();const floorNames=[...app.querySelectorAll('[data-yt-floor]')].map(b=>b.dataset.ytFloor);for(const floor of floorNames){app.querySelector(`[data-yt-floor="${floor}"]`).click();for(const[nStore,nFloor,unit,line]of expected.filter(r=>r[0]===store.id&&r[1]===floor)){
+  const tile=app.querySelector(`[data-yt-number="${unit}"]`),row=store.rows.find(r=>r.unit===+unit);assert.ok(tile);assert.equal(row.line_2500,line);assert.equal(tile.querySelector('.yt-line-2500').textContent,'2,500円 '+line);assert.equal(tile.querySelector('.yt-line').textContent,row.line);assert.ok(tile.querySelector('.yt-rate').textContent.includes(row.kind==='unknown'?'回転率未確定':row.rotation));assert.ok(tile.querySelector('.yt-line').compareDocumentPosition(tile.querySelector('.yt-line-2500'))&4);visited.add(nStore+unit);
+ }} }
+ assert.equal(visited.size,65);assert.ok(app.querySelector('.yt-notes').textContent.includes('小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）'));for(const store of data.stores)for(const row of store.rows.filter(r=>!r.target))assert.ok(!Object.hasOwn(row,'line_2500'));dom.window.close();
+});
