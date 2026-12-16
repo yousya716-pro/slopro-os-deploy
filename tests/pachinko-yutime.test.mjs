@@ -36,3 +36,10 @@ test('all 65 higher hourly borders match owner table across all four floors whil
  }} }
  assert.equal(visited.size,65);assert.ok(app.querySelector('.yt-notes').textContent.includes('小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）'));for(const store of data.stores)for(const row of store.rows.filter(r=>!r.target))assert.ok(!Object.hasOwn(row,'line_2500'));dom.window.close();
 });
+test('compact tiles expose only seat, shortened name and two borders until native details open',()=>{
+ const{dom,app}=setup();
+ const tile=app.querySelector('.yt-tile'),details=tile.querySelector('details'),summary=details.querySelector('summary');
+ assert.equal(details.open,false);assert.equal(summary.querySelector('.yt-rate'),null);assert.equal(summary.querySelector('.yt-position-note'),null);assert.equal(summary.querySelectorAll('.yt-number,.yt-model,.yt-line,.yt-line-2500').length,4);assert.ok(details.querySelector('.yt-detail-body .yt-rate'));assert.ok(details.querySelector('.yt-full-model'));
+ summary.click();assert.equal(details.open,true);summary.click();assert.equal(details.open,false);
+ app.querySelector('[data-yt-store=seibu]').click();assert.equal(app.querySelector('[data-yt-number="1226"] .yt-rate').textContent,'回転率未確定（算出不可）');assert.equal(app.querySelector('[data-yt-number="1226"] details').open,false);dom.window.close();
+});
