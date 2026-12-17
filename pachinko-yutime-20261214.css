@@ -103,3 +103,8 @@
 .yt-unplaced h4{max-width:260px}
 
 .yt-position-marker{font-size:8px;line-height:1.2;color:#bdcfc3;padding:4px 0 0}
+
+/* Every panel, including unconfirmed context, stays in the same left-to-right strip. */
+.yt-floor-islands{flex-direction:row}
+.yt-floor-islands>.yt-unplaced{flex:none;align-self:flex-start;width:160px;max-width:none;min-width:0;margin:0 0 0 8px}
+.yt-scroll-guide{font-size:10px;line-height:1.2;margin:2px 0 5px;color:#bdd0c2}
