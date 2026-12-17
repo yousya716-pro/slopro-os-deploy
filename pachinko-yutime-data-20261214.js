@@ -1,5 +1,5 @@
 window.__SLOPRO_YUTIME_DATA__ = {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "stores": [
     {
       "id": "kabuki",
@@ -1253,12 +1253,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "3",
           "unit": 1226,
           "machine": "大海5SP赤セル",
-          "line": "―",
-          "rotation": "算出不可",
-          "kind": "unknown",
+          "line": "517〜",
+          "rotation": "18.0",
+          "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "―"
+          "line_2500": "615〜",
+          "accumulation_days": 3
         },
         {
           "store": "seibu",
@@ -1340,12 +1341,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "8",
           "unit": 1231,
           "machine": "大海4SP Withアグネス・ラム",
-          "line": "153〜",
-          "rotation": "18.25",
+          "line": "121〜",
+          "rotation": "19.65",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "192〜"
+          "line_2500": "176〜",
+          "valid_days": 4
         },
         {
           "store": "seibu",
@@ -1567,12 +1569,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "1",
           "unit": 2113,
           "machine": "エウレカZERO",
-          "line": "36〜",
-          "rotation": "16.1",
+          "line": "4〜",
+          "rotation": "17.3",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "74〜"
+          "line_2500": "55〜",
+          "valid_days": 9
         },
         {
           "store": "seibu",
@@ -1814,12 +1817,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "15",
           "unit": 2127,
           "machine": "戦国コレ天魔99",
-          "line": "196〜",
-          "rotation": "13.9",
+          "line": "176〜",
+          "rotation": "15.3",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "216〜"
+          "line_2500": "201〜",
+          "valid_days": 9
         },
         {
           "store": "seibu",
@@ -2125,7 +2129,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
     "ラインはカウンター表示値。表示以上で捨てられていたら時給1,500円以上見込み（持ち玉2,500玉・28玉交換・電サポ玉増減0前提）。",
     "遊タイムは大当り間で1回のみ。消化済みの台は表示が深くても狙えない。液晶カウントダウンが最終確認。",
     "表示ズレ機種：野生の王国6は表示349付近発動、蒼天の拳双龍は連チャン後270、デビルマン黄金は連チャン後320、ガールフレンド99は連チャン後369、PAわんわんはRUSH後300、エウレカZEROは連チャン後約350、戦国コレ天魔99は表示334発動。",
-    "海系以外の回転率は2026-12-07〜15の全期間実測（外れ値除外後の中央値）。20G以上動いた3台を更新し、他の20台は前回値を維持。時間当たり回転数は甘海系前提の仮置きのため、実測が進んだら再計算します",
+    "海系以外の回転率は2026-12-07〜16の全期間実測（外れ値除外後の中央値）。個別差し替え対象以外は前回値を維持。時間当たり回転数は甘海系前提の仮置きのため、実測が進んだら再計算します",
     "変数表の0〜は、指定の回転率・計算前提での参考値です。朝一から無条件に打てる意味ではありません。",
     "eACわんわんは緑枠77ver.／赤枠49ver.。座る前に枠色を確認してください。",
     "海系以外のラインは全期間の中央値で計算（有効日数は台により異なります）。回転率30超・10未満・総スタート50未満の日や計算不可日は除外。海系回転率は従来の台データ蓄積の中央値です。消化速度・獲得玉数等の仮前提は残ります。",
