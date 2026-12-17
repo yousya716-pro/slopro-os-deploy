@@ -33,9 +33,9 @@
 
 /* Measured vertical faces share a physical row index across the island core. */
 .yt-back-to-back-vertical{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:stretch}
-.yt-row-vertical>.yt-row-heading{position:static;height:44px;box-sizing:border-box;padding:3px 0;overflow-wrap:anywhere}
+.yt-row-vertical>.yt-row-heading{position:static;box-sizing:border-box;padding:3px 0;overflow-wrap:anywhere}
 .yt-row-vertical>.yt-row-heading small{display:block}
-.yt-row-vertical>.yt-tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(92px,auto)}
+.yt-row-vertical>.yt-tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
 .yt-row-vertical .yt-excluded{align-self:center;justify-self:stretch}
 .yt-row-vertical .yt-tile{align-self:start}
 .yt-row-vertical:only-child>.yt-tiles{max-width:150px}
@@ -46,3 +46,25 @@
 .yt-island-body:not(.yt-back-to-back-vertical)>.yt-island-row+.yt-island-row{margin-top:6px}
 .yt-aisle{display:flex;align-items:center;gap:7px;min-height:26px;margin:1px 0;color:#9caea2;font-size:10px}
 .yt-aisle::before,.yt-aisle::after{content:"";flex:1;border-top:1px dashed #60766a}
+
+/* Share each depth across the two faces; excluded-only depths use their natural height. */
+.yt-back-to-back-vertical{column-gap:3px;row-gap:2px;align-items:start;grid-auto-rows:max-content}
+.yt-back-to-back-vertical>.yt-paired-face,.yt-paired-face>.yt-tiles{display:contents}
+.yt-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,64px),1fr));gap:2px}
+.yt-tiles>li{margin:0}
+.yt-tile-details>summary{padding:2px 3px}
+.yt-tile-top{gap:2px;line-height:1.05}
+.yt-number{font-size:10px}
+.yt-model{font-size:9px;line-height:1.05}
+.yt-line{font-size:18px;line-height:1.05;margin:1px 0}
+.yt-line-2500{font-size:10px;line-height:1.1;margin:0}
+.yt-line-2500-label{font-size:9px}
+.yt-excluded,.yt-ellipsis{padding:1px;font-size:10px;line-height:1.1;min-height:0}
+.yt-row-vertical .yt-excluded{align-self:start}
+.yt-row-heading{padding:2px 0;line-height:1.1;font-size:11px}
+.yt-row-heading small{font-size:9px}
+.yt-island{padding:4px}
+.yt-island h4{font-size:12px}
+.yt-island-meta{font-size:9px;line-height:1.1;margin:1px 0 2px}
+.yt-aisle{min-height:16px;font-size:9px;margin:0}
+.yt-floor{margin-top:8px}.yt-floor>h3{margin:4px 0;padding-bottom:2px;font-size:13px}

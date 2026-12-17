@@ -18,11 +18,13 @@
     return `<li class="yt-tile yt-${shade(displayLine(row.line))}" data-yt-number="${row.unit}" aria-label="${row.unit} ${esc(row.machine)} 1,500円ライン${esc(displayLine(row.line))} 2,500円ライン${esc(displayLine(row.line_2500))} 回転率${esc(row.rotation)}"><details class="yt-tile-details"><summary aria-label="${row.unit} ${esc(row.machine)} 詳細を開閉"><span class="yt-tile-top"><strong class="yt-number">${row.unit}</strong><span class="yt-model" title="${esc(row.machine)}">${esc(shortNames[row.machine] ?? row.machine)}</span></span><strong class="yt-line">${line}</strong><small class="yt-line-2500"><span class="yt-line-2500-label">2,500円</span> ${higherLine}</small></summary><div class="yt-detail-body"><span class="yt-full-model">${esc(row.machine)}</span><small class="yt-rate">${row.kind === 'unknown' ? '回転率未確定（算出不可）' : '回転率 '+esc(row.rotation)+'／千円'}</small><small>${esc(row.floor)} · ${esc(row.area)}</small>${row.accumulation_days ? `<small>蓄積${row.accumulation_days}日</small>` : row.valid_days ? `<small>有効${row.valid_days}日</small>` : ''}${row.position === null || row.position_label.includes('南端') ? `<small class="yt-position-note">${esc(row.position_label)}</small>` : ''}</div></details></li>`;
   }
   const ellipsis = '<li class="yt-ellipsis" aria-label="対象外台の範囲未確認・省略">…</li>';
-  function rowHTML(store, island, row) {
+  function rowHTML(store, island, row, column = null) {
     let units = store.rows.filter(u => u.island_id === island.id && u.row_label === row.label).slice().sort((a,b) => (a.position ?? Infinity)-(b.position ?? Infinity));
     let before = ['both','before'].includes(row.ellipsis), after = ['both','after'].includes(row.ellipsis);
     if (row.reverse) { units.reverse(); [before,after] = [after,before]; }
-    return `<section class="yt-island-row ${row.axis === 'vertical' ? 'yt-row-vertical' : 'yt-row-horizontal'}" data-yt-row="${esc(row.label)}"><h5 class="yt-row-heading">${esc(row.label)} <small>${row.direction === 'unknown' ? '向き要確認' : esc(row.direction)} ${row.axis === 'vertical' ? '· 上から下へ表示' : '· 折り返しは同じ列の続き'}</small></h5><ul class="yt-tiles">${before ? ellipsis : ''}${units.map(tile).join('')}${after ? ellipsis : ''}</ul></section>`;
+    const cells = [...(before ? [ellipsis] : []),...units.map(tile),...(after ? [ellipsis] : [])];
+    const placed = column === null ? cells.join('') : cells.map((cell,i)=>cell.replace('<li ',`<li style="grid-column:${column};grid-row:${i+2}" `)).join('');
+    return `<section class="yt-island-row ${row.axis === 'vertical' ? 'yt-row-vertical' : 'yt-row-horizontal'}${column === null ? '' : ' yt-paired-face'}" data-yt-row="${esc(row.label)}"><h5 class="yt-row-heading"${column === null ? '' : ` style="grid-column:${column};grid-row:1"`}>${esc(row.label)} <small>${row.direction === 'unknown' ? '向き要確認' : esc(row.direction)} ${row.axis === 'vertical' ? '· 上から下へ表示' : '· 折り返しは同じ列の続き'}</small></h5><ul class="yt-tiles">${placed}</ul></section>`;
   }
   const floors = store => [...new Set(store.rows.map(row => row.floor))];
   const floorCount = (store, floor) => store.rows.filter(row => row.target && row.floor === floor).length;
@@ -39,7 +41,7 @@
       const targets = store.rows.filter(row => row.island_id === id && row.target).length;
       if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
-      html += `<section class="yt-island" data-yt-island="${esc(id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台／${island.total === null ? '全体台数未確認' : '掲載列'+island.total+'台'}</p><div class="yt-island-body ${island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? 'yt-back-to-back-vertical' : ''}">${island.rows.map(row => rowHTML(store,island,row)).join('')}</div></section>`;
+      html += `<section class="yt-island" data-yt-island="${esc(id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台／${island.total === null ? '全体台数未確認' : '掲載列'+island.total+'台'}</p><div class="yt-island-body ${island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? 'yt-back-to-back-vertical' : ''}">${island.rows.map((row,i) => rowHTML(store,island,row,island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? i+1 : null)).join('')}</div></section>`;
     }
     return html+(group !== null ? '</section>' : '');
   }
