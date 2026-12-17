@@ -9,7 +9,8 @@ function text(value,axis=null,prefix=''){
   const before=prefix+source.slice(0,offset);if(/[+＋\-−]\s*$/.test(before))return token;
   const segment=before.split(/[｜|／/\n。、]/).at(-1);
   const explicit=[...segment.matchAll(/AT間|CZ間|ボーナス間|実G|実ゲーム数/g)].at(-1)?.[0];
-  const chosen=explicit?(explicit==='CZ間'?'CZ':'REAL'):axis;
+  const follow=/(?:終了後|当選後|AT後|CZ後|ボーナス後|当たり後)[はのに\s]*(?:約)?$/.test(segment);
+  const chosen=follow?'REAL':explicit?(explicit==='CZ間'?'CZ':'REAL'):axis;
   if(chosen!=='CZ')return token;
   return token.normalize('NFKC').replace(/[0-9]+(?:[.,][0-9]+)?/g,n=>String(convert(Number(n.replaceAll(',',''))))).replace(/[gｇＧ]/g,'G');
  });
