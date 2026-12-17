@@ -68,3 +68,8 @@
 .yt-island-meta{font-size:9px;line-height:1.1;margin:1px 0 2px}
 .yt-aisle{min-height:16px;font-size:9px;margin:0}
 .yt-floor{margin-top:8px}.yt-floor>h3{margin:4px 0;padding-bottom:2px;font-size:13px}
+
+/* One physical horizontal face stays on one line, inside its own scroll area. */
+.yt-row-horizontal>.yt-tiles{display:flex;flex-wrap:nowrap;gap:2px;align-items:flex-start;overflow-x:auto;max-width:100%;padding:2px 0 4px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.yt-row-horizontal>.yt-tiles>li{flex:0 0 72px;width:72px;box-sizing:border-box}
+.yt-row-horizontal>.yt-tiles:focus-visible{outline:1px solid #a3c66d;outline-offset:1px}
