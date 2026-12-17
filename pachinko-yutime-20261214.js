@@ -33,25 +33,34 @@
   function islands(store, floor = null) {
     let html = '', group = null, previousIsland = false;
     const emitted = new Set(), unplaced = [];
+    const selectedRows = (view, member) => member.rows.filter(row=>(!view.face_selection||view.face_selection[member.id]?.includes(row.label))&&(view.members.length===1||store.rows.some(u=>u.island_id===member.id&&u.row_label===row.label)));
+    function append(view, members) {
+      if (emitted.has(view.id)) return;
+      emitted.add(view.id);
+      const nextGroup = view.floor+' · '+view.area;
+      if (nextGroup !== group) { if(group !== null) html += '</section>';html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3>`;group = nextGroup; }
+      const included = row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label));
+      const targets = store.rows.filter(row => included(row) && row.target).length;
+      const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
+      if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
+      previousIsland = true;
+      const rows = members.map(member=>`<div class="yt-island-member" data-yt-member="${esc(member.id)}">${selectedRows(view,member).map(row=>rowHTML(store,member,row,view.members.length>1)).join('')}</div>`).join('');
+      html += `<section class="yt-island" data-yt-island="${esc(view.id)}"><h4>${esc(view.area)} · ${esc(view.label)}${view.provisional ? '<small class="yt-provisional">島境界確認待ち</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台 · 島全体を横スクロール</p><div class="yt-island-scroll${hasColors ? ' yt-with-colors' : ''}" tabindex="0" role="region" aria-label="${esc(view.label)}・島全体の横スクロール"><div class="yt-island-body">${rows}</div></div></section>`;
+    }
     for (const id of store.island_order) {
       const source = data.islands.find(i => i.id === id && i.store === store.id);
       if (floor !== null && source.floor !== floor) continue;
       if (data.unplaced_island_ids?.includes(id)) { unplaced.push(source); continue; }
-      const island = data.island_groups?.find(g=>g.store===store.id&&g.members.includes(id)) ?? {...source,members:[id]};
-      if (emitted.has(island.id)) continue;
-      emitted.add(island.id);
-      const members = island.members.map(member=>data.islands.find(i=>i.store===store.id&&i.id===member));
-      const nextGroup = island.floor+' · '+island.area;
-      if (nextGroup !== group) { if(group !== null) html += '</section>';html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3>`;group = nextGroup; }
-      const targets = store.rows.filter(row => island.members.includes(row.island_id) && row.target).length;
-      const hasColors = store.rows.some(row=>island.members.includes(row.island_id)&&row.target&&String(row.line).includes('／'));
-      if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
-      previousIsland = true;
-      const rows = members.map(member=>`<div class="yt-island-member" data-yt-member="${esc(member.id)}">${member.rows.filter(row=>members.length===1||store.rows.some(u=>u.island_id===member.id&&u.row_label===row.label)).map(row=>rowHTML(store,member,row,members.length>1)).join('')}</div>`).join('');
-      html += `<section class="yt-island" data-yt-island="${esc(island.id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台 · 島全体を横スクロール</p><div class="yt-island-scroll${hasColors ? ' yt-with-colors' : ''}" tabindex="0" role="region" aria-label="${esc(island.label)}・島全体の横スクロール"><div class="yt-island-body">${rows}</div></div></section>`;
+      const views = data.island_groups?.filter(g=>g.store===store.id&&g.members.includes(id)) ?? [];
+      for (const view of views) append(view,view.members.map(member=>data.islands.find(i=>i.store===store.id&&i.id===member)));
+      const remaining = source.rows.filter(row=>!views.some(view=>!view.face_selection||view.face_selection[id]?.includes(row.label)));
+      if (!remaining.length) continue;
+      const remainder = {...source,rows:remaining};
+      if (views.length && !store.rows.some(row=>row.island_id===id&&remaining.some(r=>r.label===row.row_label)&&row.target)) { unplaced.push({...remainder,label:'対象外列 · '+source.label+'（島境界確認待ち）'});continue; }
+      append({...source,label:views.length?'残りの列 · '+source.label:source.label,provisional:views.length>0||source.provisional,members:[id],face_selection:{[id]:remaining.map(row=>row.label)}},[remainder]);
     }
     if(group !== null) html += '</section>';
-    for (const island of unplaced) html += `<aside class="yt-unplaced" data-yt-island="${esc(island.id)}"><h4>位置確認待ち · ${esc(island.label)}</h4><div class="yt-island-scroll" tabindex="0" role="region" aria-label="位置確認待ち"><div class="yt-island-body"><div data-yt-member="${esc(island.id)}">${island.rows.map(row=>rowHTML(store,island,row)).join('')}</div></div></div></aside>`;
+    for (const island of unplaced) html += `<aside class="yt-unplaced" data-yt-island="${esc(island.id)}"><h4>確認待ち · ${esc(island.label)}</h4><div class="yt-island-scroll" tabindex="0" role="region" aria-label="配置確認待ち"><div class="yt-island-body"><div data-yt-member="${esc(island.id)}">${island.rows.map(row=>rowHTML(store,island,row)).join('')}</div></div></div></aside>`;
     return html;
   }
   function variables() {

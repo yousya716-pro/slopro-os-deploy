@@ -4244,6 +4244,25 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "S2-B",
         "S2-RIGHT"
       ]
+    },
+    {
+      "id": "K1-GROUP-SEA4-RED",
+      "store": "kabuki",
+      "floor": "新館1F",
+      "area": "西側",
+      "label": "大海4SP・赤セル（2188〜2197）",
+      "members": [
+        "K1-3",
+        "K1-4"
+      ],
+      "face_selection": {
+        "K1-3": [
+          "右面"
+        ],
+        "K1-4": [
+          "左面"
+        ]
+      }
     }
   ],
   "unplaced_island_ids": [
