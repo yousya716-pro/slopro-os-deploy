@@ -1,0 +1,631 @@
+{
+  "schema": "SLOPRO_YUTIME_MEASURED_LAYOUT_V1",
+  "checked": "2026-12-17",
+  "source": "本人提供・スマフロ（P-WORLDフロアマップ）実測",
+  "unknown_seat_number": null,
+  "islands": [
+    {
+      "id": "K1-3",
+      "store": "kabuki",
+      "floor": "新館1F",
+      "area": "西側",
+      "label": "西から3番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            2177,
+            2178,
+            2179,
+            2180,
+            2181,
+            2182,
+            2183
+          ],
+          "direction": "上→下昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            2190,
+            2189,
+            2188,
+            2187,
+            2186,
+            2185,
+            2184
+          ],
+          "direction": "下→上昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 14,
+      "provisional": false
+    },
+    {
+      "id": "K1-4",
+      "store": "kabuki",
+      "floor": "新館1F",
+      "area": "西側",
+      "label": "西から4番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            2191,
+            2192,
+            2193,
+            2194,
+            2195,
+            2196,
+            2197
+          ],
+          "direction": "上→下昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            2204,
+            2203,
+            2202,
+            2201,
+            2200,
+            2199,
+            2198
+          ],
+          "direction": "下→上昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 14,
+      "provisional": false
+    },
+    {
+      "id": "K1-5",
+      "store": "kabuki",
+      "floor": "新館1F",
+      "area": "西側",
+      "label": "西から5番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            2205,
+            2206,
+            2207,
+            2208,
+            2209,
+            2210,
+            2211
+          ],
+          "direction": "上→下昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            2218,
+            2217,
+            2216,
+            2215,
+            2214,
+            2213,
+            2212
+          ],
+          "direction": "下→上昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 14,
+      "provisional": false
+    },
+    {
+      "id": "K2-L1",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "下半分",
+      "label": "西から1番目の短い島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            null,
+            null,
+            null,
+            3163
+          ],
+          "direction": "上から4台目が3163",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 8,
+      "provisional": false
+    },
+    {
+      "id": "K2-L3",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "下半分",
+      "label": "西から3番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            null,
+            3143,
+            3142,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "上から2・3台目が3143・3142",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            null,
+            null,
+            3133,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "上から3台目が3133",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 14,
+      "provisional": false
+    },
+    {
+      "id": "K2-L4",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "下半分",
+      "label": "西から4番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            null,
+            null,
+            null,
+            3127,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "上から4台目が3127",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 16,
+      "provisional": false
+    },
+    {
+      "id": "K2-U5",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "上半分",
+      "label": "西から5番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            3234,
+            null
+          ],
+          "direction": "上から6台目が3234",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 14,
+      "provisional": false
+    },
+    {
+      "id": "K2-U6",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "上半分",
+      "label": "西から6番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [],
+          "direction": "列台数・台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [
+            3256,
+            3255,
+            3254,
+            3253,
+            3252,
+            3251,
+            3250
+          ],
+          "direction": "下→上昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": false
+    },
+    {
+      "id": "K2-U7",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "上半分",
+      "label": "西から7番目の島",
+      "rows": [
+        {
+          "label": "左面",
+          "slots": [
+            3257,
+            3258,
+            3259,
+            3260,
+            3261,
+            3262,
+            3263
+          ],
+          "direction": "上→下昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右面",
+          "slots": [],
+          "direction": "列台数・台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": false
+    },
+    {
+      "id": "K2-WALL",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "上辺壁列",
+      "label": "3407・3406・3405",
+      "rows": [
+        {
+          "label": "壁列",
+          "slots": [
+            3407,
+            3406,
+            3405
+          ],
+          "direction": "右→左昇順",
+          "axis": "horizontal",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": false
+    },
+    {
+      "id": "S1-TOP",
+      "store": "seibu",
+      "floor": "1F",
+      "area": "上部横長島",
+      "label": "左区画",
+      "rows": [
+        {
+          "label": "上側列",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1057,
+            1058,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "左→右昇順",
+          "axis": "horizontal",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": false
+    },
+    {
+      "id": "S1-SEA",
+      "store": "seibu",
+      "floor": "1F",
+      "area": "右下海コーナー",
+      "label": "小島",
+      "rows": [
+        {
+          "label": "上側列",
+          "slots": [
+            1229,
+            1228,
+            1227,
+            1226,
+            1225,
+            1224,
+            1223,
+            1222,
+            1221
+          ],
+          "direction": "右→左昇順",
+          "axis": "horizontal",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "下側列",
+          "slots": [
+            1230,
+            1231,
+            1232,
+            1233,
+            1234,
+            1235
+          ],
+          "direction": "左→右昇順",
+          "axis": "horizontal",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 15,
+      "provisional": false
+    },
+    {
+      "id": "S2-LEFT",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "右側下部・超甘エリア",
+      "label": "左端壁列",
+      "rows": [
+        {
+          "label": "壁列",
+          "slots": [
+            2121,
+            2122,
+            2123,
+            2124,
+            2125,
+            2126,
+            2127,
+            2128,
+            2129
+          ],
+          "direction": "上→下昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 9,
+      "provisional": false
+    },
+    {
+      "id": "S2-A",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "右側下部・超甘エリア",
+      "label": "島A",
+      "rows": [
+        {
+          "label": "左列",
+          "slots": [
+            2112,
+            2113,
+            2114,
+            2115,
+            2116,
+            2117,
+            2118,
+            2119,
+            2120
+          ],
+          "direction": "上→下昇順",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右列",
+          "slots": [],
+          "direction": "列台数・台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": false
+    },
+    {
+      "id": "S2-B",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "右側下部・超甘エリア",
+      "label": "島B",
+      "rows": [
+        {
+          "label": "左列",
+          "slots": [],
+          "direction": "列台数・台番未確認",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        },
+        {
+          "label": "右列",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            2064,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "direction": "下→上昇順・下から6台目が2064",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": false
+    },
+    {
+      "id": "S2-RIGHT",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "右側下部・超甘エリア",
+      "label": "右端壁列",
+      "rows": [
+        {
+          "label": "壁列",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            2057,
+            null
+          ],
+          "direction": "上→下昇順・上から7台目が2057",
+          "axis": "vertical",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": 8,
+      "provisional": false
+    },
+    {
+      "id": "S2-PENDING",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "位置確認待ち",
+      "label": "2066・列内位置未確認",
+      "rows": [
+        {
+          "label": "列未確認",
+          "slots": [
+            2066
+          ],
+          "direction": "位置確認待ち",
+          "axis": "horizontal",
+          "reverse": false,
+          "ellipsis": "none"
+        }
+      ],
+      "total": null,
+      "provisional": true
+    }
+  ]
+}

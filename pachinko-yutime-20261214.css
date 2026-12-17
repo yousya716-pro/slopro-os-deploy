@@ -30,3 +30,14 @@
 @media(max-width:360px){.yt-island{padding:5px}}
 .yt-page>p{font-size:12px;line-height:1.3;margin:6px 0}.yt-heading h2{font-size:18px}.yt-stores button{padding:7px 4px}.yt-floors{margin-top:5px;gap:4px}.yt-floors button{padding:7px 4px}.yt-page #yt-store-title{font-size:14px;margin:7px 0}.yt-legend{margin:6px 0;font-size:10px;gap:3px}.yt-legend span{padding:2px 4px}
 .yt-heading button{flex:0 0 auto;width:auto;padding:6px 10px}
+
+/* Measured vertical faces share a physical row index across the island core. */
+.yt-back-to-back-vertical{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:3px;align-items:stretch}
+.yt-back-to-back-vertical>.yt-island-core{margin:44px 0 0;padding:3px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start}
+.yt-row-vertical>.yt-row-heading{position:static;height:44px;box-sizing:border-box;padding:3px 0;overflow-wrap:anywhere}
+.yt-row-vertical>.yt-row-heading small{display:block}
+.yt-row-vertical>.yt-tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(92px,auto)}
+.yt-row-vertical .yt-excluded{align-self:center;justify-self:stretch}
+.yt-row-vertical .yt-tile{align-self:start}
+.yt-row-vertical:only-child>.yt-tiles{max-width:150px}
+.yt-placeholder{opacity:.75}
