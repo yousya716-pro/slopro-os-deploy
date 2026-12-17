@@ -120,3 +120,13 @@
 .yt-aisle{writing-mode:horizontal-tb;width:auto;min-height:16px;gap:7px;justify-content:center;align-self:stretch}
 .yt-aisle::before,.yt-aisle::after{border-left:0;border-top:1px dashed #60766a;min-height:0}
 .yt-island-stack>.yt-unplaced{width:100%;max-width:100%;box-sizing:border-box;margin:8px 0 0}
+
+/* Two vertical faces make one island; those complete island blocks continue horizontally. */
+.yt-island-list{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:5px}
+.yt-island-list:focus-visible{outline:1px solid #a3c66d;outline-offset:1px}
+.yt-island-stack{flex-direction:row;flex-wrap:nowrap;align-items:flex-start;width:max-content}
+.yt-island-stack>.yt-island{width:var(--yt-block-width,160px);max-width:none;flex:none}
+.yt-island-content{overflow:visible;padding-bottom:0}
+.yt-aisle{writing-mode:vertical-rl;width:18px;min-height:0;align-self:stretch;gap:5px}
+.yt-aisle::before,.yt-aisle::after{border-top:0;border-left:1px dashed #60766a;min-height:8px}
+.yt-island-stack>.yt-unplaced{width:160px;max-width:none;flex:none;margin:0 0 0 8px}
