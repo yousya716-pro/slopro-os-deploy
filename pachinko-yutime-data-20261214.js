@@ -3301,19 +3301,19 @@ window.__SLOPRO_YUTIME_DATA__ = {
         {
           "store": "seibu",
           "floor": "2F",
-          "area": "位置確認待ち",
-          "island_id": "S2-PENDING",
-          "island_label": "2066・列内位置未確認",
-          "row_label": "列未確認",
-          "position": 1,
-          "position_label": "左から1台目",
+          "area": "右側下部・超甘エリア",
+          "island_id": "S2-RIGHT",
+          "island_label": "右端壁列",
+          "row_label": "壁列",
+          "position": null,
+          "position_label": "列内位置未確認",
           "unit": 2066,
           "machine": "アグネスPremium",
           "line": "132〜",
           "rotation": "15.70",
           "kind": "measured",
           "target": true,
-          "provisional": true,
+          "provisional": false,
           "line_2500": "155〜",
           "placeholder": false
         }
@@ -3324,8 +3324,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "S2-LEFT",
         "S2-A",
         "S2-B",
-        "S2-RIGHT",
-        "S2-PENDING"
+        "S2-RIGHT"
       ]
     }
   ],
@@ -4198,27 +4197,6 @@ window.__SLOPRO_YUTIME_DATA__ = {
       ],
       "total": 8,
       "provisional": false
-    },
-    {
-      "id": "S2-PENDING",
-      "store": "seibu",
-      "floor": "2F",
-      "area": "位置確認待ち",
-      "label": "2066・列内位置未確認",
-      "rows": [
-        {
-          "label": "列未確認",
-          "slots": [
-            2066
-          ],
-          "direction": "位置確認待ち",
-          "axis": "horizontal",
-          "reverse": false,
-          "ellipsis": "none"
-        }
-      ],
-      "total": null,
-      "provisional": true
     }
   ],
   "layout_updated": "2026-12-17",
@@ -4232,7 +4210,15 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "members": [
         "S2-LEFT",
         "S2-A"
-      ]
+      ],
+      "face_labels": {
+        "S2-LEFT": {
+          "壁列": "2121〜2129側"
+        },
+        "S2-A": {
+          "左列": "2112〜2120側"
+        }
+      }
     },
     {
       "id": "S2-GROUP-B",
@@ -4243,7 +4229,15 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "members": [
         "S2-B",
         "S2-RIGHT"
-      ]
+      ],
+      "face_labels": {
+        "S2-B": {
+          "右列": "島B側"
+        },
+        "S2-RIGHT": {
+          "壁列": "右端壁列側"
+        }
+      }
     },
     {
       "id": "K1-GROUP-SEA4-RED",
@@ -4262,10 +4256,105 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "K1-4": [
           "左面"
         ]
+      },
+      "face_labels": {
+        "K1-3": {
+          "右面": "大海4SP側"
+        },
+        "K1-4": {
+          "左面": "赤セル側"
+        }
+      }
+    },
+    {
+      "id": "K2-GROUP-ROYAL-SYMPHO",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "下半分",
+      "label": "野生の王国6・シンフォギア2（3133／3127）",
+      "members": [
+        "K2-L3",
+        "K2-L4"
+      ],
+      "face_selection": {
+        "K2-L3": [
+          "右面"
+        ],
+        "K2-L4": [
+          "左面"
+        ]
+      },
+      "face_labels": {
+        "K2-L3": {
+          "右面": "3133側"
+        },
+        "K2-L4": {
+          "左面": "3127側"
+        }
+      }
+    },
+    {
+      "id": "K2-GROUP-AGNES",
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "上半分",
+      "label": "アグネス（3250〜3263）",
+      "members": [
+        "K2-U6",
+        "K2-U7"
+      ],
+      "face_selection": {
+        "K2-U6": [
+          "右面"
+        ],
+        "K2-U7": [
+          "左面"
+        ]
+      },
+      "face_labels": {
+        "K2-U6": {
+          "右面": "3250〜3256側"
+        },
+        "K2-U7": {
+          "左面": "3257〜3263側"
+        }
+      }
+    },
+    {
+      "id": "K1-GROUP-SEA5",
+      "store": "kabuki",
+      "floor": "新館1F",
+      "area": "西側",
+      "label": "大海5SP（2198〜2211）",
+      "members": [
+        "K1-4",
+        "K1-5"
+      ],
+      "face_selection": {
+        "K1-4": [
+          "右面"
+        ],
+        "K1-5": [
+          "左面"
+        ]
+      },
+      "face_labels": {
+        "K1-4": {
+          "右面": "2198〜2204側"
+        },
+        "K1-5": {
+          "左面": "2205〜2211側"
+        }
       }
     }
   ],
-  "unplaced_island_ids": [
-    "S2-PENDING"
-  ]
+  "unplaced_island_ids": [],
+  "hidden_faces": {
+    "K1-3": [
+      "左面"
+    ],
+    "K1-5": [
+      "右面"
+    ]
+  }
 };
