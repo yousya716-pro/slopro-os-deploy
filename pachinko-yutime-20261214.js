@@ -30,14 +30,16 @@
     return floors(store).map((floor,i) => `<button data-yt-floor="${esc(floor)}" aria-pressed="${i===0}">${esc(floor)} ${floorCount(store,floor)}台</button>`).join('');
   }
   function islands(store, floor = null) {
-    let html = '', group = null;
+    let html = '', group = null, previousIsland = false;
     for (const id of store.island_order) {
       const island = data.islands.find(i => i.id === id && i.store === store.id);
       if (floor !== null && island.floor !== floor) continue;
       const nextGroup = island.floor+' · '+island.area;
       if (nextGroup !== group) { if(group !== null) html += '</section>';html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3>`;group = nextGroup; }
       const targets = store.rows.filter(row => row.island_id === id && row.target).length;
-      html += `<section class="yt-island" data-yt-island="${esc(id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台／${island.total === null ? '全体台数未確認' : '掲載列'+island.total+'台'}</p><div class="yt-island-body ${island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? 'yt-back-to-back-vertical' : ''}">${island.rows.map((row,index) => (index ? '<div class="yt-island-core">島の芯 · 背中合わせ</div>' : '')+rowHTML(store,island,row)).join('')}</div></section>`;
+      if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
+      previousIsland = true;
+      html += `<section class="yt-island" data-yt-island="${esc(id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台／${island.total === null ? '全体台数未確認' : '掲載列'+island.total+'台'}</p><div class="yt-island-body ${island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? 'yt-back-to-back-vertical' : ''}">${island.rows.map(row => rowHTML(store,island,row)).join('')}</div></section>`;
     }
     return html+(group !== null ? '</section>' : '');
   }
