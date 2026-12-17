@@ -1,14 +1,14 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
   "version": 151,
-  "cache_name": "slopro-public-shell-v151-0a76ae1e31ec40b8",
+  "cache_name": "slopro-public-shell-v151-5e10144e402c3896",
   "bundles": [
-    "./assets/os-shell.e167fc63acae596b.js",
+    "./assets/os-shell.23e401172c635db8.js",
     "./assets/os-shell.d91f8d3b64ae8784.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.e167fc63acae596b.js",
+    "./assets/os-shell.23e401172c635db8.js",
     "./assets/os-shell.d91f8d3b64ae8784.css",
     "./manifest.webmanifest"
   ],
@@ -74,9 +74,9 @@
   "metrics": {
     "before_files": 53,
     "after_files": 2,
-    "before_bytes": 1054695,
-    "after_bytes": 933227,
-    "before_gzip_bytes": 254264,
-    "after_gzip_bytes": 239801
+    "before_bytes": 1054730,
+    "after_bytes": 933262,
+    "before_gzip_bytes": 254278,
+    "after_gzip_bytes": 239814
   }
 }
