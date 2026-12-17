@@ -73,3 +73,16 @@
 .yt-row-horizontal>.yt-tiles{display:flex;flex-wrap:nowrap;gap:2px;align-items:flex-start;overflow-x:auto;max-width:100%;padding:2px 0 4px;overscroll-behavior-x:contain;scrollbar-width:thin}
 .yt-row-horizontal>.yt-tiles>li{flex:0 0 72px;width:72px;box-sizing:border-box}
 .yt-row-horizontal>.yt-tiles:focus-visible{outline:1px solid #a3c66d;outline-offset:1px}
+
+/* Both faces move together inside one island-level horizontal viewport. */
+.yt-island-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:4px}
+.yt-island-scroll:focus-visible{outline:1px solid #a3c66d;outline-offset:1px}
+.yt-island-body{display:block;width:max-content;min-width:100%}
+.yt-island-member{display:contents}
+.yt-island-row+.yt-island-row,.yt-island-member+.yt-island-member .yt-island-row:first-child{margin-top:4px}
+.yt-row-horizontal>.yt-tiles{overflow:visible;max-width:none;width:max-content;padding:1px 0}
+.yt-row-heading{position:sticky;top:auto;left:0;width:max-content;max-width:calc(100vw - 80px)}
+.yt-unplaced{margin-top:8px;border:1px dashed #688775;border-radius:5px;padding:4px;min-width:0}
+.yt-unplaced h4{font-size:12px;margin:0 0 2px}
+
+.yt-with-colors .yt-tiles>li{flex-basis:88px;width:88px}

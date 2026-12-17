@@ -18,13 +18,12 @@
     return `<li class="yt-tile yt-${shade(displayLine(row.line))}" data-yt-number="${row.unit}" aria-label="${row.unit} ${esc(row.machine)} 1,500円ライン${esc(displayLine(row.line))} 2,500円ライン${esc(displayLine(row.line_2500))} 回転率${esc(row.rotation)}"><details class="yt-tile-details"><summary aria-label="${row.unit} ${esc(row.machine)} 詳細を開閉"><span class="yt-tile-top"><strong class="yt-number">${row.unit}</strong><span class="yt-model" title="${esc(row.machine)}">${esc(shortNames[row.machine] ?? row.machine)}</span></span><strong class="yt-line">${line}</strong><small class="yt-line-2500"><span class="yt-line-2500-label">2,500円</span> ${higherLine}</small></summary><div class="yt-detail-body"><span class="yt-full-model">${esc(row.machine)}</span><small class="yt-rate">${row.kind === 'unknown' ? '回転率未確定（算出不可）' : '回転率 '+esc(row.rotation)+'／千円'}</small><small>${esc(row.floor)} · ${esc(row.area)}</small>${row.accumulation_days ? `<small>蓄積${row.accumulation_days}日</small>` : row.valid_days ? `<small>有効${row.valid_days}日</small>` : ''}${row.position === null || row.position_label.includes('南端') ? `<small class="yt-position-note">${esc(row.position_label)}</small>` : ''}</div></details></li>`;
   }
   const ellipsis = '<li class="yt-ellipsis" aria-label="対象外台の範囲未確認・省略">…</li>';
-  function rowHTML(store, island, row, column = null) {
+  function rowHTML(store, island, row, merged = false) {
     let units = store.rows.filter(u => u.island_id === island.id && u.row_label === row.label).slice().sort((a,b) => (a.position ?? Infinity)-(b.position ?? Infinity));
     let before = ['both','before'].includes(row.ellipsis), after = ['both','after'].includes(row.ellipsis);
     if (row.reverse) { units.reverse(); [before,after] = [after,before]; }
     const cells = [...(before ? [ellipsis] : []),...units.map(tile),...(after ? [ellipsis] : [])];
-    const placed = column === null ? cells.join('') : cells.map((cell,i)=>cell.replace('<li ',`<li style="grid-column:${column};grid-row:${i+2}" `)).join('');
-    return `<section class="yt-island-row ${row.axis === 'vertical' ? 'yt-row-vertical' : 'yt-row-horizontal'}${column === null ? '' : ' yt-paired-face'}" data-yt-row="${esc(row.label)}"><h5 class="yt-row-heading"${column === null ? '' : ` style="grid-column:${column};grid-row:1"`}>${esc(row.label)} <small>${row.direction === 'unknown' ? '向き要確認' : esc(row.direction)} ${row.axis === 'vertical' ? '· 上から下へ表示' : '· 横スクロールで列の端まで'}</small></h5><ul class="yt-tiles"${row.axis === 'horizontal' ? ` tabindex="0" aria-label="${esc(island.label)} ${esc(row.label)}・横スクロール"` : ''}>${placed}</ul></section>`;
+    return `<section class="yt-island-row yt-row-horizontal" data-yt-row="${esc(row.label)}" data-source-axis="${esc(row.axis)}"><h5 class="yt-row-heading">${merged ? esc(island.label)+' · ' : ''}${esc(row.label)} <small>${row.direction === 'unknown' ? '向き要確認' : esc(row.direction)}${row.axis === 'vertical' ? '（上→下の並びを左→右へ表示）' : ''}</small></h5><ul class="yt-tiles">${cells.join('')}</ul></section>`;
   }
   const floors = store => [...new Set(store.rows.map(row => row.floor))];
   const floorCount = (store, floor) => store.rows.filter(row => row.target && row.floor === floor).length;
@@ -33,23 +32,33 @@
   }
   function islands(store, floor = null) {
     let html = '', group = null, previousIsland = false;
+    const emitted = new Set(), unplaced = [];
     for (const id of store.island_order) {
-      const island = data.islands.find(i => i.id === id && i.store === store.id);
-      if (floor !== null && island.floor !== floor) continue;
+      const source = data.islands.find(i => i.id === id && i.store === store.id);
+      if (floor !== null && source.floor !== floor) continue;
+      if (data.unplaced_island_ids?.includes(id)) { unplaced.push(source); continue; }
+      const island = data.island_groups?.find(g=>g.store===store.id&&g.members.includes(id)) ?? {...source,members:[id]};
+      if (emitted.has(island.id)) continue;
+      emitted.add(island.id);
+      const members = island.members.map(member=>data.islands.find(i=>i.store===store.id&&i.id===member));
       const nextGroup = island.floor+' · '+island.area;
       if (nextGroup !== group) { if(group !== null) html += '</section>';html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3>`;group = nextGroup; }
-      const targets = store.rows.filter(row => row.island_id === id && row.target).length;
+      const targets = store.rows.filter(row => island.members.includes(row.island_id) && row.target).length;
+      const hasColors = store.rows.some(row=>island.members.includes(row.island_id)&&row.target&&String(row.line).includes('／'));
       if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
-      html += `<section class="yt-island" data-yt-island="${esc(id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台／${island.total === null ? '全体台数未確認' : '掲載列'+island.total+'台'}</p><div class="yt-island-body ${island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? 'yt-back-to-back-vertical' : ''}">${island.rows.map((row,i) => rowHTML(store,island,row,island.rows.length === 2 && island.rows.every(r=>r.axis === 'vertical') ? i+1 : null)).join('')}</div></section>`;
+      const rows = members.map(member=>`<div class="yt-island-member" data-yt-member="${esc(member.id)}">${member.rows.filter(row=>members.length===1||store.rows.some(u=>u.island_id===member.id&&u.row_label===row.label)).map(row=>rowHTML(store,member,row,members.length>1)).join('')}</div>`).join('');
+      html += `<section class="yt-island" data-yt-island="${esc(island.id)}"><h4>${esc(island.area)} · ${esc(island.label)}${island.provisional ? '<small class="yt-provisional">島範囲暫定</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台 · 島全体を横スクロール</p><div class="yt-island-scroll${hasColors ? ' yt-with-colors' : ''}" tabindex="0" role="region" aria-label="${esc(island.label)}・島全体の横スクロール"><div class="yt-island-body">${rows}</div></div></section>`;
     }
-    return html+(group !== null ? '</section>' : '');
+    if(group !== null) html += '</section>';
+    for (const island of unplaced) html += `<aside class="yt-unplaced" data-yt-island="${esc(island.id)}"><h4>位置確認待ち · ${esc(island.label)}</h4><div class="yt-island-scroll" tabindex="0" role="region" aria-label="位置確認待ち"><div class="yt-island-body"><div data-yt-member="${esc(island.id)}">${island.rows.map(row=>rowHTML(store,island,row)).join('')}</div></div></div></aside>`;
+    return html;
   }
   function variables() {
     return data.variables.map(row => `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(row.activation)} · 単発後基準・仮前提</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${esc(displayLine(line.endsWith('〜') ? line : line+'〜'))}</dd></div>`).join('')}</dl></details>`).join('');
   }
   function page() {
-    return `<section class="panel yt-page"><div class="yt-heading"><h2>パチンコ · 遊タイム</h2><button id="yt-home">ホーム</button></div><p>4パチ専用 · 時給1,500円（大）／2,500円（小）ライン · 計65台<br><small>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)} · 本人提供の静的データ</small></p><div class="yt-stores" role="group" aria-label="店舗切替">${data.stores.map((store,i) => `<button data-yt-store="${store.id}" aria-pressed="${i===0}">${esc(store.name)} ${count(store)}台</button>`).join('')}</div><div id="yt-floors" class="yt-floors" role="group" aria-label="階切替">${floorTabs(data.stores[0])}</div><h3 id="yt-store-title">歌舞伎町 · 42台</h3><div class="yt-legend"><span class="yt-green">〜100</span><span class="yt-lime">101〜200</span><span class="yt-yellow">201〜350</span><span class="yt-orange">351〜</span><span class="yt-unknown">― 未確定</span></div><div id="yt-islands">${islands(data.stores[0],floors(data.stores[0])[0])}</div><section class="yt-variables"><h3>海系以外 · 回転率変数表</h3><p>各機種を開くと回転率15／17／19／21／23／25の仮ラインを確認できます。</p>${variables()}<p>電音部4500（ボーダー31.2）の高回転域：回転率27 → ${displayLine('444〜')}、29 → ${displayLine('429〜')}、31 → ${displayLine('410〜')}、33 → ${displayLine('389〜')}。</p></section><section class="yt-notes"><h3>判断前の確認・前提</h3><p>表示は5刻みに丸め</p><p>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)}</p><p>本人提供のスマフロ実測配置。縦列は上から下、横列は左から右に表示します。横列は折り返さず、横スクロールで列の端まで表示します。グレーの「―」は台番未確認の位置、「…」は列台数・台番未確認を示します。位置未確認の台は別枠に表示します。</p>${data.notes.map(note => `<p>${esc(note)}</p>`).join('')}</section></section>`;
+    return `<section class="panel yt-page"><div class="yt-heading"><h2>パチンコ · 遊タイム</h2><button id="yt-home">ホーム</button></div><p>4パチ専用 · 時給1,500円（大）／2,500円（小）ライン · 計65台<br><small>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)} · 本人提供の静的データ</small></p><div class="yt-stores" role="group" aria-label="店舗切替">${data.stores.map((store,i) => `<button data-yt-store="${store.id}" aria-pressed="${i===0}">${esc(store.name)} ${count(store)}台</button>`).join('')}</div><div id="yt-floors" class="yt-floors" role="group" aria-label="階切替">${floorTabs(data.stores[0])}</div><h3 id="yt-store-title">歌舞伎町 · 42台</h3><div class="yt-legend"><span class="yt-green">〜100</span><span class="yt-lime">101〜200</span><span class="yt-yellow">201〜350</span><span class="yt-orange">351〜</span><span class="yt-unknown">― 未確定</span></div><div id="yt-islands">${islands(data.stores[0],floors(data.stores[0])[0])}</div><section class="yt-variables"><h3>海系以外 · 回転率変数表</h3><p>各機種を開くと回転率15／17／19／21／23／25の仮ラインを確認できます。</p>${variables()}<p>電音部4500（ボーダー31.2）の高回転域：回転率27 → ${displayLine('444〜')}、29 → ${displayLine('429〜')}、31 → ${displayLine('410〜')}、33 → ${displayLine('389〜')}。</p></section><section class="yt-notes"><h3>判断前の確認・前提</h3><p>表示は5刻みに丸め</p><p>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)}</p><p>本人提供のスマフロ実測配置。1つの島を1つのブロックとして、島全体を横スクロールします。各面は折り返さずにつなげ、元の縦列は上から下の順に左から右へ表示します。グレーの「―」は台番未確認の位置、「…」は列台数・台番未確認を示します。位置未確認の台は別枠に表示します。</p>${data.notes.map(note => `<p>${esc(note)}</p>`).join('')}</section></section>`;
   }
   function bind(root, home) {
     root.querySelector('#yt-home').onclick = home;
