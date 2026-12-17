@@ -28,7 +28,7 @@
     const headings=faces.map((face,i)=>`<th scope="col" class="yt-face-heading">${faces.length===2?(i===0?'左列 · ':'右列 · '):''}${esc(face.row.display_label??face.row.label)}<small>${face.row.direction==='unknown'?'向き要確認':esc(face.row.direction)}${face.row.axis==='horizontal'?'（元の順に上から表示）':''}</small></th>`).join('');
     const depth=Math.max(0,...faces.map(face=>face.cells.length));
     const rows=Array.from({length:depth},(_,i)=>`<tr>${faces.map((face,col)=>face.cells[i]===undefined?'<td class="yt-face-empty" aria-hidden="true"></td>':`<td data-yt-face-column="${col+1}"><div class="yt-face-cell" data-yt-member="${esc(face.island.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-cell-tiles">${face.cells[i]}</ul></div></div></td>`).join('')}</tr>`).join('');
-    return `<table class="yt-face-table" aria-label="${esc(label)}・縦に連続する左右の面"><colgroup>${faces.map(()=>'<col>').join('')}</colgroup><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table>`;
+    return `<table class="yt-face-table" data-yt-face-count="${faces.length}" aria-label="${esc(label)}・中央帯を挟む左右の縦列"><colgroup>${faces.map(()=>'<col>').join('')}</colgroup><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table>`;
   }
   const floors = store => [...new Set(store.rows.map(row => row.floor))];
   const floorCount = (store, floor) => store.rows.filter(row => row.target && row.floor === floor).length;
@@ -44,7 +44,7 @@
       if (emitted.has(view.id)) return;
       emitted.add(view.id);
       const nextGroup = view.floor;
-      if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3><p class="yt-scroll-guide">左縦列＋右縦列で1島 · 島ブロックを横スクロール</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
+      if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3><p class="yt-scroll-guide">左縦列＋右縦列で1島 · 中央帯は島の芯、島の間が通路 · 横スクロール</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
       const included = row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label));
       const targets = store.rows.filter(row => included(row) && row.target).length;
       const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
@@ -52,7 +52,7 @@
       previousIsland = true;
       const faces=members.flatMap(member=>selectedRows(view,member).map(row=>faceData(store,member,{...row,display_label:view.face_labels?.[member.id]?.[row.label]})));
       const columns=faces.length;
-      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*3}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*3+12}px"><h4>${esc(view.label)}${view.provisional ? '<small class="yt-provisional">島境界確認待ち</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
+      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8+12}px"><h4>${esc(view.label)}${view.provisional ? '<small class="yt-provisional">島境界確認待ち</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
     }
     for (const id of store.island_order) {
       const source = data.islands.find(i => i.id === id && i.store === store.id);
