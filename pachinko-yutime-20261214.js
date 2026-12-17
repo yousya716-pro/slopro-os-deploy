@@ -18,12 +18,17 @@
     return `<li class="yt-tile yt-${shade(displayLine(row.line))}" data-yt-number="${row.unit}" aria-label="${row.unit} ${esc(row.machine)} 1,500円ライン${esc(displayLine(row.line))} 2,500円ライン${esc(displayLine(row.line_2500))} 回転率${esc(row.rotation)}"><details class="yt-tile-details"><summary aria-label="${row.unit} ${esc(row.machine)} 詳細を開閉"><span class="yt-tile-top"><strong class="yt-number">${row.unit}</strong><span class="yt-model" title="${esc(row.machine)}">${esc(shortNames[row.machine] ?? row.machine)}</span></span><strong class="yt-line">${line}</strong><small class="yt-line-2500"><span class="yt-line-2500-label">2,500円</span> ${higherLine}</small></summary><div class="yt-detail-body"><span class="yt-full-model">${esc(row.machine)}</span><small class="yt-rate">${row.kind === 'unknown' ? '回転率未確定（算出不可）' : '回転率 '+esc(row.rotation)+'／千円'}</small><small>${esc(row.floor)} · ${esc(row.area)}</small>${row.accumulation_days ? `<small>蓄積${row.accumulation_days}日</small>` : row.valid_days ? `<small>有効${row.valid_days}日</small>` : ''}${row.position === null || row.position_label.includes('南端') ? `<small class="yt-position-note">${esc(row.position_label)}</small>` : ''}</div></details></li>`;
   }
   const ellipsis = '<li class="yt-ellipsis" aria-label="対象外台の範囲未確認・省略">…</li>';
-  function rowHTML(store, island, row, merged = false, column = 1, faceCount = 1) {
-    let units = store.rows.filter(u => u.island_id === island.id && u.row_label === row.label).slice().sort((a,b) => (a.position ?? Infinity)-(b.position ?? Infinity));
-    let before = ['both','before'].includes(row.ellipsis), after = ['both','after'].includes(row.ellipsis);
-    if (row.reverse) { units.reverse(); [before,after] = [after,before]; }
-    const cells = [...(before ? [ellipsis] : []),...units.flatMap(unit=>unit.position===null?['<li class="yt-position-marker">列内位置未確認</li>',tile(unit)]:[tile(unit)]),...(after ? [ellipsis] : [])];
-    return `<section class="yt-island-row yt-row-vertical yt-paired-face" data-yt-row="${esc(row.label)}" data-source-axis="${esc(row.axis)}"><h5 class="yt-row-heading" style="grid-column:${column};grid-row:1">${faceCount === 2 ? (column === 1 ? '左列 · ' : '右列 · ') : ''}${esc(row.display_label ?? row.label)} <small>${row.direction === 'unknown' ? '向き要確認' : esc(row.direction)}${row.axis === 'horizontal' ? '（元の順に上から表示）' : ''}</small></h5><ul class="yt-tiles">${cells.map((cell,i)=>cell.replace('<li ',`<li style="grid-column:${column};grid-row:${i+2}" `)).join('')}</ul></section>`;
+  function faceData(store, island, row) {
+    const units = store.rows.filter(u=>u.island_id===island.id&&u.row_label===row.label).slice().sort((a,b)=>(a.position??Infinity)-(b.position??Infinity));
+    let before=['both','before'].includes(row.ellipsis),after=['both','after'].includes(row.ellipsis);
+    if(row.reverse){units.reverse();[before,after]=[after,before];}
+    return {island,row,cells:[...(before?[ellipsis]:[]),...units.flatMap(unit=>unit.position===null?['<li class="yt-position-marker">列内位置未確認</li>',tile(unit)]:[tile(unit)]),...(after?[ellipsis]:[])]};
+  }
+  function faceTable(faces,label){
+    const headings=faces.map((face,i)=>`<th scope="col" class="yt-face-heading">${faces.length===2?(i===0?'左列 · ':'右列 · '):''}${esc(face.row.display_label??face.row.label)}<small>${face.row.direction==='unknown'?'向き要確認':esc(face.row.direction)}${face.row.axis==='horizontal'?'（元の順に上から表示）':''}</small></th>`).join('');
+    const depth=Math.max(0,...faces.map(face=>face.cells.length));
+    const rows=Array.from({length:depth},(_,i)=>`<tr>${faces.map((face,col)=>face.cells[i]===undefined?'<td class="yt-face-empty" aria-hidden="true"></td>':`<td data-yt-face-column="${col+1}"><div class="yt-face-cell" data-yt-member="${esc(face.island.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-cell-tiles">${face.cells[i]}</ul></div></div></td>`).join('')}</tr>`).join('');
+    return `<table class="yt-face-table" aria-label="${esc(label)}・縦に連続する左右の面"><colgroup>${faces.map(()=>'<col>').join('')}</colgroup><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table>`;
   }
   const floors = store => [...new Set(store.rows.map(row => row.floor))];
   const floorCount = (store, floor) => store.rows.filter(row => row.target && row.floor === floor).length;
@@ -34,7 +39,7 @@
     let html = '', group = null, previousIsland = false;
     const emitted = new Set(), unplaced = [];
     const selectedRows = (view, member) => member.rows.filter(row=>!data.hidden_faces?.[member.id]?.includes(row.label)&&(!view.face_selection||view.face_selection[member.id]?.includes(row.label))&&(view.members.length===1||store.rows.some(u=>u.island_id===member.id&&u.row_label===row.label)));
-    const pendingHTML = floorName => unplaced.filter(island=>island.floor===floorName).map(island=>`<aside class="yt-unplaced" data-yt-island="${esc(island.id)}" style="--yt-faces:${island.rows.length};--yt-face-width:72px"><h4>確認待ち · ${esc(island.label)}</h4><div class="yt-island-content"><div class="yt-island-body"><div class="yt-island-member" data-yt-member="${esc(island.id)}">${island.rows.map((row,i)=>rowHTML(store,island,row,false,i+1,island.rows.length)).join('')}</div></div></div></aside>`).join('');
+    const pendingHTML = floorName=>unplaced.filter(island=>island.floor===floorName).map(island=>`<aside class="yt-unplaced" data-yt-island="${esc(island.id)}" style="--yt-faces:${island.rows.length};--yt-face-width:72px"><h4>確認待ち · ${esc(island.label)}</h4><div class="yt-island-content">${faceTable(island.rows.map(row=>faceData(store,island,row)),island.label)}</div></aside>`).join('');
     function append(view, members) {
       if (emitted.has(view.id)) return;
       emitted.add(view.id);
@@ -45,10 +50,9 @@
       const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
       if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
-      let columns=0;
-      const faceCount=members.reduce((n,member)=>n+selectedRows(view,member).length,0);
-      const rows = members.map(member=>`<div class="yt-island-member" data-yt-member="${esc(member.id)}">${selectedRows(view,member).map(row=>rowHTML(store,member,{...row,display_label:view.face_labels?.[member.id]?.[row.label]},view.members.length>1,++columns,faceCount)).join('')}</div>`).join('');
-      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*3}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*3+12}px"><h4>${esc(view.label)}${view.provisional ? '<small class="yt-provisional">島境界確認待ち</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content"><div class="yt-island-body">${rows}</div></div></section>`;
+      const faces=members.flatMap(member=>selectedRows(view,member).map(row=>faceData(store,member,{...row,display_label:view.face_labels?.[member.id]?.[row.label]})));
+      const columns=faces.length;
+      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*3}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*3+12}px"><h4>${esc(view.label)}${view.provisional ? '<small class="yt-provisional">島境界確認待ち</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
     }
     for (const id of store.island_order) {
       const source = data.islands.find(i => i.id === id && i.store === store.id);

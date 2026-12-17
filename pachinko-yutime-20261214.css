@@ -130,3 +130,16 @@
 .yt-aisle{writing-mode:vertical-rl;width:18px;min-height:0;align-self:stretch;gap:5px}
 .yt-aisle::before,.yt-aisle::after{border-top:0;border-left:1px dashed #60766a;min-height:8px}
 .yt-island-stack>.yt-unplaced{width:160px;max-width:none;flex:none;margin:0 0 0 8px}
+
+/* Native table columns fix the two faces in place without grid or display:contents. */
+table.yt-face-table{display:table;table-layout:fixed;border-collapse:collapse;border-spacing:0;width:100%;min-width:var(--yt-island-min-width,0);margin:0;border:0;background:transparent}
+.yt-face-table>colgroup{display:table-column-group}.yt-face-table>colgroup>col{display:table-column}
+.yt-face-table>thead{display:table-header-group}.yt-face-table>tbody{display:table-row-group}
+.yt-face-table tr{display:table-row}
+.yt-face-table th,.yt-face-table td{display:table-cell;position:static;vertical-align:top;text-align:left;border:0;padding:0 2px 2px 0;background:transparent}
+.yt-face-table th:last-child,.yt-face-table td:last-child{padding-right:0}
+.yt-face-table th.yt-face-heading{font-size:10px;line-height:1.1;width:auto;max-width:none;padding-bottom:3px}
+.yt-face-table th small{display:block;font-size:9px;font-weight:400}
+.yt-face-table .yt-cell-tiles{display:block;list-style:none;margin:0;padding:0;min-width:0}
+.yt-face-table .yt-cell-tiles>li{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0}
+.yt-face-table .yt-face-cell{display:block;min-width:0}
