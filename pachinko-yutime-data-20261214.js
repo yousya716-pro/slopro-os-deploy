@@ -4221,5 +4221,51 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "provisional": true
     }
   ],
-  "layout_updated": "2026-12-17"
+  "layout_updated": "2026-12-17",
+  "island_groups": [
+    {
+      "id": "S2-GROUP-A",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "右側下部・超甘エリア",
+      "label": "島A · 2121〜2129／2112〜2120",
+      "members": [
+        "S2-LEFT",
+        "S2-A"
+      ]
+    },
+    {
+      "id": "S2-GROUP-B",
+      "store": "seibu",
+      "floor": "2F",
+      "area": "右側下部・超甘エリア",
+      "label": "島B · 島B側と右端壁列",
+      "members": [
+        "S2-B",
+        "S2-RIGHT"
+      ]
+    },
+    {
+      "id": "K1-GROUP-SEA4-RED",
+      "store": "kabuki",
+      "floor": "新館1F",
+      "area": "西側",
+      "label": "大海4SP・赤セル（2188〜2197）",
+      "members": [
+        "K1-3",
+        "K1-4"
+      ],
+      "face_selection": {
+        "K1-3": [
+          "右面"
+        ],
+        "K1-4": [
+          "左面"
+        ]
+      }
+    }
+  ],
+  "unplaced_island_ids": [
+    "S2-PENDING"
+  ]
 };
