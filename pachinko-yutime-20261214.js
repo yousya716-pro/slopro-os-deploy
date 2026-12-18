@@ -45,13 +45,14 @@
     function append(view, members) {
       if (emitted.has(view.id)||!store.rows.some(row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label))&&row.target)) return;
       emitted.add(view.id);
+      const seibu2f=store.id==='seibu'&&view.floor==='2F';
       const nextGroup = view.floor+'|'+(view.layout_band??'');
-      if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor"><h3>${esc(view.floor)}${view.layout_band ? ' · '+esc(view.layout_band):''}</h3><p class="yt-scroll-guide">赤帯を挟む左右の縦列で1島 · 白い隙間は通路 · 横スクロール</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
+      if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor${seibu2f ? ' yt-seibu-2f-dividers' : ''}"><h3>${esc(view.floor)}${view.layout_band ? ' · '+esc(view.layout_band):''}</h3><p class="yt-scroll-guide">${seibu2f ? '白い隙間は通路 · 赤帯は背中合わせの仕切り · 横スクロール' : '赤帯を挟む左右の縦列で1島 · 白い隙間は通路 · 横スクロール'}</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
       const included = row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label));
       const targets = store.rows.filter(row => included(row) && row.target).length;
       const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
       if(view.kind==='wall'){const face=faceData(store,members[0],members[0].rows[0]);html+=`<aside class="yt-wall" data-yt-island="${esc(view.id)}"><h4>${esc(view.label)} · 壁沿い（島ではありません）</h4><p class="yt-island-meta">対象${targets}台</p><div data-yt-member="${esc(view.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-wall-tiles">${face.cells.join('')}</ul></div></div></aside>`;return;}
-      if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
+      if (previousIsland) html += seibu2f ? '<div class="yt-aisle" role="separator" aria-label="背中合わせ部分の仕切り"><span>仕切り</span></div>' : '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
       const faces=members.flatMap(member=>selectedRows(view,member).map(row=>faceData(store,member,{...row,display_label:view.face_labels?.[member.id]?.[row.label]??row.display_label})));
       if(view.rotation==='clockwise')faces.reverse();
