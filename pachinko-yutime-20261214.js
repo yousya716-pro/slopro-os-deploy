@@ -10,29 +10,31 @@
     const value = Math.min(...numbers);
     return value <= 100 ? 'green' : value <= 200 ? 'lime' : value <= 350 ? 'yellow' : 'orange';
   }
-  const lowStart=value=>Number.isInteger(value)&&value>=0?value+'回転〜':'未確認';
+  const lowModel=row=>data.low_probability_annotation?.models.find(m=>m.store===row.store&&m.unit===row.unit&&m.machine===row.machine);
   function lowStarts(model) {
-    const rows=data.stores.flatMap(s=>s.rows).filter(r=>r.target&&r.store===model.store&&r.unit===model.unit&&r.machine===model.machine);
-    if(rows.length!==1||!Number.isInteger(model.st_rounds)||!Array.isArray(model.counter_lines))return ['未確認','未確認'];
-    const row=rows[0],lines=[row.line,row.line_2500],values=[model.low_start_1500,model.low_start_2500];
-    return values.map((v,i)=>lines[i]===model.counter_lines[i]&&/^\d+〜$/.test(lines[i])&&v===Number.parseInt(lines[i],10)-model.st_rounds?lowStart(v):'未確認');
+    const residual=model.residual,lines=model.confirmed_display_lines;
+    const count=Number.isInteger(residual?.count)&&residual.count>=0;
+    const range=Array.isArray(residual?.range)&&residual.range.length===2&&residual.range.every(Number.isInteger)&&residual.range[0]>=0&&residual.range[1]>=residual.range[0];
+    if(residual?.status!=='CONFIRMED'||!count&&!range||typeof residual.included_in_low_probability!=='boolean'||typeof residual.included_in_counter!=='boolean'||!Array.isArray(lines)||lines.length!==2||lines.some(v=>typeof v!=='string'||!/^\d+〜(?:\d+)?$/.test(v)))return ['未確認','未確認'];
+    return lines.map(displayLine);
   }
+  function displayBorders(row) {const model=lowModel(row);return model?lowStarts(model):[displayLine(row.line),displayLine(row.line_2500)];}
   function lowProbabilityDetail(row) {
     const a=data.low_probability_annotation;if(!a)return '';
-    const known=a.models.find(m=>m.store===row.store&&m.unit===row.unit&&m.machine===row.machine);
-    return `<p class="yt-low-probability-detail">${esc(known ? '低確率開始（資料条件成立時）：1,500円 '+lowStarts(known)[0]+'／2,500円 '+lowStarts(known)[1]+'。条件：'+known.counter_condition+'。'+known.note : a.default_note)}</p>`;
+    const known=lowModel(row);
+    return `<p class="yt-low-probability-detail">${esc(known ? '残保留反映後の開始：1,500円 '+lowStarts(known)[0]+'／2,500円 '+lowStarts(known)[1]+'。前提：'+known.counter_condition+'。'+known.note : a.default_note)}</p>${known?.reference_note?`<p class="yt-low-probability-base">${esc(known.reference_note)}</p>`:''}`;
   }
   function lowProbabilityNotes() {
     const a=data.low_probability_annotation;if(!a)return '';
-    return `<section class="yt-low-probability-notes"><h4>ST＋時短機種：低確率回転数での開始</h4><p>${esc(a.shared_note)}</p><p><strong>低確率回転数の開始値は下記の条件成立時のみ。条件を確認できない場合は未確認</strong></p>${a.models.map(m=>`<p data-yt-low-probability="${m.unit}"><strong>${esc(m.store==='kabuki'?'歌舞伎町':'西武新宿駅前')} ${m.unit} ${esc(m.machine)}</strong><br>低確率開始（資料条件成立時）：1,500円 ${esc(lowStarts(m)[0])}／2,500円 ${esc(lowStarts(m)[1])}<br>条件：${esc(m.counter_condition)}。${esc(m.note)}</p>`).join('')}<p>${esc(a.other_models_note)}</p></section>`;
+    return `<section class="yt-low-probability-notes"><h4>ST＋時短機種：残保留を含む開始判定</h4><p>${esc(a.shared_note)}</p><p><strong>残保留反映後の開始値を台カードにも表示します。前提を確認できない場合は未確認</strong></p>${a.models.map(m=>`<p data-yt-low-probability="${m.unit}"><strong>${esc(m.store==='kabuki'?'歌舞伎町':'西武新宿駅前')} ${m.unit} ${esc(m.machine)}</strong><br>残保留反映後：1,500円 ${esc(lowStarts(m)[0])}／2,500円 ${esc(lowStarts(m)[1])}<br>前提：${esc(m.counter_condition)}。${esc(m.note)}<br><span class="yt-low-probability-base">${esc(m.reference_note??'')}</span></p>`).join('')}<p>${esc(a.other_models_note)}</p></section>`;
   }
   function tile(row) {
     if(row.placeholder&&row.inferred_unit)return `<li class="yt-excluded yt-inferred" aria-label="${row.inferred_unit} 推定・ライン未確認"><span>${row.inferred_unit}? ${esc(row.machine_hint)}</span><small>台番推定・ライン未確認</small></li>`;
     if (row.placeholder) return '<li class="yt-excluded yt-placeholder" aria-label="台番未確認の位置">―</li>';
     if (!row.target) return `<li class="yt-excluded" data-yt-excluded="${row.unit}" aria-label="${row.unit} 対象外">${row.unit}</li>`;
-    const line = displayLine(row.line).split('／').map(value => `<span>${esc(value)}</span>`).join('／<wbr>');
-    const higherLine = displayLine(row.line_2500).split('／').map(value => `<span>${esc(value)}</span>`).join('／<wbr>');
-    return `<li class="yt-tile yt-${shade(displayLine(row.line))}" data-yt-number="${row.unit}" aria-label="${row.unit} ${esc(row.machine)} 1,500円ライン${esc(displayLine(row.line))} 2,500円ライン${esc(displayLine(row.line_2500))} 回転率${esc(row.rotation)}"><details class="yt-tile-details"><summary aria-label="${row.unit} ${esc(row.machine)} 詳細を開閉"><span class="yt-tile-top"><strong class="yt-number">${row.unit}</strong>${row.yutime_mark ? '<span class="yt-yutime-mark" aria-label="遊タイム対象">遊</span>' : ''}<span class="yt-model" title="${esc(row.machine)}">${esc(shortNames[row.machine] ?? row.machine)}</span></span><strong class="yt-line">${line}</strong><small class="yt-line-2500"><span class="yt-line-2500-label">2,500円</span> ${higherLine}</small></summary><div class="yt-detail-body"><span class="yt-full-model">${esc(row.machine)}</span><small class="yt-rate">${row.kind === 'unknown' ? '回転率未確定（算出不可）' : '回転率 '+esc(row.rotation)+'／千円'}</small><small>${esc(row.floor)} · ${esc(row.area)}</small>${row.accumulation_days ? `<small>蓄積${row.accumulation_days}日</small>` : row.valid_days ? `<small>有効${row.valid_days}日</small>` : ''}${lowProbabilityDetail(row)}${row.position === null || row.position_label.includes('南端') ? `<small class="yt-position-note">${esc(row.position_label)}</small>` : ''}</div></details></li>`;
+    const displayed=displayBorders(row),line = displayed[0].split('／').map(value => `<span>${esc(value)}</span>`).join('／<wbr>');
+    const higherLine = displayed[1].split('／').map(value => `<span>${esc(value)}</span>`).join('／<wbr>');
+    return `<li class="yt-tile yt-${shade(displayed[0])}" data-yt-number="${row.unit}" aria-label="${row.unit} ${esc(row.machine)} 1,500円ライン${esc(displayed[0])} 2,500円ライン${esc(displayed[1])} 回転率${esc(row.rotation)}"><details class="yt-tile-details"><summary aria-label="${row.unit} ${esc(row.machine)} 詳細を開閉"><span class="yt-tile-top"><strong class="yt-number">${row.unit}</strong>${row.yutime_mark ? '<span class="yt-yutime-mark" aria-label="遊タイム対象">遊</span>' : ''}<span class="yt-model" title="${esc(row.machine)}">${esc(shortNames[row.machine] ?? row.machine)}</span></span><strong class="yt-line">${line}</strong><small class="yt-line-2500"><span class="yt-line-2500-label">2,500円</span> ${higherLine}</small></summary><div class="yt-detail-body"><span class="yt-full-model">${esc(row.machine)}</span><small class="yt-rate">${row.kind === 'unknown' ? '回転率未確定（算出不可）' : '回転率 '+esc(row.rotation)+'／千円'}</small><small>${esc(row.floor)} · ${esc(row.area)}</small>${row.accumulation_days ? `<small>蓄積${row.accumulation_days}日</small>` : row.valid_days ? `<small>有効${row.valid_days}日</small>` : ''}${lowProbabilityDetail(row)}${row.position === null || row.position_label.includes('南端') ? `<small class="yt-position-note">${esc(row.position_label)}</small>` : ''}</div></details></li>`;
   }
   const ellipsis = '<li class="yt-ellipsis" aria-label="対象外台の範囲未確認・省略">…</li>';
   function faceData(store, island, row) {
@@ -90,7 +92,11 @@
     return html;
   }
   function variables() {
-    return data.variables.map(row => `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(row.activation)} · 単発後基準・仮前提 · gain訂正未確認</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${esc(displayLine(line.endsWith('〜') ? line : line+'〜'))}</dd></div>`).join('')}</dl></details>`).join('');
+    return data.variables.map(row => {
+      const model=data.low_probability_annotation?.models.find(m=>m.machine===row.name),held=model&&lowStarts(model).includes('未確認');
+      const activation=row.name==='PAわんわん'?'単発後250／RUSH後300':row.activation;
+      return `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(activation)} · ${held?'残保留補正後ライン未確認':'単発後基準・仮前提'} · gain訂正未確認</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${held?'未確認':esc(displayLine(line.endsWith('〜') ? line : line+'〜'))}</dd></div>`).join('')}</dl></details>`;
+    }).join('');
   }
   function page() {
     return `<section class="panel yt-page"><div class="yt-heading"><h2>パチンコ · 遊タイム</h2><button id="yt-home">ホーム</button></div><p>4パチ専用 · 時給1,500円（大）／2,500円（小）ライン · 計65台<br><small>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)} · 本人提供の静的データ</small></p><div class="yt-stores" role="group" aria-label="店舗切替">${data.stores.map((store,i) => `<button data-yt-store="${store.id}" aria-pressed="${i===0}">${esc(store.name)} ${count(store)}台</button>`).join('')}</div><div id="yt-floors" class="yt-floors" role="group" aria-label="階切替">${floorTabs(data.stores[0])}</div><h3 id="yt-store-title">歌舞伎町 · 42台</h3><div class="yt-legend"><span class="yt-green">〜100</span><span class="yt-lime">101〜200</span><span class="yt-yellow">201〜350</span><span class="yt-orange">351〜</span><span class="yt-unknown">― 未確定</span></div><div id="yt-islands">${islands(data.stores[0],floors(data.stores[0])[0])}</div><section class="yt-variables"><h3>海系以外 · 回転率変数表</h3><p>未確認：回転率変数表と下記の電音部高回転域参考値は、今回のgain二重計上訂正表の対象外です。gain訂正の検証は未確認のため、訂正済みの台カードとは区別してください。数値は従来のまま保持しています。</p>${variables()}<p>電音部4500（ボーダー31.2）の高回転域：回転率27 → ${displayLine('444〜')}、29 → ${displayLine('429〜')}、31 → ${displayLine('410〜')}、33 → ${displayLine('389〜')}。</p></section><section class="yt-notes"><h3>判断前の確認・前提</h3>${lowProbabilityNotes()}<p>表示は5刻みに丸め</p><p>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)}</p><p>本人提供のスマフロ実測配置。1つの島は赤帯を挟む背中合わせの左縦列と右縦列で表示し、その島ブロックを横につなげます。全体を横スクロールして辿れます。各列は元の並び順のまま上から下へつなげ、折り返しません。白い隙間は島と島の間の向かい合う列を歩く通路です。赤帯は島内の背中合わせ部分です。横島エリアは右回転して表示します。歌舞伎2Fは上辺壁列・上半分・下半分を分けて表示します。壁列は島にまとめません。電音部3164〜3166は仮図面の推定で、ライン未確認のため対象台数には加えていません。遊タイム対象台のない島は表示しません。「遊」印は遊タイム対象台です。グレーの「―」は台番未確認の位置、「…」は列台数・台番未確認を示します。位置未確認の台は別枠に表示します。</p>${data.notes.map(note => `<p>${esc(note)}</p>`).join('')}</section></section>`;
@@ -115,5 +121,5 @@
       bindFloors();
     });
   }
-  window.__SLOPRO_YUTIME__ = Object.freeze({page,bind,islands,shade,entry:()=>'<button id="open-pachinko" class="store-entry"><strong>パチンコ</strong><span>遊タイム · 歌舞伎町42台／西武新宿駅前23台</span></button>'});
+  window.__SLOPRO_YUTIME__ = Object.freeze({page,bind,islands,shade,displayBorders,entry:()=>'<button id="open-pachinko" class="store-entry"><strong>パチンコ</strong><span>遊タイム · 歌舞伎町42台／西武新宿駅前23台</span></button>'});
 })();
