@@ -152,3 +152,6 @@ table.yt-face-table{display:table;table-layout:fixed;border-collapse:collapse;bo
 
 .yt-aisle::before,.yt-aisle::after{display:none}
 .yt-yutime-mark{flex:none;display:inline-block;font-size:9px;line-height:12px;padding:0 2px;background:#ecf6d5;color:#224716;border-radius:2px;font-weight:700}
+
+.yt-wall{padding:4px;border:1px solid #688775;border-radius:6px;max-width:none;flex:none;min-width:0}.yt-wall h4{font-size:11px;margin:0}.yt-wall-tiles{display:flex;flex-wrap:nowrap;align-items:start;gap:2px;list-style:none;margin:0;padding:0}.yt-wall-tiles>li{width:72px;min-width:72px;margin:0;box-sizing:border-box}.yt-inferred span,.yt-inferred small{display:block}.yt-inferred small{font-size:8px;line-height:1.15}.yt-floor+.yt-floor{margin-top:16px;border-top:10px solid #eeeee5;padding-top:4px}
+.yt-face-table .yt-cell-tiles>.yt-inferred{height:auto;min-height:36px;padding:2px;line-height:11px;white-space:normal;overflow-wrap:anywhere}.yt-inferred small{font-size:8px;line-height:10px;color:#ffd28a}
