@@ -4791,9 +4791,15 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
         "st_rounds": 50,
         "time_rounds": 50,
-        "low_start_1500": null,
-        "low_start_2500": null,
-        "note": "元資料では時短50回は低確率回転に含み、ST50回は含まないと記載。開始ラインの低確率回転数への換算は未確認。発動目安349付近という表示を開始ラインとして使わないでください。"
+        "low_start_1500": 175,
+        "low_start_2500": 195,
+        "note": "資料に記載されたST50回をカウンターから除外して換算した条件付き値です。時短50回は低確率回転として数えます。終了状態やカウンターの数え方が違う場合、または換算元ラインが更新された場合は未確認です。発動目安349付近を開始ラインとして使わないでください。",
+        "counter_condition": "単発後基準・ST50回を消化済み・カウンターがST50回を含む場合",
+        "evidence_basis": "DOCUMENTED_COUNTER_INCLUDES_ST_SINGLE_RESULT_BASIS",
+        "counter_lines": [
+          "225〜",
+          "245〜"
+        ]
       }
     ],
     "other_models_note": "他機種のST＋時短方式の該当・終了状態別の換算基準は未確認です。確認済みの数値が得られるまで低確率基準の開始値は未確認とします。"
