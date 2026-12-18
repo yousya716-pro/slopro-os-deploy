@@ -1,5 +1,5 @@
 window.__SLOPRO_YUTIME_DATA__ = {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "stores": [
     {
       "id": "kabuki",
@@ -142,12 +142,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2190,
           "machine": "大海4SP",
-          "line": "610〜",
+          "line": "600〜",
           "rotation": "17.47",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "676〜",
+          "line_2500": "665〜",
           "placeholder": false
         },
         {
@@ -161,12 +161,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2189,
           "machine": "大海4SP",
-          "line": "621〜",
+          "line": "615〜",
           "rotation": "17.18",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "683〜",
+          "line_2500": "675〜",
           "placeholder": false
         },
         {
@@ -180,12 +180,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2188,
           "machine": "大海4SP",
-          "line": "585〜",
+          "line": "575〜",
           "rotation": "18.05",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "660〜",
+          "line_2500": "650〜",
           "placeholder": false
         },
         {
@@ -271,12 +271,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2191,
           "machine": "大海5SP赤セル",
-          "line": "519〜",
+          "line": "505〜",
           "rotation": "17.97",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "617〜",
+          "line_2500": "605〜",
           "placeholder": false
         },
         {
@@ -290,12 +290,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2192,
           "machine": "大海5SP赤セル",
-          "line": "565〜",
+          "line": "555〜",
           "rotation": "17.17",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "644〜",
+          "line_2500": "635〜",
           "placeholder": false
         },
         {
@@ -309,12 +309,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2193,
           "machine": "大海5SP赤セル",
-          "line": "559〜",
+          "line": "550〜",
           "rotation": "17.27",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "641〜",
+          "line_2500": "630〜",
           "placeholder": false
         },
         {
@@ -328,12 +328,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 2194,
           "machine": "大海5SP赤セル",
-          "line": "567〜",
+          "line": "555〜",
           "rotation": "17.13",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "645〜",
+          "line_2500": "635〜",
           "placeholder": false
         },
         {
@@ -347,12 +347,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 2195,
           "machine": "大海5SP赤セル",
-          "line": "510〜",
+          "line": "495〜",
           "rotation": "18.11",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "611〜",
+          "line_2500": "600〜",
           "placeholder": false
         },
         {
@@ -366,12 +366,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 2196,
           "machine": "大海5SP赤セル",
-          "line": "420〜",
+          "line": "400〜",
           "rotation": "19.33",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "563〜",
+          "line_2500": "545〜",
           "placeholder": false
         },
         {
@@ -385,12 +385,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2197,
           "machine": "大海5SP赤セル",
-          "line": "512〜",
+          "line": "500〜",
           "rotation": "18.09",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "612〜",
+          "line_2500": "600〜",
           "placeholder": false
         },
         {
@@ -404,12 +404,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2204,
           "machine": "大海5SP",
-          "line": "565〜",
+          "line": "555〜",
           "rotation": "17.16",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "644〜",
+          "line_2500": "635〜",
           "placeholder": false
         },
         {
@@ -423,12 +423,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2203,
           "machine": "大海5SP",
-          "line": "348〜",
+          "line": "315〜",
           "rotation": "20.07",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "529〜",
+          "line_2500": "505〜",
           "placeholder": false
         },
         {
@@ -442,12 +442,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2202,
           "machine": "大海5SP",
-          "line": "613〜",
+          "line": "605〜",
           "rotation": "16.17",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "675〜",
+          "line_2500": "665〜",
           "placeholder": false
         },
         {
@@ -461,12 +461,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 2201,
           "machine": "大海5SP",
-          "line": "309〜",
+          "line": "270〜",
           "rotation": "20.40",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "512〜",
+          "line_2500": "485〜",
           "placeholder": false
         },
         {
@@ -480,12 +480,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 2200,
           "machine": "大海5SP",
-          "line": "431〜",
+          "line": "410〜",
           "rotation": "19.20",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "568〜",
+          "line_2500": "550〜",
           "placeholder": false
         },
         {
@@ -499,12 +499,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 2199,
           "machine": "大海5SP",
-          "line": "576〜",
+          "line": "565〜",
           "rotation": "16.94",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "652〜",
+          "line_2500": "640〜",
           "placeholder": false
         },
         {
@@ -518,12 +518,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2198,
           "machine": "大海5SP",
-          "line": "532〜",
+          "line": "520〜",
           "rotation": "17.76",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "624〜",
+          "line_2500": "610〜",
           "placeholder": false
         },
         {
@@ -537,12 +537,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2205,
           "machine": "大海5SP",
-          "line": "490〜",
+          "line": "475〜",
           "rotation": "18.42",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "600〜",
+          "line_2500": "585〜",
           "placeholder": false
         },
         {
@@ -556,12 +556,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2206,
           "machine": "大海5SP",
-          "line": "576〜",
+          "line": "565〜",
           "rotation": "16.95",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "651〜",
+          "line_2500": "640〜",
           "placeholder": false
         },
         {
@@ -575,12 +575,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2207,
           "machine": "大海5SP",
-          "line": "539〜",
+          "line": "530〜",
           "rotation": "17.63",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "629〜",
+          "line_2500": "615〜",
           "placeholder": false
         },
         {
@@ -594,12 +594,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 2208,
           "machine": "大海5SP",
-          "line": "560〜",
+          "line": "550〜",
           "rotation": "17.25",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "642〜",
+          "line_2500": "630〜",
           "placeholder": false
         },
         {
@@ -613,12 +613,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 2209,
           "machine": "大海5SP",
-          "line": "549〜",
+          "line": "540〜",
           "rotation": "17.45",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "635〜",
+          "line_2500": "625〜",
           "placeholder": false
         },
         {
@@ -632,12 +632,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 2210,
           "machine": "大海5SP",
-          "line": "499〜",
+          "line": "485〜",
           "rotation": "18.29",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "605〜",
+          "line_2500": "590〜",
           "placeholder": false
         },
         {
@@ -651,12 +651,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2211,
           "machine": "大海5SP",
-          "line": "545〜",
+          "line": "535〜",
           "rotation": "17.53",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "632〜",
+          "line_2500": "620〜",
           "placeholder": false
         },
         {
@@ -796,12 +796,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 3256,
           "machine": "アグネスPremium",
-          "line": "105〜",
+          "line": "95〜",
           "rotation": "17.45",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "139〜",
+          "line_2500": "125〜",
           "placeholder": false
         },
         {
@@ -815,12 +815,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 3255,
           "machine": "アグネスPremium",
-          "line": "66〜",
+          "line": "45〜",
           "rotation": "19.35",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "118〜",
+          "line_2500": "100〜",
           "placeholder": false
         },
         {
@@ -834,12 +834,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3254,
           "machine": "アグネスPremium",
-          "line": "118〜",
+          "line": "110〜",
           "rotation": "16.70",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "146〜",
+          "line_2500": "135〜",
           "placeholder": false
         },
         {
@@ -871,12 +871,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 3252,
           "machine": "大海5Withアグネス・ラム",
-          "line": "181〜",
+          "line": "175〜",
           "rotation": "16.60",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "209〜",
+          "line_2500": "200〜",
           "placeholder": false
         },
         {
@@ -890,12 +890,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 3251,
           "machine": "大海5Withアグネス・ラム",
-          "line": "182〜",
+          "line": "175〜",
           "rotation": "16.50",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "210〜",
+          "line_2500": "200〜",
           "placeholder": false
         },
         {
@@ -909,12 +909,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 3250,
           "machine": "大海5Withアグネス・ラム",
-          "line": "181〜",
+          "line": "175〜",
           "rotation": "16.60",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "209〜",
+          "line_2500": "200〜",
           "placeholder": false
         },
         {
@@ -928,12 +928,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 3257,
           "machine": "アグネスPremium",
-          "line": "121〜",
+          "line": "115〜",
           "rotation": "16.50",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "148〜",
+          "line_2500": "140〜",
           "placeholder": false
         },
         {
@@ -947,12 +947,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 3258,
           "machine": "アグネスPremium",
-          "line": "102〜",
+          "line": "90〜",
           "rotation": "17.65",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "137〜",
+          "line_2500": "125〜",
           "placeholder": false
         },
         {
@@ -966,12 +966,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3259,
           "machine": "アグネスPremium",
-          "line": "101〜",
+          "line": "90〜",
           "rotation": "17.70",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "136〜",
+          "line_2500": "125〜",
           "placeholder": false
         },
         {
@@ -2401,12 +2401,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から9台目",
           "unit": 3407,
           "machine": "大海4SP Withアグネス・ラム",
-          "line": "157〜",
+          "line": "145〜",
           "rotation": "18.00",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "195〜",
+          "line_2500": "180〜",
           "placeholder": false
         },
         {
@@ -2876,12 +2876,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から3台目",
           "unit": 1227,
           "machine": "大海5SP赤セル",
-          "line": "514〜",
+          "line": "500〜",
           "rotation": "18.05",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "614〜",
+          "line_2500": "600〜",
           "placeholder": false
         },
         {
@@ -2895,12 +2895,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から4台目",
           "unit": 1226,
           "machine": "大海5SP赤セル",
-          "line": "517〜",
+          "line": "―",
           "rotation": "18.0",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "615〜",
+          "line_2500": "―",
           "accumulation_days": 3,
           "placeholder": false
         },
@@ -2915,12 +2915,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から5台目",
           "unit": 1225,
           "machine": "大海5SP",
-          "line": "532〜",
+          "line": "520〜",
           "rotation": "17.76",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "624〜",
+          "line_2500": "610〜",
           "placeholder": false
         },
         {
@@ -2934,12 +2934,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から6台目",
           "unit": 1224,
           "machine": "大海5SP",
-          "line": "503〜",
+          "line": "490〜",
           "rotation": "18.23",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "607〜",
+          "line_2500": "595〜",
           "placeholder": false
         },
         {
@@ -3025,12 +3025,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "右回転後・下3段",
           "unit": 1231,
           "machine": "大海4SP Withアグネス・ラム",
-          "line": "121〜",
+          "line": "140〜",
           "rotation": "19.65",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "176〜",
+          "line_2500": "180〜",
           "valid_days": 4,
           "placeholder": false,
           "yutime_mark": true
@@ -3046,12 +3046,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "右回転後・下3段",
           "unit": 1232,
           "machine": "アグネスPremium",
-          "line": "114〜",
+          "line": "105〜",
           "rotation": "16.95",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "144〜",
+          "line_2500": "135〜",
           "placeholder": false,
           "yutime_mark": true
         },
@@ -3066,12 +3066,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "右回転後・下3段",
           "unit": 1233,
           "machine": "大海5Withアグネス・ラム",
-          "line": "172〜",
+          "line": "165〜",
           "rotation": "17.15",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "204〜",
+          "line_2500": "195〜",
           "placeholder": false,
           "yutime_mark": true
         },
@@ -3786,12 +3786,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "列内位置未確認",
           "unit": 2066,
           "machine": "アグネスPremium",
-          "line": "132〜",
+          "line": "125〜",
           "rotation": "15.70",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "155〜",
+          "line_2500": "145〜",
           "placeholder": false
         }
       ],
@@ -4060,18 +4060,19 @@ window.__SLOPRO_YUTIME_DATA__ = {
     }
   ],
   "notes": [
-    "ラインはカウンター表示値。表示以上で捨てられていたら時給1,500円以上見込み（持ち玉2,500玉・28玉交換・電サポ玉増減0前提）。",
+    "通常のラインはカウンター表示値。残保留の前提が未確認のST＋時短機種は、補正後の開始値を未確認と表示します（持ち玉2,500玉・28玉交換・電サポ玉増減0前提）。",
     "遊タイムは大当り間で1回のみ。消化済みの台は表示が深くても狙えない。液晶カウントダウンが最終確認。",
     "表示ズレ機種：野生の王国6は表示349付近発動、蒼天の拳双龍は連チャン後270、デビルマン黄金は連チャン後320、ガールフレンド99は連チャン後369、PAわんわんはRUSH後300、エウレカZEROは連チャン後約350、戦国コレ天魔99は表示334発動。",
     "海系以外の回転率は2026-12-07〜16の全期間実測（外れ値除外後の中央値）。個別差し替え対象以外は前回値を維持。時間当たり回転数は甘海系前提の仮置きのため、実測が進んだら再計算します",
     "変数表の0〜は、指定の回転率・計算前提での参考値です。朝一から無条件に打てる意味ではありません。",
     "eACわんわんは緑枠77ver.／赤枠49ver.。座る前に枠色を確認してください。",
-    "海系以外のラインは全期間の中央値で計算（有効日数は台により異なります）。回転率30超・10未満・総スタート50未満の日や計算不可日は除外。海系回転率は従来の台データ蓄積の中央値です。消化速度・獲得玉数等の仮前提は残ります。",
+    "海系以外のラインは全期間の中央値で計算（有効日数は台により異なります）。回転率30超・10未満・総スタート50未満の日や計算不可日は除外。海系回転率は従来の台データ蓄積の中央値を維持。海系ラインは2026-12-19本人提供の実速条件を採用し、OSで期待出玉・gainを再計算していません。海系以外の消化速度等の仮前提は従来通りです。",
     "回転率19超の海系（2196・2200・2201・2203・3255）はグラフ目視誤差の可能性があるため最初の千円で確認。3255はサンプル薄（n=2）。",
     "台番はみんレポ2026-12-12・13時点。入替で変わる場合があります。現在回転数・空席状態は取得していません。",
     "西武1222・1223は遊タイム非搭載のため対象外です。",
     "小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）",
-    "海系以外23台の大小ラインは2026-12-18本人提供のgain二重計上訂正表を採用。OSではgainの加算・再計算を行いません。回転率変数表・電音部高回転域の旧参考値はgain訂正の検証が未確認です。"
+    "海系以外23台の大小ラインは2026-12-18本人提供のgain二重計上訂正表を採用。OSではgainの加算・再計算を行いません。回転率変数表・電音部高回転域の旧参考値はgain訂正の検証が未確認です。",
+    "海系の実速条件：甘海は通常300・遊タイム1600・電サポ950回転/時、大海SPは通常245・遊タイム1600・電サポ1380回転/時。海系42台のうち西武1226は大小とも―（今回の指定値なし）。西武1222・1223は対象外です。"
   ],
   "islands": [
     {
@@ -4778,11 +4779,11 @@ window.__SLOPRO_YUTIME_DATA__ = {
     "checked": "2026-12-18"
   },
   "low_probability_annotation": {
-    "schema": "SLOPRO_YUTIME_LOW_PROBABILITY_NOTE_V1",
+    "schema": "SLOPRO_YUTIME_LOW_PROBABILITY_NOTE_V2",
     "confirmed_source": "yutime-lines-all-20261214.md / 表示ズレ注記",
-    "checked_on": "2026-12-18",
-    "shared_note": "ST＋時短機種で低確率回転数を見る場合、STの高確率回転数を低確率回転数に含めないでください。現在の大小ラインはカウンター表示値です。ST・時短のカウント範囲と前回の終了状態が未確認のため、カウンター値を低確率回転数へそのまま読み替えたり、一律にST回数を差し引いたりしないでください。",
-    "default_note": "ST＋時短機種の場合：低確率回転数での開始は1,500円ライン・2,500円ラインとも未確認。既存表示はカウンター値です。",
+    "checked_on": "2026-12-19",
+    "shared_note": "ST終了後の残保留は、個数と低確率・カウンターへの算入が確認できるまで、補正後の開始値を未確認と表示します。残保留4個などの固定値や加減算方向は推測しません。STの高確率回転数は低確率回転数に含めません。",
+    "default_note": "ST＋時短機種に該当する場合、残保留の個数・低確率算入・カウンター算入は未確認です。該当方式自体が未確認の機種には一律の補正を行いません。",
     "models": [
       {
         "store": "kabuki",
@@ -4791,17 +4792,93 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
         "st_rounds": 50,
         "time_rounds": 50,
-        "low_start_1500": 175,
-        "low_start_2500": 195,
-        "note": "資料に記載されたST50回をカウンターから除外して換算した条件付き値です。時短50回は低確率回転として数えます。終了状態やカウンターの数え方が違う場合、または換算元ラインが更新された場合は未確認です。発動目安349付近を開始ラインとして使わないでください。",
-        "counter_condition": "単発後基準・ST50回を消化済み・カウンターがST50回を含む場合",
+        "low_start_1500": null,
+        "low_start_2500": null,
+        "note": "ST50回の単純差引きだけによる従来の条件付き開始値は、残保留前提が未確認のため現在は採用しません。時短50回は低確率回転として数えます。発動目安349付近を開始ラインとして使わないでください。",
+        "counter_condition": "単発後基準・ST50回消化済み。残保留個数／低確率算入／カウンター算入は未確認",
         "evidence_basis": "DOCUMENTED_COUNTER_INCLUDES_ST_SINGLE_RESULT_BASIS",
         "counter_lines": [
           "225〜",
           "245〜"
-        ]
+        ],
+        "historical_low_start_before_residual": [
+          175,
+          195
+        ],
+        "residual": {
+          "status": "UNVERIFIED",
+          "count": null,
+          "range": null,
+          "included_in_low_probability": null,
+          "included_in_counter": null
+        },
+        "confirmed_display_lines": null,
+        "reference_note": "元のカウンター基準225〜／245〜はデータとして保持していますが、残保留補正後の開始値ではありません。"
+      },
+      {
+        "store": "kabuki",
+        "unit": 3405,
+        "machine": "PAわんわん",
+        "mode_status": "OWNER_CONFIRMED_SINGLE_TIME_RUSH_ST",
+        "st_rounds": 50,
+        "time_rounds": 50,
+        "low_start_1500": 110,
+        "low_start_2500": 130,
+        "counter_lines": [
+          "110〜",
+          "130〜"
+        ],
+        "counter_condition": "低確率110〜／130〜を維持。残保留個数／低確率算入／カウンター算入は未確認",
+        "residual": {
+          "status": "UNVERIFIED",
+          "count": null,
+          "range": null,
+          "included_in_low_probability": null,
+          "included_in_counter": null
+        },
+        "confirmed_display_lines": null,
+        "counter_modes": [
+          {
+            "label": "単発後",
+            "st_rounds": 0,
+            "time_rounds": 50,
+            "base_counter_lines": [
+              "110〜",
+              "130〜"
+            ],
+            "activation_counter": 250
+          },
+          {
+            "label": "RUSH後",
+            "st_rounds": 50,
+            "time_rounds": 0,
+            "base_counter_lines": [
+              "160〜",
+              "180〜"
+            ],
+            "activation_counter": 300
+          }
+        ],
+        "note": "単発時は時短50回を低確率250回に含み、RUSH時のST50回は含みません。RUSH後はカウンター−50＝低確率です。以下は残保留調整前の読み替えで、残保留反映後の開始値は未確認です。",
+        "reference_note": "低確率基準110〜／130〜は変更していません。単発後：カウンター110〜／130〜、発動表示250。RUSH後：カウンター160〜／180〜、発動表示300。"
       }
     ],
-    "other_models_note": "他機種のST＋時短方式の該当・終了状態別の換算基準は未確認です。確認済みの数値が得られるまで低確率基準の開始値は未確認とします。"
+    "other_models_note": "他機種はST＋時短方式の該当・終了状態別の残保留前提が未確認です。確認できた機種から個別に反映し、未確認の個数・補正値を一律に作りません。"
+  },
+  "speed_assumptions": {
+    "schema": "SLOPRO_YUTIME_SEA_SPEED_V1",
+    "provided_on": "2026-12-19",
+    "basis": "OWNER_PROVIDED_REAL_SPEED_LINES",
+    "ama_sea": {
+      "normal_rph": 300,
+      "yutime_rph": 1600,
+      "support_rph": 950
+    },
+    "ooumi_sp": {
+      "normal_rph": 245,
+      "yutime_rph": 1600,
+      "support_rph": 1380
+    },
+    "recalculated_in_os": false
   }
 };
