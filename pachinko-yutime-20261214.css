@@ -146,8 +146,8 @@ table.yt-face-table{display:table;table-layout:fixed;border-collapse:collapse;bo
 
 /* The colored island spine is separate from the walking aisle outside the island. */
 .yt-face-table[data-yt-face-count="2"]>thead>tr>th:nth-child(2),
-.yt-face-table[data-yt-face-count="2"]>tbody>tr>td:nth-child(2){border-left:8px solid #eeeee5;padding-left:2px}
-.yt-aisle{width:24px;min-width:24px;box-sizing:border-box;background:#ab302b;color:#fff;border-radius:3px;font-size:10px;gap:5px}
+.yt-face-table[data-yt-face-count="2"]>tbody>tr>td:nth-child(2){border-left:8px solid #b94c45;padding-left:2px}
+.yt-aisle{width:24px;min-width:24px;box-sizing:border-box;background:#eeeee5;color:#27372c;border-radius:3px;font-size:10px;gap:5px}
 .yt-aisle::before,.yt-aisle::after{border-left:0}
 
 .yt-aisle::before,.yt-aisle::after{display:none}
