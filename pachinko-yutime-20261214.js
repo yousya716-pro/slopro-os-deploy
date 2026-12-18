@@ -11,6 +11,7 @@
     return value <= 100 ? 'green' : value <= 200 ? 'lime' : value <= 350 ? 'yellow' : 'orange';
   }
   function tile(row) {
+    if(row.placeholder&&row.inferred_unit)return `<li class="yt-excluded yt-inferred" aria-label="${row.inferred_unit} 推定・ライン未確認"><span>${row.inferred_unit}? ${esc(row.machine_hint)}</span><small>台番推定・ライン未確認</small></li>`;
     if (row.placeholder) return '<li class="yt-excluded yt-placeholder" aria-label="台番未確認の位置">―</li>';
     if (!row.target) return `<li class="yt-excluded" data-yt-excluded="${row.unit}" aria-label="${row.unit} 対象外">${row.unit}</li>`;
     const line = displayLine(row.line).split('／').map(value => `<span>${esc(value)}</span>`).join('／<wbr>');
@@ -25,9 +26,10 @@
     return {island,row,cells:[...(before?[ellipsis]:[]),...units.flatMap(unit=>unit.position===null?['<li class="yt-position-marker">列内位置未確認</li>',tile(unit)]:[tile(unit)]),...(after?[ellipsis]:[])]};
   }
   function faceTable(faces,label){
-    const headings=faces.map((face,i)=>`<th scope="col" class="yt-face-heading">${faces.length===2?(i===0?'左列 · ':'右列 · '):''}${esc(face.row.display_label??face.row.label)}<small>${face.row.direction==='unknown'?'向き要確認':esc(face.row.direction)}${face.row.axis==='horizontal'?'（右回転・元の左→右を上→下に表示）':''}</small></th>`).join('');
+    const headings=faces.map((face,i)=>`<th scope="col" class="yt-face-heading">${faces.length===2?(i===0?'左列・左向き · ':'右列・右向き · '):''}${esc(face.row.display_label??face.row.label)}<small>${face.row.direction==='unknown'?'向き要確認':esc(face.row.direction)}${face.row.axis==='horizontal'?'（右回転・元の左→右を上→下に表示）':''}</small></th>`).join('');
     const depth=Math.max(0,...faces.map(face=>face.cells.length));
-    const rows=Array.from({length:depth},(_,i)=>`<tr>${faces.map((face,col)=>face.cells[i]===undefined?'<td class="yt-face-empty" aria-hidden="true"></td>':`<td data-yt-face-column="${col+1}"><div class="yt-face-cell" data-yt-member="${esc(face.island.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-cell-tiles">${face.cells[i]}</ul></div></div></td>`).join('')}</tr>`).join('');
+    const cellAt=(face,i)=>face.cells[i-(face.row.align==='bottom'?depth-face.cells.length:0)];
+    const rows=Array.from({length:depth},(_,i)=>`<tr>${faces.map((face,col)=>cellAt(face,i)===undefined?'<td class="yt-face-empty" aria-hidden="true"></td>':`<td data-yt-face-column="${col+1}"><div class="yt-face-cell" data-yt-member="${esc(face.island.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-cell-tiles">${cellAt(face,i)}</ul></div></div></td>`).join('')}</tr>`).join('');
     return `<table class="yt-face-table" data-yt-face-count="${faces.length}" aria-label="${esc(label)}・中央帯を挟む左右の縦列"><colgroup>${faces.map(()=>'<col>').join('')}</colgroup><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table>`;
   }
   const floors = store => [...new Set(store.rows.map(row => row.floor))];
@@ -43,17 +45,18 @@
     function append(view, members) {
       if (emitted.has(view.id)||!store.rows.some(row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label))&&row.target)) return;
       emitted.add(view.id);
-      const nextGroup = view.floor;
-      if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor"><h3>${esc(nextGroup)}</h3><p class="yt-scroll-guide">白い隙間を挟む左右の縦列で1島 · 赤帯は通路 · 横スクロール</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
+      const nextGroup = view.floor+'|'+(view.layout_band??'');
+      if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor"><h3>${esc(view.floor)}${view.layout_band ? ' · '+esc(view.layout_band):''}</h3><p class="yt-scroll-guide">赤帯を挟む左右の縦列で1島 · 白い隙間は通路 · 横スクロール</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
       const included = row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label));
       const targets = store.rows.filter(row => included(row) && row.target).length;
       const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
+      if(view.kind==='wall'){const face=faceData(store,members[0],members[0].rows[0]);html+=`<aside class="yt-wall" data-yt-island="${esc(view.id)}"><h4>${esc(view.label)} · 壁沿い（島ではありません）</h4><p class="yt-island-meta">対象${targets}台</p><div data-yt-member="${esc(view.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-wall-tiles">${face.cells.join('')}</ul></div></div></aside>`;return;}
       if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
       const faces=members.flatMap(member=>selectedRows(view,member).map(row=>faceData(store,member,{...row,display_label:view.face_labels?.[member.id]?.[row.label]??row.display_label})));
       if(view.rotation==='clockwise')faces.reverse();
       const columns=faces.length;
-      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8+12}px"><h4>${esc(view.label)}${view.provisional ? '<small class="yt-provisional">島境界確認待ち</small>' : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
+      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8+12}px"><h4>${esc(view.label)}${view.provisional ? `<small class="yt-provisional">${esc(view.provisional_note??'島境界確認待ち')}</small>` : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
     }
     for (const id of store.island_order) {
       const source = data.islands.find(i => i.id === id && i.store === store.id);
@@ -74,7 +77,7 @@
     return data.variables.map(row => `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(row.activation)} · 単発後基準・仮前提</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${esc(displayLine(line.endsWith('〜') ? line : line+'〜'))}</dd></div>`).join('')}</dl></details>`).join('');
   }
   function page() {
-    return `<section class="panel yt-page"><div class="yt-heading"><h2>パチンコ · 遊タイム</h2><button id="yt-home">ホーム</button></div><p>4パチ専用 · 時給1,500円（大）／2,500円（小）ライン · 計65台<br><small>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)} · 本人提供の静的データ</small></p><div class="yt-stores" role="group" aria-label="店舗切替">${data.stores.map((store,i) => `<button data-yt-store="${store.id}" aria-pressed="${i===0}">${esc(store.name)} ${count(store)}台</button>`).join('')}</div><div id="yt-floors" class="yt-floors" role="group" aria-label="階切替">${floorTabs(data.stores[0])}</div><h3 id="yt-store-title">歌舞伎町 · 42台</h3><div class="yt-legend"><span class="yt-green">〜100</span><span class="yt-lime">101〜200</span><span class="yt-yellow">201〜350</span><span class="yt-orange">351〜</span><span class="yt-unknown">― 未確定</span></div><div id="yt-islands">${islands(data.stores[0],floors(data.stores[0])[0])}</div><section class="yt-variables"><h3>海系以外 · 回転率変数表</h3><p>各機種を開くと回転率15／17／19／21／23／25の仮ラインを確認できます。</p>${variables()}<p>電音部4500（ボーダー31.2）の高回転域：回転率27 → ${displayLine('444〜')}、29 → ${displayLine('429〜')}、31 → ${displayLine('410〜')}、33 → ${displayLine('389〜')}。</p></section><section class="yt-notes"><h3>判断前の確認・前提</h3><p>表示は5刻みに丸め</p><p>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)}</p><p>本人提供のスマフロ実測配置。1つの島は白い隙間を挟む背中合わせの左縦列と右縦列で表示し、その島ブロックを横につなげます。全体を横スクロールして辿れます。各列は元の並び順のまま上から下へつなげ、折り返しません。赤帯は向かい合う列の間を歩く通路です。横島エリアは右回転して表示します。遊タイム対象台のない島は表示しません。「遊」印は遊タイム対象台です。グレーの「―」は台番未確認の位置、「…」は列台数・台番未確認を示します。位置未確認の台は別枠に表示します。</p>${data.notes.map(note => `<p>${esc(note)}</p>`).join('')}</section></section>`;
+    return `<section class="panel yt-page"><div class="yt-heading"><h2>パチンコ · 遊タイム</h2><button id="yt-home">ホーム</button></div><p>4パチ専用 · 時給1,500円（大）／2,500円（小）ライン · 計65台<br><small>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)} · 本人提供の静的データ</small></p><div class="yt-stores" role="group" aria-label="店舗切替">${data.stores.map((store,i) => `<button data-yt-store="${store.id}" aria-pressed="${i===0}">${esc(store.name)} ${count(store)}台</button>`).join('')}</div><div id="yt-floors" class="yt-floors" role="group" aria-label="階切替">${floorTabs(data.stores[0])}</div><h3 id="yt-store-title">歌舞伎町 · 42台</h3><div class="yt-legend"><span class="yt-green">〜100</span><span class="yt-lime">101〜200</span><span class="yt-yellow">201〜350</span><span class="yt-orange">351〜</span><span class="yt-unknown">― 未確定</span></div><div id="yt-islands">${islands(data.stores[0],floors(data.stores[0])[0])}</div><section class="yt-variables"><h3>海系以外 · 回転率変数表</h3><p>各機種を開くと回転率15／17／19／21／23／25の仮ラインを確認できます。</p>${variables()}<p>電音部4500（ボーダー31.2）の高回転域：回転率27 → ${displayLine('444〜')}、29 → ${displayLine('429〜')}、31 → ${displayLine('410〜')}、33 → ${displayLine('389〜')}。</p></section><section class="yt-notes"><h3>判断前の確認・前提</h3><p>表示は5刻みに丸め</p><p>ライン更新日 ${esc(data.updated)} · 島配置確認日 ${esc(data.layout_updated)}</p><p>本人提供のスマフロ実測配置。1つの島は赤帯を挟む背中合わせの左縦列と右縦列で表示し、その島ブロックを横につなげます。全体を横スクロールして辿れます。各列は元の並び順のまま上から下へつなげ、折り返しません。白い隙間は島と島の間の向かい合う列を歩く通路です。赤帯は島内の背中合わせ部分です。横島エリアは右回転して表示します。歌舞伎2Fは上辺壁列・上半分・下半分を分けて表示します。壁列は島にまとめません。電音部3164〜3166は仮図面の推定で、ライン未確認のため対象台数には加えていません。遊タイム対象台のない島は表示しません。「遊」印は遊タイム対象台です。グレーの「―」は台番未確認の位置、「…」は列台数・台番未確認を示します。位置未確認の台は別枠に表示します。</p>${data.notes.map(note => `<p>${esc(note)}</p>`).join('')}</section></section>`;
   }
   function bind(root, home) {
     root.querySelector('#yt-home').onclick = home;
