@@ -10,14 +10,21 @@
     const value = Math.min(...numbers);
     return value <= 100 ? 'green' : value <= 200 ? 'lime' : value <= 350 ? 'yellow' : 'orange';
   }
+  const lowStart=value=>Number.isInteger(value)&&value>=0?value+'回転〜':'未確認';
+  function lowStarts(model) {
+    const rows=data.stores.flatMap(s=>s.rows).filter(r=>r.target&&r.store===model.store&&r.unit===model.unit&&r.machine===model.machine);
+    if(rows.length!==1||!Number.isInteger(model.st_rounds)||!Array.isArray(model.counter_lines))return ['未確認','未確認'];
+    const row=rows[0],lines=[row.line,row.line_2500],values=[model.low_start_1500,model.low_start_2500];
+    return values.map((v,i)=>lines[i]===model.counter_lines[i]&&/^\d+〜$/.test(lines[i])&&v===Number.parseInt(lines[i],10)-model.st_rounds?lowStart(v):'未確認');
+  }
   function lowProbabilityDetail(row) {
     const a=data.low_probability_annotation;if(!a)return '';
     const known=a.models.find(m=>m.store===row.store&&m.unit===row.unit&&m.machine===row.machine);
-    return `<p class="yt-low-probability-detail">${esc(known ? '低確率回転数での開始：1,500円 未確認／2,500円 未確認。'+known.note : a.default_note)}</p>`;
+    return `<p class="yt-low-probability-detail">${esc(known ? '低確率開始（資料条件成立時）：1,500円 '+lowStarts(known)[0]+'／2,500円 '+lowStarts(known)[1]+'。条件：'+known.counter_condition+'。'+known.note : a.default_note)}</p>`;
   }
   function lowProbabilityNotes() {
     const a=data.low_probability_annotation;if(!a)return '';
-    return `<section class="yt-low-probability-notes"><h4>ST＋時短機種：低確率回転数での開始</h4><p>${esc(a.shared_note)}</p><p><strong>低確率回転数の開始目安：1,500円 未確認／2,500円 未確認</strong></p>${a.models.map(m=>`<p data-yt-low-probability="${m.unit}"><strong>${esc(m.store==='kabuki'?'歌舞伎町':'西武新宿駅前')} ${m.unit} ${esc(m.machine)}</strong><br>低確率開始：1,500円 未確認／2,500円 未確認。${esc(m.note)}</p>`).join('')}<p>${esc(a.other_models_note)}</p></section>`;
+    return `<section class="yt-low-probability-notes"><h4>ST＋時短機種：低確率回転数での開始</h4><p>${esc(a.shared_note)}</p><p><strong>低確率回転数の開始値は下記の条件成立時のみ。条件を確認できない場合は未確認</strong></p>${a.models.map(m=>`<p data-yt-low-probability="${m.unit}"><strong>${esc(m.store==='kabuki'?'歌舞伎町':'西武新宿駅前')} ${m.unit} ${esc(m.machine)}</strong><br>低確率開始（資料条件成立時）：1,500円 ${esc(lowStarts(m)[0])}／2,500円 ${esc(lowStarts(m)[1])}<br>条件：${esc(m.counter_condition)}。${esc(m.note)}</p>`).join('')}<p>${esc(a.other_models_note)}</p></section>`;
   }
   function tile(row) {
     if(row.placeholder&&row.inferred_unit)return `<li class="yt-excluded yt-inferred" aria-label="${row.inferred_unit} 推定・ライン未確認"><span>${row.inferred_unit}? ${esc(row.machine_hint)}</span><small>台番推定・ライン未確認</small></li>`;
