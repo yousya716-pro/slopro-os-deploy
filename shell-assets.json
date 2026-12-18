@@ -1,15 +1,15 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
-  "version": 174,
-  "cache_name": "slopro-public-shell-v174-278bdfe1c0417258",
+  "version": 175,
+  "cache_name": "slopro-public-shell-v175-2b5c57acd49e65c4",
   "bundles": [
-    "./assets/os-shell.db0058bb1ab472c4.js",
-    "./assets/os-shell.3c844e96176ad172.css"
+    "./assets/os-shell.58d26e80a88ffc75.js",
+    "./assets/os-shell.d5879e7d4df56c1a.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.db0058bb1ab472c4.js",
-    "./assets/os-shell.3c844e96176ad172.css",
+    "./assets/os-shell.58d26e80a88ffc75.js",
+    "./assets/os-shell.d5879e7d4df56c1a.css",
     "./manifest.webmanifest"
   ],
   "inputs": {
@@ -71,15 +71,16 @@
       "./loading-performance-20261213.css",
       "./number-order-20261213.css",
       "./pachinko-yutime-20261214.css",
-      "./sengoku6-detail-v170.css?v=174"
+      "./sengoku6-detail-v170.css?v=174",
+      "./fox-new-site-status-20261218.css"
     ]
   },
   "metrics": {
-    "before_files": 56,
+    "before_files": 57,
     "after_files": 2,
-    "before_bytes": 1160310,
-    "after_bytes": 1001349,
-    "before_gzip_bytes": 268539,
-    "after_gzip_bytes": 252398
+    "before_bytes": 1160611,
+    "after_bytes": 1001637,
+    "before_gzip_bytes": 268622,
+    "after_gzip_bytes": 252467
   }
 }
