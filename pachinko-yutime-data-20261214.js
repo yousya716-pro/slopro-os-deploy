@@ -1,5 +1,5 @@
 window.__SLOPRO_YUTIME_DATA__ = {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "stores": [
     {
       "id": "kabuki",
@@ -1189,12 +1189,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 3163,
           "machine": "電音部4500",
-          "line": "240〜",
+          "line": "250〜",
           "rotation": "25.6",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "285〜",
+          "line_2500": "295〜",
           "placeholder": false
         },
         {
@@ -1245,7 +1245,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3142,
           "machine": "超電磁砲最強御坂",
-          "line": "165〜",
+          "line": "160〜",
           "rotation": "15.9",
           "kind": "measured8",
           "target": true,
@@ -1372,7 +1372,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3133,
           "machine": "野生の王国6",
-          "line": "220〜",
+          "line": "225〜",
           "rotation": "15.2",
           "kind": "measured8",
           "target": true,
@@ -1517,12 +1517,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 3127,
           "machine": "シンフォギア2 1/77",
-          "line": "75〜",
+          "line": "85〜",
           "rotation": "16.2",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "110〜",
+          "line_2500": "115〜",
           "placeholder": false
         },
         {
@@ -1842,12 +1842,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 3234,
           "machine": "eACわんわん",
-          "line": "緑55〜／赤85〜",
+          "line": "緑65〜／赤85〜",
           "rotation": "15.8",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "緑75〜／赤100〜",
+          "line_2500": "緑80〜／赤100〜",
           "placeholder": false
         },
         {
@@ -2420,12 +2420,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から10台目",
           "unit": 3406,
           "machine": "ギンギラ強99",
-          "line": "140〜",
+          "line": "145〜",
           "rotation": "15.3",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "165〜",
+          "line_2500": "170〜",
           "placeholder": false
         },
         {
@@ -2439,12 +2439,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から11台目",
           "unit": 3405,
           "machine": "PAわんわん",
-          "line": "91〜",
+          "line": "110〜",
           "rotation": "14.5",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "118〜",
+          "line_2500": "130〜",
           "placeholder": false
         },
         {
@@ -3140,12 +3140,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2122,
           "machine": "ヤマトLIGHT",
-          "line": "107〜",
+          "line": "115〜",
           "rotation": "15.1",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "130〜",
+          "line_2500": "135〜",
           "placeholder": false
         },
         {
@@ -3159,12 +3159,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2123,
           "machine": "デビルマン黄金",
-          "line": "129〜",
+          "line": "135〜",
           "rotation": "13.0",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "147〜",
+          "line_2500": "150〜",
           "placeholder": false
         },
         {
@@ -3196,12 +3196,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 2125,
           "machine": "物語セカンド",
-          "line": "86〜",
+          "line": "115〜",
           "rotation": "15.7",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "111〜",
+          "line_2500": "130〜",
           "placeholder": false
         },
         {
@@ -3215,12 +3215,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 2126,
           "machine": "シンフォギア2 1/77",
-          "line": "65〜",
+          "line": "75〜",
           "rotation": "16.8",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "100〜",
+          "line_2500": "105〜",
           "placeholder": false
         },
         {
@@ -3234,12 +3234,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2127,
           "machine": "戦国コレ天魔99",
-          "line": "176〜",
+          "line": "205〜",
           "rotation": "15.3",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "201〜",
+          "line_2500": "220〜",
           "valid_days": 9,
           "placeholder": false
         },
@@ -3254,12 +3254,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から8台目",
           "unit": 2128,
           "machine": "モモキュンGCA",
-          "line": "77〜",
+          "line": "95〜",
           "rotation": "16.9",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "120〜",
+          "line_2500": "130〜",
           "placeholder": false
         },
         {
@@ -3273,12 +3273,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から9台目",
           "unit": 2129,
           "machine": "ユニコーンLIGHT",
-          "line": "110〜",
+          "line": "125〜",
           "rotation": "16.6",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "145〜",
+          "line_2500": "150〜",
           "placeholder": false
         },
         {
@@ -3310,12 +3310,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2113,
           "machine": "エウレカZERO",
-          "line": "4〜",
+          "line": "70〜",
           "rotation": "17.3",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "55〜",
+          "line_2500": "95〜",
           "valid_days": 9,
           "placeholder": false
         },
@@ -3353,7 +3353,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "182〜",
+          "line_2500": "185〜",
           "placeholder": false
         },
         {
@@ -3385,12 +3385,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 2117,
           "machine": "コードギアスLight",
-          "line": "80〜",
+          "line": "95〜",
           "rotation": "15.6",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "105〜",
+          "line_2500": "115〜",
           "placeholder": false
         },
         {
@@ -3404,13 +3404,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2118,
           "machine": "蒼天の拳双龍",
-          "line": "13〜",
+          "line": "85〜",
           "rotation": "19.4",
           "kind": "measured8",
           "target": true,
           "provisional": false,
           "valid_days": 9,
-          "line_2500": "66〜",
+          "line_2500": "115〜",
           "placeholder": false
         },
         {
@@ -3532,12 +3532,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 2064,
           "machine": "華牌RR",
-          "line": "20〜",
+          "line": "35〜",
           "rotation": "16.4",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "35〜",
+          "line_2500": "45〜",
           "placeholder": false
         },
         {
@@ -3749,12 +3749,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2057,
           "machine": "eACわんわん",
-          "line": "緑60〜／赤85〜",
+          "line": "緑70〜／赤90〜",
           "rotation": "15.3",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "緑80〜／赤100〜",
+          "line_2500": "緑85〜／赤100〜",
           "placeholder": false
         },
         {
@@ -4070,7 +4070,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
     "回転率19超の海系（2196・2200・2201・2203・3255）はグラフ目視誤差の可能性があるため最初の千円で確認。3255はサンプル薄（n=2）。",
     "台番はみんレポ2026-12-12・13時点。入替で変わる場合があります。現在回転数・空席状態は取得していません。",
     "西武1222・1223は遊タイム非搭載のため対象外です。",
-    "小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）"
+    "小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）",
+    "海系以外23台の大小ラインは2026-12-18本人提供のgain二重計上訂正表を採用。OSではgainの加算・再計算を行いません。回転率変数表・電音部高回転域の旧参考値はgain訂正の検証が未確認です。"
   ],
   "islands": [
     {

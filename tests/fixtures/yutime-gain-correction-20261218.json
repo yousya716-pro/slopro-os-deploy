@@ -1,0 +1,335 @@
+{
+  "reason": "OWNER_PROVIDED_GAIN_DOUBLE_COUNT_CORRECTION",
+  "confirmed_on": "2026-12-18",
+  "hourly_order": [
+    1500,
+    2500
+  ],
+  "corrections": [
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2118,
+      "machine": "蒼天の拳双龍",
+      "before": [
+        "13〜",
+        "66〜"
+      ],
+      "after": [
+        "85〜",
+        "115〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3127,
+      "machine": "シンフォギア2 1/77",
+      "before": [
+        "75〜",
+        "110〜"
+      ],
+      "after": [
+        "85〜",
+        "115〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2126,
+      "machine": "シンフォギア2 1/77",
+      "before": [
+        "65〜",
+        "100〜"
+      ],
+      "after": [
+        "75〜",
+        "105〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3133,
+      "machine": "野生の王国6",
+      "before": [
+        "220〜",
+        "245〜"
+      ],
+      "after": [
+        "225〜",
+        "245〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3142,
+      "machine": "超電磁砲最強御坂",
+      "before": [
+        "165〜",
+        "190〜"
+      ],
+      "after": [
+        "160〜",
+        "190〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3143,
+      "machine": "花の慶次87",
+      "before": [
+        "170〜",
+        "185〜"
+      ],
+      "after": [
+        "170〜",
+        "185〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3163,
+      "machine": "電音部4500",
+      "before": [
+        "240〜",
+        "285〜"
+      ],
+      "after": [
+        "250〜",
+        "295〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3234,
+      "machine": "eACわんわん",
+      "before": [
+        "緑55〜／赤85〜",
+        "緑75〜／赤100〜"
+      ],
+      "after": [
+        "緑65〜／赤85〜",
+        "緑80〜／赤100〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2057,
+      "machine": "eACわんわん",
+      "before": [
+        "緑60〜／赤85〜",
+        "緑80〜／赤100〜"
+      ],
+      "after": [
+        "緑70〜／赤90〜",
+        "緑85〜／赤100〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3405,
+      "machine": "PAわんわん",
+      "before": [
+        "91〜",
+        "118〜"
+      ],
+      "after": [
+        "110〜",
+        "130〜"
+      ]
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "unit": 3406,
+      "machine": "ギンギラ強99",
+      "before": [
+        "140〜",
+        "165〜"
+      ],
+      "after": [
+        "145〜",
+        "170〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "1F",
+      "unit": 1057,
+      "machine": "乃木坂46",
+      "before": [
+        "350〜",
+        "390〜"
+      ],
+      "after": [
+        "350〜",
+        "390〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "1F",
+      "unit": 1058,
+      "machine": "乃木坂46",
+      "before": [
+        "280〜",
+        "345〜"
+      ],
+      "after": [
+        "280〜",
+        "345〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2064,
+      "machine": "華牌RR",
+      "before": [
+        "20〜",
+        "35〜"
+      ],
+      "after": [
+        "35〜",
+        "45〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2113,
+      "machine": "エウレカZERO",
+      "before": [
+        "4〜",
+        "55〜"
+      ],
+      "after": [
+        "70〜",
+        "95〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2115,
+      "machine": "ガールフレンド99",
+      "before": [
+        "160〜",
+        "182〜"
+      ],
+      "after": [
+        "160〜",
+        "185〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2117,
+      "machine": "コードギアスLight",
+      "before": [
+        "80〜",
+        "105〜"
+      ],
+      "after": [
+        "95〜",
+        "115〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2122,
+      "machine": "ヤマトLIGHT",
+      "before": [
+        "107〜",
+        "130〜"
+      ],
+      "after": [
+        "115〜",
+        "135〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2123,
+      "machine": "デビルマン黄金",
+      "before": [
+        "129〜",
+        "147〜"
+      ],
+      "after": [
+        "135〜",
+        "150〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2125,
+      "machine": "物語セカンド",
+      "before": [
+        "86〜",
+        "111〜"
+      ],
+      "after": [
+        "115〜",
+        "130〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2127,
+      "machine": "戦国コレ天魔99",
+      "before": [
+        "176〜",
+        "201〜"
+      ],
+      "after": [
+        "205〜",
+        "220〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2128,
+      "machine": "モモキュンGCA",
+      "before": [
+        "77〜",
+        "120〜"
+      ],
+      "after": [
+        "95〜",
+        "130〜"
+      ]
+    },
+    {
+      "store": "seibu",
+      "floor": "2F",
+      "unit": 2129,
+      "machine": "ユニコーンLIGHT",
+      "before": [
+        "110〜",
+        "145〜"
+      ],
+      "after": [
+        "125〜",
+        "150〜"
+      ]
+    }
+  ],
+  "unchanged_projection_sha256": "487e5e449bc676b7ca34afcdf954b5c98933f1e3b289d935aa7bdbaffec0629a",
+  "calculation_audit": "OS stores supplied borders; no gain arithmetic. Original external recalculation not independently verified.",
+  "variables_status": "UNVERIFIED_GAIN_CORRECTION"
+}
