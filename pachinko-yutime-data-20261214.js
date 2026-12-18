@@ -4776,5 +4776,26 @@ window.__SLOPRO_YUTIME_DATA__ = {
     "sha256": "af4ce3fea7671114d1f96ba9f998d5ce3b6422c429fa15e7224ef320f7f8237b",
     "pages": 11,
     "checked": "2026-12-18"
+  },
+  "low_probability_annotation": {
+    "schema": "SLOPRO_YUTIME_LOW_PROBABILITY_NOTE_V1",
+    "confirmed_source": "yutime-lines-all-20261214.md / 表示ズレ注記",
+    "checked_on": "2026-12-18",
+    "shared_note": "ST＋時短機種で低確率回転数を見る場合、STの高確率回転数を低確率回転数に含めないでください。現在の大小ラインはカウンター表示値です。ST・時短のカウント範囲と前回の終了状態が未確認のため、カウンター値を低確率回転数へそのまま読み替えたり、一律にST回数を差し引いたりしないでください。",
+    "default_note": "ST＋時短機種の場合：低確率回転数での開始は1,500円ライン・2,500円ラインとも未確認。既存表示はカウンター値です。",
+    "models": [
+      {
+        "store": "kabuki",
+        "unit": 3133,
+        "machine": "野生の王国6",
+        "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
+        "st_rounds": 50,
+        "time_rounds": 50,
+        "low_start_1500": null,
+        "low_start_2500": null,
+        "note": "元資料では時短50回は低確率回転に含み、ST50回は含まないと記載。開始ラインの低確率回転数への換算は未確認。発動目安349付近という表示を開始ラインとして使わないでください。"
+      }
+    ],
+    "other_models_note": "他機種のST＋時短方式の該当・終了状態別の換算基準は未確認です。確認済みの数値が得られるまで低確率基準の開始値は未確認とします。"
   }
 };
