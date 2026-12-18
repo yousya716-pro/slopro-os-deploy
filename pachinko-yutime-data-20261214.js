@@ -1732,7 +1732,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 1,
           "position_label": "上から1台目",
@@ -1751,7 +1751,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 2,
           "position_label": "上から2台目",
@@ -1770,7 +1770,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 3,
           "position_label": "上から3台目",
@@ -1795,7 +1795,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 4,
           "position_label": "上から4台目",
@@ -1807,7 +1807,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 5,
           "position_label": "上から5台目",
@@ -1826,7 +1826,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 6,
           "position_label": "上から6台目",
@@ -1845,7 +1845,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U6",
-          "island_label": "西から6番目の島",
+          "island_label": "3243列＋3256列",
           "row_label": "右面",
           "position": 7,
           "position_label": "上から7台目",
@@ -1864,7 +1864,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 1,
           "position_label": "上から1台目",
@@ -1883,7 +1883,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 2,
           "position_label": "上から2台目",
@@ -1902,7 +1902,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 3,
           "position_label": "上から3台目",
@@ -1927,7 +1927,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 4,
           "position_label": "上から4台目",
@@ -1945,7 +1945,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 5,
           "position_label": "上から5台目",
@@ -1963,7 +1963,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 6,
           "position_label": "上から6台目",
@@ -1981,7 +1981,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "floor": "新館2F",
           "area": "上半分",
           "island_id": "K2-U7",
-          "island_label": "西から7番目の島",
+          "island_label": "3257列＋3270列",
           "row_label": "左面",
           "position": 7,
           "position_label": "上から7台目",
@@ -2558,7 +2558,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "provisional": false,
           "line_2500": "176〜",
           "valid_days": 4,
-          "placeholder": false
+          "placeholder": false,
+          "yutime_mark": true
         },
         {
           "store": "seibu",
@@ -2577,7 +2578,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "target": true,
           "provisional": false,
           "line_2500": "144〜",
-          "placeholder": false
+          "placeholder": false,
+          "yutime_mark": true
         },
         {
           "store": "seibu",
@@ -2596,7 +2598,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "target": true,
           "provisional": false,
           "line_2500": "204〜",
-          "placeholder": false
+          "placeholder": false,
+          "yutime_mark": true
         },
         {
           "unit": 1234,
@@ -3898,15 +3901,16 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "store": "kabuki",
       "floor": "新館2F",
       "area": "上半分",
-      "label": "西から6番目の島",
+      "label": "3243列＋3256列",
       "rows": [
         {
           "label": "左面",
           "slots": [],
-          "direction": "列台数・台番未確認",
+          "direction": "3243列・台番順未確認",
           "axis": "vertical",
           "reverse": false,
-          "ellipsis": "after"
+          "ellipsis": "after",
+          "display_label": "3243列"
         },
         {
           "label": "右面",
@@ -3922,7 +3926,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "direction": "下→上昇順",
           "axis": "vertical",
           "reverse": false,
-          "ellipsis": "none"
+          "ellipsis": "none",
+          "display_label": "3256列"
         }
       ],
       "total": null,
@@ -3933,7 +3938,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "store": "kabuki",
       "floor": "新館2F",
       "area": "上半分",
-      "label": "西から7番目の島",
+      "label": "3257列＋3270列",
       "rows": [
         {
           "label": "左面",
@@ -3949,15 +3954,17 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "direction": "上→下昇順",
           "axis": "vertical",
           "reverse": false,
-          "ellipsis": "none"
+          "ellipsis": "none",
+          "display_label": "3257列"
         },
         {
           "label": "右面",
           "slots": [],
-          "direction": "列台数・台番未確認",
+          "direction": "3270列・台番順未確認",
           "axis": "vertical",
           "reverse": false,
-          "ellipsis": "after"
+          "ellipsis": "after",
+          "display_label": "3270列"
         }
       ],
       "total": null,
@@ -3984,7 +3991,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
         }
       ],
       "total": null,
-      "provisional": false
+      "provisional": false,
+      "rotation": "clockwise"
     },
     {
       "id": "S1-TOP",
@@ -4020,7 +4028,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
         }
       ],
       "total": null,
-      "provisional": false
+      "provisional": false,
+      "rotation": "clockwise"
     },
     {
       "id": "S1-SEA",
@@ -4064,7 +4073,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
         }
       ],
       "total": 15,
-      "provisional": false
+      "provisional": false,
+      "rotation": "clockwise"
     },
     {
       "id": "S2-LEFT",
@@ -4199,7 +4209,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "provisional": false
     }
   ],
-  "layout_updated": "2026-12-17",
+  "layout_updated": "2026-12-18",
   "island_groups": [
     {
       "id": "S2-GROUP-A",
@@ -4290,33 +4300,6 @@ window.__SLOPRO_YUTIME_DATA__ = {
         },
         "K2-L4": {
           "左面": "3127側"
-        }
-      }
-    },
-    {
-      "id": "K2-GROUP-AGNES",
-      "store": "kabuki",
-      "floor": "新館2F",
-      "area": "上半分",
-      "label": "アグネス（3250〜3263）",
-      "members": [
-        "K2-U6",
-        "K2-U7"
-      ],
-      "face_selection": {
-        "K2-U6": [
-          "右面"
-        ],
-        "K2-U7": [
-          "左面"
-        ]
-      },
-      "face_labels": {
-        "K2-U6": {
-          "右面": "3250〜3256側"
-        },
-        "K2-U7": {
-          "左面": "3257〜3263側"
         }
       }
     },
