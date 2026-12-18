@@ -39,6 +39,23 @@ test('browser layout keeps CZ and AT values plus skip counts in the initial narr
    }.toString()+')('+[styles,scripts,syntheticSource(),pane,blankAT,syntheticQuickSource()].map(x=>JSON.stringify(x)).join(',')+')';
    const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);assert.equal(result.exceptionDetails,undefined,JSON.stringify({viewport,pane,error:result.exceptionDetails}));assert.ok(result.result.value.length>=4);if(pane===305)t.diagnostic(JSON.stringify({viewport,pane,tables:result.result.value}));
   }
+ // 戦コレ6 must be tested inside the actual rail/detail flex layout, not a bare #app.
+  const app=read('app-sheet-priority-20261004.js'),start=app.indexOf('function renderFieldMachine('),end=app.indexOf('function ',start+10),renderMachine=app.slice(start,end);
+  const layoutTarget=await send('Target.createTarget',{url:'about:blank'}),{sessionId:layoutSession}=await send('Target.attachToTarget',{targetId:layoutTarget.targetId,flatten:true});
+  for(const viewport of [320,360,375,390,414,430,768]){
+   await send('Emulation.setDeviceMetricsOverride',{width:viewport,height:812,deviceScaleFactor:1,mobile:true},layoutSession);
+   const expression='('+async function(styles,module,renderMachine){
+    document.head.innerHTML='<meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style>';document.body.innerHTML='<main id="app"></main>';
+    Object.assign(window,{cr:[{machine_index:2,model_id:'fixed34:2',machine_name:'戦コレ6'}],H:'home',xn:()=>20,R:s=>s,Z:s=>document.querySelector('#app').innerHTML=s,Vo:()=>'<aside class="fr-rail">戦コレ6</aside>',Yo:()=>{},__SLOPRO_FOUR_STORE_MAPS__:{context:()=>''},__SLOPRO_MORNING_FLOOR__:null,__SLOPRO_ORIGINAL_SOURCE_REFERENCE__:{},__SLOPRO_ALL_TARGETS__:{render:()=>'<div class="at-reference-content" style="width:100%;min-width:0">既存原文・ライブ詳細</div>'}});
+    const m={name:'検証条件',tab:'検証タブ',rows:[['520～','-¥19,999','109.9%',1]]};window.fetch=async()=>({ok:true,json:async()=>({schema:'SLOPRO_SENGOKU6_VERIFIED_TABLES_V1',sheet_id:'1Q9k2iXDudneuwKpKWoy5-zwIL0A9aQVEa1DTA6pw440',series:[{title:'検証区分',conditions:[],money:[m]}],closing:[m],read_at_utc:'synthetic'})});
+    (0,eval)(module);(0,eval)(renderMachine);renderFieldMachine(2);for(let i=0;i<20&&!document.querySelector('[data-s6-hydrated="done"]');i++)await new Promise(r=>setTimeout(r,10));
+    const root=document.querySelector('.s6-detail'),wrap=document.querySelector('.field-ref-wrap'),width=root.getBoundingClientRect().width;if(width<innerWidth-110)throw Error('DETAIL_COLLAPSED '+width);
+    if(root.parentElement!==wrap.firstElementChild||wrap.children.length!==1)throw Error('DETAIL_FLEX_SIBLINGS');
+    for(const n of root.querySelectorAll('table,td,select,.s6-table-scroll')){const b=n.getBoundingClientRect();if(b.right>innerWidth+1||b.left<0||n.scrollWidth>n.clientWidth+1)throw Error('TABLE_OR_CONTROL_OVERFLOW '+n.tagName);if(n.matches('.s6-conditions td')&&b.width<75)throw Error('CONDITION_COLUMN_COLLAPSED')}
+    if(document.documentElement.scrollWidth>innerWidth)throw Error('PAGE_HORIZONTAL_SCROLL');return{viewport:innerWidth,detail_width:width};
+   }.toString()+')('+[styles,read('sengoku6-detail-v170.js'),renderMachine].map(x=>JSON.stringify(x)).join(',')+')';
+   const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},layoutSession);assert.equal(result.exceptionDetails,undefined,JSON.stringify({viewport,error:result.exceptionDetails}));t.diagnostic('戦コレ6 '+JSON.stringify(result.result.value));
+  }
  }catch(error){failure=error;throw error}
  finally{
   if(closeBrowser)await Promise.race([closeBrowser().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]);
