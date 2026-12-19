@@ -93,9 +93,9 @@
   }
   function variables() {
     return data.variables.map(row => {
-      const model=data.low_probability_annotation?.models.find(m=>m.machine===row.name),held=model&&lowStarts(model).includes('未確認');
+      const model=data.low_probability_annotation?.models.find(m=>m.machine===row.name),held=model&&(model.variable_lines_verified!==true||lowStarts(model).includes('未確認'));
       const activation=row.name==='PAわんわん'?'単発後250／RUSH後300':row.activation;
-      return `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(activation)} · ${held?'残保留補正後ライン未確認':'単発後基準・仮前提'} · gain訂正未確認</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${held?'未確認':esc(displayLine(line.endsWith('〜') ? line : line+'〜'))}</dd></div>`).join('')}</dl></details>`;
+      return `<details class="yt-variable"><summary>${esc(row.name)}</summary><p>発動表示 ${esc(activation)} · ${held?(model?.residual?.status==='CONFIRMED'?'回転率別ライン未確認':'残保留補正後ライン未確認'):'単発後基準・仮前提'} · gain訂正未確認</p><dl>${row.lines.map((line,i) => `<div><dt>回転率${15+i*2}</dt><dd>${held?'未確認':esc(displayLine(line.endsWith('〜') ? line : line+'〜'))}</dd></div>`).join('')}</dl></details>`;
     }).join('');
   }
   function page() {
