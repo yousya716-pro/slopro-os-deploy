@@ -4780,7 +4780,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
   },
   "low_probability_annotation": {
     "schema": "SLOPRO_YUTIME_LOW_PROBABILITY_NOTE_V2",
-    "confirmed_source": "yutime-lines-all-20261214.md / 表示ズレ注記",
+    "confirmed_source": "本人調査完了・2026-12-19（3133／3405）",
     "checked_on": "2026-12-19",
     "shared_note": "ST終了後の残保留は、個数と低確率・カウンターへの算入が確認できるまで、補正後の開始値を未確認と表示します。残保留4個などの固定値や加減算方向は推測しません。STの高確率回転数は低確率回転数に含めません。",
     "default_note": "ST＋時短機種に該当する場合、残保留の個数・低確率算入・カウンター算入は未確認です。該当方式自体が未確認の機種には一律の補正を行いません。",
@@ -4792,28 +4792,36 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
         "st_rounds": 50,
         "time_rounds": 50,
-        "low_start_1500": null,
-        "low_start_2500": null,
-        "note": "ST50回の単純差引きだけによる従来の条件付き開始値は、残保留前提が未確認のため現在は採用しません。時短50回は低確率回転として数えます。発動目安349付近を開始ラインとして使わないでください。",
-        "counter_condition": "単発後基準・ST50回消化済み。残保留個数／低確率算入／カウンター算入は未確認",
-        "evidence_basis": "DOCUMENTED_COUNTER_INCLUDES_ST_SINGLE_RESULT_BASIS",
+        "low_start_1500": 155,
+        "low_start_2500": 185,
+        "note": "表示はカウンター205〜／235〜。低確率155〜／185〜。発動カウンター349は開始ラインではありません。",
+        "counter_condition": "ST50回消化後。残保留は最大4個（0〜4個）で低確率・カウンターへ算入。カウンター−低確率＝50",
+        "evidence_basis": "OWNER_CONFIRMED_RESIDUAL_20261219",
         "counter_lines": [
-          "225〜",
-          "245〜"
+          "205〜",
+          "235〜"
         ],
         "historical_low_start_before_residual": [
           175,
           195
         ],
         "residual": {
-          "status": "UNVERIFIED",
+          "status": "CONFIRMED",
           "count": null,
-          "range": null,
-          "included_in_low_probability": null,
-          "included_in_counter": null
+          "range": [
+            0,
+            4
+          ],
+          "included_in_low_probability": true,
+          "included_in_counter": true
         },
-        "confirmed_display_lines": null,
-        "reference_note": "元のカウンター基準225〜／245〜はデータとして保持していますが、残保留補正後の開始値ではありません。"
+        "confirmed_display_lines": [
+          "205〜",
+          "235〜"
+        ],
+        "reference_note": "低確率155〜／185〜 ↔ カウンター205〜／235〜。最大4個は毎回4個固定という意味ではなく、ラインへの一律加算は行いません。",
+        "variable_lines_verified": false,
+        "activation_counter": 349
       },
       {
         "store": "kabuki",
@@ -4822,29 +4830,35 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "mode_status": "OWNER_CONFIRMED_SINGLE_TIME_RUSH_ST",
         "st_rounds": 50,
         "time_rounds": 50,
-        "low_start_1500": 110,
-        "low_start_2500": 130,
+        "low_start_1500": 100,
+        "low_start_2500": 125,
         "counter_lines": [
-          "110〜",
-          "130〜"
+          "100〜",
+          "125〜"
         ],
-        "counter_condition": "低確率110〜／130〜を維持。残保留個数／低確率算入／カウンター算入は未確認",
+        "counter_condition": "低確率100〜／125〜。残保留は最大4個（0〜4個）で低確率・カウンターへ算入",
         "residual": {
-          "status": "UNVERIFIED",
+          "status": "CONFIRMED",
           "count": null,
-          "range": null,
-          "included_in_low_probability": null,
-          "included_in_counter": null
+          "range": [
+            0,
+            4
+          ],
+          "included_in_low_probability": true,
+          "included_in_counter": true
         },
-        "confirmed_display_lines": null,
+        "confirmed_display_lines": [
+          "100〜",
+          "125〜"
+        ],
         "counter_modes": [
           {
             "label": "単発後",
             "st_rounds": 0,
             "time_rounds": 50,
             "base_counter_lines": [
-              "110〜",
-              "130〜"
+              "100〜",
+              "125〜"
             ],
             "activation_counter": 250
           },
@@ -4853,14 +4867,15 @@ window.__SLOPRO_YUTIME_DATA__ = {
             "st_rounds": 50,
             "time_rounds": 0,
             "base_counter_lines": [
-              "160〜",
-              "180〜"
+              "150〜",
+              "175〜"
             ],
             "activation_counter": 300
           }
         ],
-        "note": "単発時は時短50回を低確率250回に含み、RUSH時のST50回は含みません。RUSH後はカウンター−50＝低確率です。以下は残保留調整前の読み替えで、残保留反映後の開始値は未確認です。",
-        "reference_note": "低確率基準110〜／130〜は変更していません。単発後：カウンター110〜／130〜、発動表示250。RUSH後：カウンター160〜／180〜、発動表示300。"
+        "note": "単発時の時短50回は低確率に含み、RUSH時のST50回は含みません。RUSH後はカウンター−50＝低確率です。最大4個を固定値としてラインへ加算しません。",
+        "reference_note": "単発後：カウンター100〜／125〜、発動表示250。RUSH後：カウンター150〜／175〜、発動表示300。",
+        "variable_lines_verified": false
       }
     ],
     "other_models_note": "他機種はST＋時短方式の該当・終了状態別の残保留前提が未確認です。確認できた機種から個別に反映し、未確認の個数・補正値を一律に作りません。"
