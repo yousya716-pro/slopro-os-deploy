@@ -1,7 +1,7 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
   "version": 177,
-  "cache_name": "slopro-public-shell-v177-40b6147c773e96ae",
+  "cache_name": "slopro-public-shell-v177-df15edcc505484a1",
   "bundles": [
     "./assets/os-shell.e831daf32e4f3e18.js",
     "./assets/os-shell.d5879e7d4df56c1a.css"
@@ -10,7 +10,11 @@
     "./index.html",
     "./assets/os-shell.e831daf32e4f3e18.js",
     "./assets/os-shell.d5879e7d4df56c1a.css",
-    "./manifest.webmanifest"
+    "./manifest.webmanifest",
+    "./icons/apple-touch-icon.png",
+    "./icons/atlune-192.png",
+    "./icons/atlune-512.png",
+    "./icons/atlune.svg"
   ],
   "inputs": {
     "js": [
