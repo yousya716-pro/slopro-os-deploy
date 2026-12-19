@@ -1,7 +1,7 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
   "version": 177,
-  "cache_name": "slopro-public-shell-v177-80d6ceb222489a4c",
+  "cache_name": "slopro-public-shell-v177-40b6147c773e96ae",
   "bundles": [
     "./assets/os-shell.e831daf32e4f3e18.js",
     "./assets/os-shell.d5879e7d4df56c1a.css"
