@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Atlune — moon map</title>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f3f8"/><stop offset="1" stop-color="#aebcd0"/></linearGradient>
+    <mask id="crescent"><rect width="512" height="512" fill="black"/><circle cx="250" cy="220" r="105" fill="white"/><circle cx="293" cy="183" r="103" fill="black"/></mask>
+  </defs>
+  <path fill="#0b1429" d="M0 0h512v512H0z"/>
+  <g fill="none" stroke="#b8c6d9" stroke-width="2.5" opacity=".34">
+    <path d="M-35 371C65 264 146 325 224 333S371 241 547 307"/>
+    <path d="M-35 396C71 285 147 346 228 354S379 265 547 330"/>
+    <path d="M-35 423C78 308 147 369 234 376S387 289 547 354"/>
+    <path d="M-35 451C84 331 150 391 241 399S394 314 547 379"/>
+    <path d="M-35 481C92 355 157 416 249 423S401 341 547 405"/>
+    <path d="M-35 512C99 382 163 442 258 449S408 370 547 433"/>
+    <path d="M-35 545C105 410 171 471 269 477S415 399 547 463"/>
+  </g>
+  <path fill="url(#silver)" mask="url(#crescent)" d="M0 0h512v512H0z"/>
+</svg>
