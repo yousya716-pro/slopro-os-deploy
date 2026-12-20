@@ -1372,12 +1372,12 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3133,
           "machine": "野生の王国6",
-          "line": "205〜",
-          "rotation": "16.4",
+          "line": "200〜",
+          "rotation": "16.6",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "235〜",
+          "line_2500": "230〜",
           "placeholder": false
         },
         {
@@ -4792,14 +4792,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
         "st_rounds": 50,
         "time_rounds": 50,
-        "low_start_1500": 155,
-        "low_start_2500": 185,
-        "note": "表示はカウンター205〜／235〜。低確率155〜／185〜。発動カウンター349は開始ラインではありません。",
+        "low_start_1500": 150,
+        "low_start_2500": 180,
+        "note": "表示はカウンター200〜／230〜。低確率150〜／180〜。発動カウンター349は開始ラインではありません。",
         "counter_condition": "ST50回消化後。残保留は最大4個（0〜4個）で低確率・カウンターへ算入。カウンター−低確率＝50",
         "evidence_basis": "OWNER_CONFIRMED_RESIDUAL_20261219",
         "counter_lines": [
-          "205〜",
-          "235〜"
+          "200〜",
+          "230〜"
         ],
         "historical_low_start_before_residual": [
           175,
@@ -4816,10 +4816,10 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "included_in_counter": true
         },
         "confirmed_display_lines": [
-          "205〜",
-          "235〜"
+          "200〜",
+          "230〜"
         ],
-        "reference_note": "低確率155〜／185〜 ↔ カウンター205〜／235〜。最大4個は毎回4個固定という意味ではなく、ラインへの一律加算は行いません。",
+        "reference_note": "低確率150〜／180〜 ↔ カウンター200〜／230〜。最大4個は毎回4個固定という意味ではなく、ラインへの一律加算は行いません。",
         "variable_lines_verified": false,
         "activation_counter": 349
       },

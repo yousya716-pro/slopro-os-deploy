@@ -1,14 +1,14 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
   "version": 177,
-  "cache_name": "slopro-public-shell-v177-63d545714cc50120",
+  "cache_name": "slopro-public-shell-v177-95243acf87e2c9b1",
   "bundles": [
-    "./assets/os-shell.77f356af235b0b28.js",
+    "./assets/os-shell.05573e958fadece7.js",
     "./assets/os-shell.d5879e7d4df56c1a.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.77f356af235b0b28.js",
+    "./assets/os-shell.05573e958fadece7.js",
     "./assets/os-shell.d5879e7d4df56c1a.css",
     "./manifest.webmanifest",
     "./icons/apple-touch-icon.png",
@@ -85,7 +85,7 @@
     "after_files": 2,
     "before_bytes": 1166005,
     "after_bytes": 1005429,
-    "before_gzip_bytes": 270112,
-    "after_gzip_bytes": 253554
+    "before_gzip_bytes": 270101,
+    "after_gzip_bytes": 253550
   }
 }
