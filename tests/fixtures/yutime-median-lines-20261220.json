@@ -1,0 +1,599 @@
+{
+  "source": "OWNER_REQUEST_20261220",
+  "input_rows": 39,
+  "applied_units": 38,
+  "prior_updated": "2026-12-19",
+  "updated": "2026-12-20",
+  "accumulation_latest": "2026-12-19",
+  "changes": [
+    {
+      "store": "kabuki",
+      "unit": 2188,
+      "machine": "大海4SP",
+      "before": {
+        "rotation": "19.1",
+        "line": "520〜",
+        "line_2500": "615〜"
+      },
+      "after": {
+        "rotation": "18.35",
+        "line": "560〜",
+        "line_2500": "640〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2189,
+      "machine": "大海4SP",
+      "before": {
+        "rotation": "18.9",
+        "line": "530〜",
+        "line_2500": "620〜"
+      },
+      "after": {
+        "rotation": "19.2",
+        "line": "515〜",
+        "line_2500": "610〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2190,
+      "machine": "大海4SP",
+      "before": {
+        "rotation": "19.2",
+        "line": "515〜",
+        "line_2500": "610〜"
+      },
+      "after": {
+        "rotation": "18.9",
+        "line": "530〜",
+        "line_2500": "620〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2194,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "rotation": "17.6",
+        "line": "530〜",
+        "line_2500": "620〜"
+      },
+      "after": {
+        "rotation": "18.0",
+        "line": "505〜",
+        "line_2500": "600〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2195,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "rotation": "18.8",
+        "line": "445〜",
+        "line_2500": "570〜"
+      },
+      "after": {
+        "rotation": "18.7",
+        "line": "455〜",
+        "line_2500": "575〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2196,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "rotation": "18.75",
+        "line": "450〜",
+        "line_2500": "570〜"
+      },
+      "after": {
+        "rotation": "18.4",
+        "line": "475〜",
+        "line_2500": "585〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2199,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.5",
+        "line": "470〜",
+        "line_2500": "580〜"
+      },
+      "after": {
+        "rotation": "18.3",
+        "line": "485〜",
+        "line_2500": "590〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2200,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.65",
+        "line": "455〜",
+        "line_2500": "575〜"
+      },
+      "after": {
+        "rotation": "18.4",
+        "line": "475〜",
+        "line_2500": "585〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2201,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "17.4",
+        "line": "540〜",
+        "line_2500": "625〜"
+      },
+      "after": {
+        "rotation": "17.95",
+        "line": "505〜",
+        "line_2500": "605〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2202,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.5",
+        "line": "470〜",
+        "line_2500": "580〜"
+      },
+      "after": {
+        "rotation": "18.4",
+        "line": "475〜",
+        "line_2500": "585〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2203,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "17.7",
+        "line": "525〜",
+        "line_2500": "615〜"
+      },
+      "after": {
+        "rotation": "17.5",
+        "line": "535〜",
+        "line_2500": "620〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2204,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.7",
+        "line": "455〜",
+        "line_2500": "575〜"
+      },
+      "after": {
+        "rotation": "18.5",
+        "line": "470〜",
+        "line_2500": "580〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2205,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.7",
+        "line": "455〜",
+        "line_2500": "575〜"
+      },
+      "after": {
+        "rotation": "18.55",
+        "line": "465〜",
+        "line_2500": "580〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2206,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "17.2",
+        "line": "555〜",
+        "line_2500": "630〜"
+      },
+      "after": {
+        "rotation": "17.15",
+        "line": "555〜",
+        "line_2500": "635〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2207,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.9",
+        "line": "435〜",
+        "line_2500": "565〜"
+      },
+      "after": {
+        "rotation": "18.8",
+        "line": "445〜",
+        "line_2500": "570〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2210,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.5",
+        "line": "470〜",
+        "line_2500": "580〜"
+      },
+      "after": {
+        "rotation": "18.3",
+        "line": "485〜",
+        "line_2500": "590〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2211,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.0",
+        "line": "505〜",
+        "line_2500": "600〜"
+      },
+      "after": {
+        "rotation": "18.05",
+        "line": "500〜",
+        "line_2500": "600〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3251,
+      "machine": "大海5Withアグネス・ラム",
+      "before": {
+        "rotation": "16.75",
+        "line": "170〜",
+        "line_2500": "195〜"
+      },
+      "after": {
+        "rotation": "16.5",
+        "line": "175〜",
+        "line_2500": "200〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3252,
+      "machine": "大海5Withアグネス・ラム",
+      "before": {
+        "rotation": "16.7",
+        "line": "170〜",
+        "line_2500": "200〜"
+      },
+      "after": {
+        "rotation": "16.8",
+        "line": "170〜",
+        "line_2500": "195〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3254,
+      "machine": "アグネスPremium",
+      "before": {
+        "rotation": "16.5",
+        "line": "115〜",
+        "line_2500": "140〜"
+      },
+      "after": {
+        "rotation": "16.8",
+        "line": "105〜",
+        "line_2500": "135〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3256,
+      "machine": "アグネスPremium",
+      "before": {
+        "rotation": "18.1",
+        "line": "80〜",
+        "line_2500": "120〜"
+      },
+      "after": {
+        "rotation": "17.7",
+        "line": "90〜",
+        "line_2500": "125〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3257,
+      "machine": "アグネスPremium",
+      "before": {
+        "rotation": "17.3",
+        "line": "100〜",
+        "line_2500": "130〜"
+      },
+      "after": {
+        "rotation": "17.35",
+        "line": "95〜",
+        "line_2500": "130〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3259,
+      "machine": "アグネスPremium",
+      "before": {
+        "rotation": "17.70",
+        "line": "90〜",
+        "line_2500": "125〜"
+      },
+      "after": {
+        "rotation": "18.0",
+        "line": "85〜",
+        "line_2500": "120〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1224,
+      "machine": "大海5SP",
+      "before": {
+        "rotation": "18.23",
+        "line": "490〜",
+        "line_2500": "595〜"
+      },
+      "after": {
+        "rotation": "18.1",
+        "line": "495〜",
+        "line_2500": "600〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1227,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "rotation": "19.8",
+        "line": "350〜",
+        "line_2500": "520〜"
+      },
+      "after": {
+        "rotation": "19.55",
+        "line": "375〜",
+        "line_2500": "535〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1231,
+      "machine": "大海4SP Withアグネス・ラム",
+      "before": {
+        "rotation": "20.1",
+        "line": "80〜",
+        "line_2500": "150〜"
+      },
+      "after": {
+        "rotation": "19.65",
+        "line": "100〜",
+        "line_2500": "155〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1233,
+      "machine": "大海5Withアグネス・ラム",
+      "before": {
+        "rotation": "17.6",
+        "line": "155〜",
+        "line_2500": "185〜"
+      },
+      "after": {
+        "rotation": "17.4",
+        "line": "160〜",
+        "line_2500": "190〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2066,
+      "machine": "アグネスPremium",
+      "before": {
+        "rotation": "16.8",
+        "line": "105〜",
+        "line_2500": "135〜"
+      },
+      "after": {
+        "rotation": "17.1",
+        "line": "100〜",
+        "line_2500": "130〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3127,
+      "machine": "シンフォギア2 1/77",
+      "before": {
+        "rotation": "16.3",
+        "line": "85〜",
+        "line_2500": "110〜"
+      },
+      "after": {
+        "rotation": "16.25",
+        "line": "85〜",
+        "line_2500": "115〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3163,
+      "machine": "電音部4500",
+      "before": {
+        "rotation": "27.3",
+        "line": "225〜",
+        "line_2500": "280〜"
+      },
+      "after": {
+        "rotation": "27.45",
+        "line": "225〜",
+        "line_2500": "275〜"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3406,
+      "machine": "ギンギラ強99",
+      "before": {
+        "rotation": "15.4",
+        "line": "145〜",
+        "line_2500": "165〜"
+      },
+      "after": {
+        "rotation": "15.6",
+        "line": "140〜",
+        "line_2500": "165〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1057,
+      "machine": "乃木坂46",
+      "before": {
+        "rotation": "15.65",
+        "line": "340〜",
+        "line_2500": "385〜"
+      },
+      "after": {
+        "rotation": "15.4",
+        "line": "350〜",
+        "line_2500": "390〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1058,
+      "machine": "乃木坂46",
+      "before": {
+        "rotation": "16.45",
+        "line": "315〜",
+        "line_2500": "370〜"
+      },
+      "after": {
+        "rotation": "16.7",
+        "line": "310〜",
+        "line_2500": "365〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2115,
+      "machine": "ガールフレンド99",
+      "before": {
+        "rotation": "16.4",
+        "line": "150〜",
+        "line_2500": "175〜"
+      },
+      "after": {
+        "rotation": "16.2",
+        "line": "155〜",
+        "line_2500": "180〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2118,
+      "machine": "蒼天の拳双龍",
+      "before": {
+        "rotation": "17.35",
+        "line": "105〜",
+        "line_2500": "130〜"
+      },
+      "after": {
+        "rotation": "16.9",
+        "line": "110〜",
+        "line_2500": "135〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2123,
+      "machine": "デビルマン黄金",
+      "before": {
+        "rotation": "14.3",
+        "line": "120〜",
+        "line_2500": "140〜"
+      },
+      "after": {
+        "rotation": "14.6",
+        "line": "115〜",
+        "line_2500": "135〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2126,
+      "machine": "シンフォギア2 1/77",
+      "before": {
+        "rotation": "16.15",
+        "line": "85〜",
+        "line_2500": "115〜"
+      },
+      "after": {
+        "rotation": "16.1",
+        "line": "90〜",
+        "line_2500": "115〜"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2127,
+      "machine": "戦国コレ天魔99",
+      "before": {
+        "rotation": "16.1",
+        "line": "175〜",
+        "line_2500": "200〜"
+      },
+      "after": {
+        "rotation": "15.7",
+        "line": "185〜",
+        "line_2500": "205〜"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "store": "kabuki",
+      "unit": 3133,
+      "machine": "野生の王国6",
+      "before": {
+        "rotation": "16.4",
+        "line": "205〜",
+        "line_2500": "235〜"
+      },
+      "after": {
+        "rotation": "16.6",
+        "line": "200〜",
+        "line_2500": "230〜"
+      },
+      "reason": "CONFLICT_UNCHANGED_REQUEST_VS_SPECIFIED_PAIR"
+    }
+  ],
+  "prior_data_sha256": "00891def8f252286e44bd6141fa9e4e4e7b06f62fdd7cbc861cef0d7346204a7"
+}
