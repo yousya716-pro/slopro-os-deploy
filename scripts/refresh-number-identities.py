@@ -141,6 +141,9 @@ def main():
   old=next((r for r in health['stores']if r['store_id']==rule['store_id']),{});retained=kept.get(rule['store_id'])
   url=f"https://slot-data.com/halls/{rule['hall_id']}/results/{date}" if rule['hall_id'] else rule.get('provider_source_url')
   row={'store_id':rule['store_id'],'status':'PREVIOUS_RETAINED','acquisition_status':'FAILED','reason':None,'checked_at_utc':now.isoformat(),'retry_after_utc':old.get('retry_after_utc'),'source_url':url,'failed_url':url,'last_success_at_utc':old.get('verified_checked_at_utc') or (retained or {}).get('checked_at_utc'),'last_success_report_date':(retained or {}).get('report_date'),'provider':rule.get('provider','SLOT_DATA')}
+  route_wait=rule.get('route_retry_after_utc')
+  if route_wait and (not row['retry_after_utc'] or dt.datetime.fromisoformat(route_wait)>dt.datetime.fromisoformat(row['retry_after_utc'])):
+   row['retry_after_utc']=route_wait;row['http_status']=rule.get('route_last_http_status')
   if not rule['hall_id'] and rule.get('provider')=='P_WORLD_SMART_FLOOR':
    # Provenance of the owner-attested 12/6 capture is retained separately;
    # it does not establish a successful automated fetch.
@@ -148,7 +151,7 @@ def main():
    row['owner_reference_at_utc']=rule.get('owner_reference_at_utc')
   for key in ['verified_checked_at_utc','verified_identity_sha256','verified_run_id','saved_input_recovery']:
    if key in old:row[key]=old[key]
-  if old.get('retry_after_utc')and dt.datetime.fromisoformat(old['retry_after_utc'])>now:row['reason']='PROVIDER_COOLDOWN'
+  if row.get('retry_after_utc')and dt.datetime.fromisoformat(row['retry_after_utc'])>now:row['reason']='PROVIDER_COOLDOWN'
   else:
    try:
     if not rule['hall_id']:
