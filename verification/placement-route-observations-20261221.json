@@ -1,0 +1,40 @@
+{
+  "schema": "ATLUNE_PLACEMENT_ROUTE_OBSERVATIONS_V1",
+  "recorded_at_utc": "2026-12-21T02:59:05.336394+00:00",
+  "observed_on_jst": "2026-12-21",
+  "method": "ordinary_tls_verified_get_no_auth_or_proxy_changes",
+  "observations": [
+    {
+      "url": "https://slot-data.com/halls/501/results/2026-12-20",
+      "http_status": 503
+    },
+    {
+      "url": "https://slot-data.com/halls",
+      "http_status": 503
+    },
+    {
+      "url": "https://www.p-world.co.jp/tokyo/vegas-shinjuku.htm",
+      "http_status": 403
+    },
+    {
+      "url": "https://www.p-world.co.jp/hall/floor_maps/59fe32fbf86d",
+      "http_status": 403
+    },
+    {
+      "url": "https://min-repo.com/",
+      "http_status": 502
+    },
+    {
+      "url": "https://ana-slo.com/",
+      "http_status": 403
+    },
+    {
+      "url": "https://slo-navi.com/hall/11421/",
+      "http_status": 200,
+      "latest_report_date": "2026-11-29",
+      "usable_for_current_placement": false
+    }
+  ],
+  "current_placement_acquisition_restored": false,
+  "pachinko_layout_changed": false
+}
