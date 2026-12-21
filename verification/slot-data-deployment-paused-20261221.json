@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-12-21T04:35:56.515089+00:00",
+  "url": "https://slot-data.com/halls/501/results/2026-12-20",
+  "http_status": 503,
+  "response_headers": {
+    "server": "envoy",
+    "content-type": "text/plain; charset=utf-8"
+  },
+  "title": [],
+  "controlled_markers": [],
+  "body_bytes_observed": 99,
+  "proxy_error_classification": {},
+  "deployment_state": "DEPLOYMENT_PAUSED",
+  "provider_stop_reason": "UNVERIFIED",
+  "service_restart_time": "UNVERIFIED"
+}
