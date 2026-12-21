@@ -122,6 +122,13 @@ def report_result(value,requests=0,already_attempted=False):
   with open(path,'a') as f:f.write('\n'.join(lines)+'\n')
  return 1 if result['failed_store_count'] else 0
 
+def http_failure_reason(error):
+ # Only classify a bounded public service error marker. Never store response
+ # bodies, provider request IDs, headers or arbitrary error text in health.
+ if error.code==503 and b'DEPLOYMENT_PAUSED' in error.read(8192):
+  return 'NUMBER_PROVIDER_DEPLOYMENT_PAUSED'
+ return 'NUMBER_PROVIDER_DENIED' if error.code in {401,403,429} else 'NUMBER_REPORT_UNAVAILABLE'
+
 def main():
  if os.environ.get('GITHUB_REPOSITORY')!=REPO or os.environ.get('GITHUB_REF')!='refs/heads/main':raise ValueError('NUMBER_JOB_SCOPE_UNVERIFIED')
  repo=api('')
@@ -169,7 +176,7 @@ def main():
     if rule['store_id']in kept and kept[rule['store_id']]['report_date']>date:raise ValueError('NUMBER_DATE_ROLLBACK')
     kept[rule['store_id']]=candidate;row.update(status='NUMBER_IDENTITIES_READBACK_READY',acquisition_status='SUCCEEDED',failed_url=None,report_date=date,number_count=candidate['number_count'],retry_after_utc=None,last_success_at_utc=candidate['checked_at_utc'],last_success_report_date=date)
    except urllib.error.HTTPError as e:
-    row['reason']='NUMBER_PROVIDER_DENIED'if e.code in {401,403,429}else'NUMBER_REPORT_UNAVAILABLE';row['http_status']=e.code
+    row['reason']=http_failure_reason(e);row['http_status']=e.code
     if e.code in {401,403,429}:row['retry_after_utc']=(now+dt.timedelta(hours=24)).isoformat()
    except Exception as e:row['reason']=str(e)if re.fullmatch('[A-Z_]{1,100}',str(e))else'NUMBER_RESPONSE_UNVERIFIED'
    time.sleep(4)

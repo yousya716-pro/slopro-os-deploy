@@ -69,3 +69,13 @@ class FailureReporting(unittest.TestCase):
    opener.return_value.open.side_effect=urllib.error.HTTPError('https://www.p-world.co.jp/hall/floor_maps/59fe32fbf86d',403,'denied',{},None)
    self.assertEqual(m.main(),1)
   self.assertEqual(len(writes[m.FEED]['stores']),2);states={r['store_id']:r for r in writes[m.HEALTH]['stores']};self.assertEqual(states['seibu_shinjuku']['http_status'],503);self.assertEqual(states['shinjuku_southeast']['http_status'],403);self.assertIsNone(states['shinjuku_southeast']['last_success_at_utc']);self.assertTrue(states['shinjuku_southeast']['retry_after_utc']);self.assertEqual(writes[m.HEALTH]['acquisition_status'],'FAILED')
+
+class ProviderDeploymentDiagnosis(unittest.TestCase):
+ def test_paused_provider_is_distinguished_without_saving_request_ids(self):
+  import urllib.error
+  e=urllib.error.HTTPError('https://slot-data.com/halls/501/results/2026-12-20',503,'unavailable',{},io.BytesIO(b'The deployment is currently unavailable\nDEPLOYMENT_PAUSED\nopaque-provider-request-id'))
+  self.assertEqual(m.http_failure_reason(e),'NUMBER_PROVIDER_DEPLOYMENT_PAUSED')
+ def test_generic_unavailable_and_denials_are_not_called_deployment_pause(self):
+  import urllib.error
+  for status,expected in [(503,'NUMBER_REPORT_UNAVAILABLE'),(403,'NUMBER_PROVIDER_DENIED'),(429,'NUMBER_PROVIDER_DENIED')]:
+   self.assertEqual(m.http_failure_reason(urllib.error.HTTPError('https://slot-data.com/halls/501/results/2026-12-20',status,'error',{},io.BytesIO(b'other public error'))),expected)
