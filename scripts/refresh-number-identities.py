@@ -91,6 +91,37 @@ def publish_saved():
    row.update(verified_checked_at_utc=s['checked_at_utc'],verified_identity_sha256=s['identity_sha256'],verified_run_id=execution['run_id'],saved_input_recovery={'checked_at_utc':s['checked_at_utc'],'identity_sha256':s['identity_sha256'],**execution})
  health.setdefault('saved_input_recoveries',[]).append({'input_sha256':SAVED_INPUT_SHA256,'published_at_utc':now.isoformat(),'provider_fetches':0,'readback_verified':True,**execution});save(HEALTH,health,hp)
  print(json.dumps({'status':'SAVED_NUMBER_CAPTURE_PUBLISHED','stores':len(doc['stores']),'rows':sum(s['number_count']for s in doc['stores']),'provider_fetches':0,'publication_readback_verified':True,'daily_attempt_and_cooldown_preserved':True,'source_writes':0,**execution}))
+def acquisition_result(rows):
+ failed=[r for r in rows if r.get('status')!='NUMBER_IDENTITIES_READBACK_READY']
+ return {'acquisition_status':'FAILED' if failed else 'SUCCEEDED','failed_store_count':len(failed)}
+
+def hydrate_health(health,feed,rules):
+ value=json.loads(json.dumps(health));retained={r['store_id']:r for r in feed['stores']}
+ day=dt.date.fromisoformat(health['attempt_day_jst']);date=(day-dt.timedelta(days=1)).isoformat()
+ for row in value.get('stores',[]):
+  rule=next(r for r in rules if r['store_id']==row['store_id']);saved=retained.get(row['store_id'],{})
+  row.setdefault('acquisition_status','SUCCEEDED' if row.get('status')=='NUMBER_IDENTITIES_READBACK_READY' else 'FAILED')
+  row.setdefault('source_url',f"https://slot-data.com/halls/{rule['hall_id']}/results/{date}" if rule['hall_id'] else None)
+  row.setdefault('failed_url',row['source_url'] if row['acquisition_status']=='FAILED' else None)
+  row.setdefault('last_success_at_utc',row.get('verified_checked_at_utc') or saved.get('checked_at_utc'))
+  row.setdefault('last_success_report_date',saved.get('report_date'))
+  if rule.get('provider')=='P_WORLD_SMART_FLOOR':
+   row.setdefault('selected_source_url',rule['provider_source_url']);row.setdefault('owner_reference_at_utc',rule.get('owner_reference_at_utc'))
+ value.update(acquisition_result(value.get('stores',[])))
+ return value
+
+def report_result(value,requests=0,already_attempted=False):
+ rows=value.get('stores',[]);result=acquisition_result(rows)
+ summary={'schema':value['schema'],'status':'FAILED' if result['failed_store_count'] else 'VERIFIED',**result,'already_attempted_today':already_attempted,'stores':rows,'provider_fetches':requests,'publication_readback_verified':True,'source_writes':0}
+ print(json.dumps(summary,ensure_ascii=False))
+ path=os.environ.get('GITHUB_STEP_SUMMARY')
+ if path:
+  lines=['## 台番号・階配置の取得結果', '', '取得：失敗（前回データを保持）' if result['failed_store_count'] else '取得：成功', '', '|店舗|取得結果|失敗先|理由|最終成功日時 UTC|', '|---|---|---|---|---|']
+  for r in rows:
+   lines.append('|'+ '|'.join(str(r.get(k) or '未確認').replace('|','／').replace('\n',' ') for k in ['store_id','acquisition_status','failed_url','reason','last_success_at_utc'])+'|')
+  with open(path,'a') as f:f.write('\n'.join(lines)+'\n')
+ return 1 if result['failed_store_count'] else 0
+
 def main():
  if os.environ.get('GITHUB_REPOSITORY')!=REPO or os.environ.get('GITHUB_REF')!='refs/heads/main':raise ValueError('NUMBER_JOB_SCOPE_UNVERIFIED')
  repo=api('')
@@ -99,22 +130,41 @@ def main():
  prior,feed=load(FEED,'SLOPRO_STORE_NUMBER_IDENTITIES_V1');hp,health=load(HEALTH,'SLOPRO_STORE_NUMBER_HEALTH_V1')
  now=dt.datetime.now(UTC);day=now.astimezone(JST).date().isoformat();date=(now.astimezone(JST).date()-dt.timedelta(days=1)).isoformat()
  if health.get('attempt_day_jst')==day:
-  print(json.dumps({'status':'ALREADY_ATTEMPTED_TODAY','provider_fetches':0,'source_writes':0}));return
+  # Preserve the completed attempt and provider budget. A previous failure is
+  # still a failure when the fallback schedule observes it; do not fetch again.
+  value=hydrate_health(health,feed,rules)
+  if value!=health:save(HEALTH,value,hp)
+  return report_result(value,already_attempted=True)
  rows=[];kept={r['store_id']:r for r in feed['stores']};requests=0
  hp=save(HEALTH,{**health,'attempt_day_jst':day,'attempt_status':'RUNNING','checked_at_utc':now.isoformat(),'source_writes':0},hp)
  for rule in rules:
-  old=next((r for r in health['stores']if r['store_id']==rule['store_id']),{});row={'store_id':rule['store_id'],'status':'PREVIOUS_RETAINED','reason':None,'checked_at_utc':now.isoformat(),'retry_after_utc':old.get('retry_after_utc')}
+  old=next((r for r in health['stores']if r['store_id']==rule['store_id']),{});retained=kept.get(rule['store_id'])
+  url=f"https://slot-data.com/halls/{rule['hall_id']}/results/{date}" if rule['hall_id'] else rule.get('provider_source_url')
+  row={'store_id':rule['store_id'],'status':'PREVIOUS_RETAINED','acquisition_status':'FAILED','reason':None,'checked_at_utc':now.isoformat(),'retry_after_utc':old.get('retry_after_utc'),'source_url':url,'failed_url':url,'last_success_at_utc':old.get('verified_checked_at_utc') or (retained or {}).get('checked_at_utc'),'last_success_report_date':(retained or {}).get('report_date'),'provider':rule.get('provider','SLOT_DATA')}
+  if not rule['hall_id'] and rule.get('provider')=='P_WORLD_SMART_FLOOR':
+   # Provenance of the owner-attested 12/6 capture is retained separately;
+   # it does not establish a successful automated fetch.
+   row['last_success_at_utc']=None
+   row['owner_reference_at_utc']=rule.get('owner_reference_at_utc')
   for key in ['verified_checked_at_utc','verified_identity_sha256','verified_run_id','saved_input_recovery']:
    if key in old:row[key]=old[key]
-  if not rule['hall_id']:row['reason']='PROVIDER_NOT_LISTED'if rule.get('provider_status')=='NOT_LISTED'else'PROVIDER_ROUTE_UNCONFIRMED'
-  elif old.get('retry_after_utc')and dt.datetime.fromisoformat(old['retry_after_utc'])>now:row['reason']='PROVIDER_COOLDOWN'
+  if old.get('retry_after_utc')and dt.datetime.fromisoformat(old['retry_after_utc'])>now:row['reason']='PROVIDER_COOLDOWN'
   else:
    try:
-    requests+=1;page=get(f"https://slot-data.com/halls/{rule['hall_id']}/results/{date}");time.sleep(4)
-    requests+=1;raw=get(f"https://slot-data.com/api/halls/{rule['hall_id']}/results/{date}")
+    if not rule['hall_id']:
+     if rule.get('provider')!='P_WORLD_SMART_FLOOR' or url!='https://www.p-world.co.jp/hall/floor_maps/59fe32fbf86d':raise ValueError('PROVIDER_ROUTE_UNCONFIRMED')
+     requests+=1
+     with urllib.request.build_opener(NoRedirect()).open(url,timeout=25) as r:
+      raw=r.read(3000001)
+      if r.status!=200 or len(raw)>3000000:raise ValueError('NUMBER_PROVIDER_RESPONSE_UNVERIFIED')
+     # An accessible image alone cannot verify numbered machine identities.
+     raise ValueError('NUMBER_FLOOR_MAP_READER_REVIEW_REQUIRED')
+    requests+=1;page=get(url);time.sleep(4)
+    row['failed_url']=f"https://slot-data.com/api/halls/{rule['hall_id']}/results/{date}"
+    requests+=1;raw=get(row['failed_url'])
     candidate=parse(page,raw,rule,date,now)
     if rule['store_id']in kept and kept[rule['store_id']]['report_date']>date:raise ValueError('NUMBER_DATE_ROLLBACK')
-    kept[rule['store_id']]=candidate;row.update(status='NUMBER_IDENTITIES_READBACK_READY',report_date=date,number_count=candidate['number_count'])
+    kept[rule['store_id']]=candidate;row.update(status='NUMBER_IDENTITIES_READBACK_READY',acquisition_status='SUCCEEDED',failed_url=None,report_date=date,number_count=candidate['number_count'],retry_after_utc=None,last_success_at_utc=candidate['checked_at_utc'],last_success_report_date=date)
    except urllib.error.HTTPError as e:
     row['reason']='NUMBER_PROVIDER_DENIED'if e.code in {401,403,429}else'NUMBER_REPORT_UNAVAILABLE';row['http_status']=e.code
     if e.code in {401,403,429}:row['retry_after_utc']=(now+dt.timedelta(hours=24)).isoformat()
@@ -125,13 +175,13 @@ def main():
  for row in rows:
   if row['status']=='NUMBER_IDENTITIES_READBACK_READY':
    v=kept[row['store_id']];row.update(verified_checked_at_utc=v['checked_at_utc'],verified_identity_sha256=v['identity_sha256'],verified_run_id=os.environ.get('GITHUB_RUN_ID'))
- value={'schema':'SLOPRO_STORE_NUMBER_HEALTH_V1','attempt_day_jst':day,'attempt_status':'COMPLETED','checked_at_utc':now.isoformat(),'stores':rows,'execution':{'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'event':os.environ.get('GITHUB_EVENT_NAME')},'source_writes':0}
+ value={'schema':'SLOPRO_STORE_NUMBER_HEALTH_V1','attempt_day_jst':day,'attempt_status':'COMPLETED',**acquisition_result(rows),'checked_at_utc':now.isoformat(),'stores':rows,'execution':{'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'event':os.environ.get('GITHUB_EVENT_NAME')},'source_writes':0}
  value['saved_input_recoveries']=health.get('saved_input_recoveries',[])
  save(HEALTH,value,hp)
- print(json.dumps({'schema':value['schema'],'status':'VERIFIED'if all(r['status']=='NUMBER_IDENTITIES_READBACK_READY'for r in rows)else'PARTIAL_PREVIOUS_RETAINED','stores':rows,'provider_fetches':requests,'publication_readback_verified':True,'source_writes':0}))
+ return report_result(value,requests)
 if __name__=='__main__':
  try:
   if sys.argv[1:]==['--publish-saved']:publish_saved()
-  elif not sys.argv[1:]:main()
+  elif not sys.argv[1:]:raise SystemExit(main())
   else:raise ValueError('NUMBER_MODE_UNVERIFIED')
  except Exception:print(json.dumps({'status':'NUMBER_REGENERATION_UNVERIFIED','source_writes':0}));raise SystemExit(2)
