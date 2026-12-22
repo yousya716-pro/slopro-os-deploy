@@ -1,0 +1,5 @@
+store_id,store_name,official_shop_url,confirmed_floor_map_url,previous_46_units,source_confirmation_status
+shinjuku_kabukicho,歌舞伎町,https://www.p-world.co.jp/tokyo/espace-kabuki.htm,,749,本人ブラウザで今回の取得可否を確認待ち
+seibu_shinjuku,西武新宿駅前,https://www.p-world.co.jp/tokyo/espace-shinjuku.htm,,269,本人ブラウザで今回の取得可否を確認待ち
+kaleido_shinjuku,カレイド,https://www.p-world.co.jp/tokyo/kaleido.htm,,240,本人ブラウザで今回の取得可否を確認待ち
+shinjuku_southeast,ベガス東南口,https://www.p-world.co.jp/tokyo/vegas-shinjuku.htm,https://www.p-world.co.jp/hall/floor_maps/59fe32fbf86d,446,本人ブラウザで今回の取得可否を確認待ち
