@@ -1,15 +1,15 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
-  "version": 181,
-  "cache_name": "slopro-public-shell-v181-4268048d8764a5af",
+  "version": 182,
+  "cache_name": "slopro-public-shell-v182-8d56b460dea12a78",
   "bundles": [
-    "./assets/os-shell.02fd2016f96fb316.js",
-    "./assets/os-shell.dd99ff6c7d9e9785.css"
+    "./assets/os-shell.023558a94f78d0ab.js",
+    "./assets/os-shell.7dd36347c7575c3d.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.02fd2016f96fb316.js",
-    "./assets/os-shell.dd99ff6c7d9e9785.css",
+    "./assets/os-shell.023558a94f78d0ab.js",
+    "./assets/os-shell.7dd36347c7575c3d.css",
     "./manifest.webmanifest",
     "./icons/apple-touch-icon.png",
     "./icons/atlune-192.png",
@@ -85,9 +85,9 @@
   "metrics": {
     "before_files": 60,
     "after_files": 2,
-    "before_bytes": 1186722,
-    "after_bytes": 1022744,
-    "before_gzip_bytes": 276467,
-    "after_gzip_bytes": 259091
+    "before_bytes": 1189671,
+    "after_bytes": 1025085,
+    "before_gzip_bytes": 277333,
+    "after_gzip_bytes": 259750
   }
 }

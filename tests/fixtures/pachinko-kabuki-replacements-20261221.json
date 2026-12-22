@@ -1,0 +1,42 @@
+{
+  "confirmed_on": "2026-12-21",
+  "previous_rows": [
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "下半分",
+      "island_id": "K2-L1",
+      "island_label": "電音部＋3159〜3162",
+      "row_label": "左面",
+      "position": 4,
+      "position_label": "上から4台目",
+      "unit": 3163,
+      "machine": "電音部4500",
+      "line": "225〜",
+      "rotation": "27.45",
+      "kind": "measured8",
+      "target": true,
+      "provisional": false,
+      "line_2500": "275〜",
+      "placeholder": false
+    },
+    {
+      "store": "kabuki",
+      "floor": "新館2F",
+      "area": "上辺壁列",
+      "island_id": "K2-WALL",
+      "island_label": "上辺壁列 3401〜3415",
+      "row_label": "壁列",
+      "unit": 3402,
+      "machine": null,
+      "line": null,
+      "rotation": null,
+      "kind": null,
+      "target": false,
+      "provisional": false,
+      "placeholder": false,
+      "position": 14,
+      "position_label": "上から14台目"
+    }
+  ]
+}
