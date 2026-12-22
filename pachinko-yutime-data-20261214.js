@@ -1188,14 +1188,19 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position": 4,
           "position_label": "上から4台目",
           "unit": 3163,
-          "machine": "電音部4500",
-          "line": "225〜",
-          "rotation": "27.45",
-          "kind": "measured8",
-          "target": true,
+          "machine": "eソードアートアリシゼーションYKJ11",
+          "line": null,
+          "rotation": null,
+          "kind": null,
+          "target": false,
           "provisional": false,
-          "line_2500": "275〜",
-          "placeholder": false
+          "line_2500": null,
+          "placeholder": false,
+          "display_name": "SAO夜空",
+          "probability": "1/199.9",
+          "yutime": false,
+          "replacement_confirmed_on": "2026-12-21",
+          "replacement_basis": "OWNER_FIELD_CONFIRMED"
         },
         {
           "store": "kabuki",
@@ -2491,7 +2496,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "island_label": "上辺壁列 3401〜3415",
           "row_label": "壁列",
           "unit": 3402,
-          "machine": null,
+          "machine": "PA大海物語5 HLD",
           "line": null,
           "rotation": null,
           "kind": null,
@@ -2499,7 +2504,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "provisional": false,
           "placeholder": false,
           "position": 14,
-          "position_label": "上から14台目"
+          "position_label": "上から14台目",
+          "display_name": "PA大海5ブラックLT99",
+          "yutime": false,
+          "border_28": 19,
+          "border_28_approximate": true,
+          "border_premise": "表記出玉前提",
+          "replacement_confirmed_on": "2026-12-21",
+          "replacement_basis": "OWNER_FIELD_CONFIRMED"
         },
         {
           "store": "kabuki",
@@ -4895,5 +4907,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
       "support_rph": 1380
     },
     "recalculated_in_os": false
+  },
+  "installation_replacements": {
+    "confirmed_on": "2026-12-21",
+    "verification_basis": "OWNER_FIELD_CONFIRMED",
+    "store": "kabuki",
+    "units": [
+      3163,
+      3402
+    ]
   }
 };

@@ -1,10 +1,11 @@
+import{restoreBeforeReplacement}from'./yutime-replacement-fixture.mjs';
 import{restorePriorResidual}from'./yutime-residual-fixture.mjs';
 import{restorePriorMedian}from'./yutime-latest-fixture.mjs';
 import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{JSDOM}from'jsdom';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 test('all 42 owner sea targets use real-speed pairs and retain rates, coordinates and exclusions',()=>{
  const d=new JSDOM('<main id="app"></main>',{runScripts:'outside-only'}),w=d.window;
- for(const f of['round-start-values-20261217.js','pachinko-yutime-data-20261214.js','pachinko-yutime-20261214.js'])w.eval(read(f));
+ for(const f of['round-start-values-20261217.js','pachinko-yutime-data-20261214.js','pachinko-yutime-20261214.js'])w.eval(read(f));restoreBeforeReplacement(w.__SLOPRO_YUTIME_DATA__);
  restorePriorMedian(restorePriorResidual(w.__SLOPRO_YUTIME_DATA__));const data=w.__SLOPRO_YUTIME_DATA__,api=w.__SLOPRO_YUTIME__,review=JSON.parse(read('tests/fixtures/yutime-sea-speed-20261219.json')),app=w.document.querySelector('#app');app.innerHTML=api.page();api.bind(app,()=>{});
  assert.equal(review.changes.length,42);assert.equal(new Set(review.changes.map(r=>r.store+':'+r.unit)).size,42);assert.equal(review.changes.filter(r=>r.after[0]!=='―').length,41);assert.deepEqual(JSON.parse(JSON.stringify(data.speed_assumptions)),review.speed_assumptions);
  assert.deepEqual(JSON.parse(JSON.stringify(data.speed_assumptions.ama_sea)),{normal_rph:300,yutime_rph:1600,support_rph:950});assert.deepEqual(JSON.parse(JSON.stringify(data.speed_assumptions.ooumi_sp)),{normal_rph:245,yutime_rph:1600,support_rph:1380});assert.equal(data.speed_assumptions.recalculated_in_os,false);
