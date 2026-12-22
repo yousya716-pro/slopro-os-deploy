@@ -1,14 +1,14 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
-  "version": 180,
-  "cache_name": "slopro-public-shell-v180-c7b3a06d039c98e1",
+  "version": 181,
+  "cache_name": "slopro-public-shell-v181-4268048d8764a5af",
   "bundles": [
-    "./assets/os-shell.6be2bc5960b2fa96.js",
+    "./assets/os-shell.02fd2016f96fb316.js",
     "./assets/os-shell.dd99ff6c7d9e9785.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.6be2bc5960b2fa96.js",
+    "./assets/os-shell.02fd2016f96fb316.js",
     "./assets/os-shell.dd99ff6c7d9e9785.css",
     "./manifest.webmanifest",
     "./icons/apple-touch-icon.png",
@@ -45,6 +45,7 @@
       "./store-map-loading-20261208.js?v=177",
       "./late-start-borders-20261210.js?v=177",
       "./field-source-session-20261213.js",
+      "./priority-floor-loading-20261222.js",
       "./home-menu-policy-20261214.js",
       "./pachinko-yutime-data-20261214.js",
       "./pachinko-flat-hourly-current.js",
@@ -82,11 +83,11 @@
     ]
   },
   "metrics": {
-    "before_files": 59,
+    "before_files": 60,
     "after_files": 2,
-    "before_bytes": 1174744,
-    "after_bytes": 1013386,
-    "before_gzip_bytes": 272933,
-    "after_gzip_bytes": 255816
+    "before_bytes": 1186722,
+    "after_bytes": 1022744,
+    "before_gzip_bytes": 276467,
+    "after_gzip_bytes": 259091
   }
 }

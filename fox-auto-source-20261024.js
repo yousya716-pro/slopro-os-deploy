@@ -11,9 +11,9 @@
   try{
    const target=input instanceof Request?new Request(automatic,input):automatic;
    const response=await nativeFetch(target,options);
-   if(response.ok||[401,403].includes(response.status))return response;
+   if(body.map_phase||response.ok||[401,403].includes(response.status))return response;
    await response.body?.cancel();
-  }catch(error){if(options?.signal?.aborted||input instanceof Request&&input.signal.aborted)throw error;}
+  }catch(error){if(body.map_phase||options?.signal?.aborted||input instanceof Request&&input.signal.aborted)throw error;}
   return nativeFetch(input,options);
  };
 })();
