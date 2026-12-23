@@ -1,0 +1,688 @@
+{
+  "date": "2026-12-23",
+  "accumulated_through": "2026-12-22",
+  "changes": [
+    {
+      "store": "kabuki",
+      "unit": 2188,
+      "machine": "大海4SP",
+      "before": {
+        "line": "555〜",
+        "line_2500": "635〜",
+        "rotation": "18.5"
+      },
+      "after": {
+        "line": "565〜",
+        "line_2500": "640〜",
+        "rotation": "18.3"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2189,
+      "machine": "大海4SP",
+      "before": {
+        "line": "530〜",
+        "line_2500": "620〜",
+        "rotation": "18.9"
+      },
+      "after": {
+        "line": "550〜",
+        "line_2500": "630〜",
+        "rotation": "18.6"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2190,
+      "machine": "大海4SP",
+      "before": {
+        "line": "515〜",
+        "line_2500": "610〜",
+        "rotation": "19.2"
+      },
+      "after": {
+        "line": "525〜",
+        "line_2500": "620〜",
+        "rotation": "19"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2193,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "line": "455〜",
+        "line_2500": "575〜",
+        "rotation": "18.7"
+      },
+      "after": {
+        "line": "460〜",
+        "line_2500": "575〜",
+        "rotation": "18.6"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2195,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "line": "460〜",
+        "line_2500": "575〜",
+        "rotation": "18.6"
+      },
+      "after": {
+        "line": "475〜",
+        "line_2500": "585〜",
+        "rotation": "18.4"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2196,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "line": "505〜",
+        "line_2500": "600〜",
+        "rotation": "18"
+      },
+      "after": {
+        "line": "475〜",
+        "line_2500": "585〜",
+        "rotation": "18.4"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2199,
+      "machine": "大海5SP",
+      "before": {
+        "line": "475〜",
+        "line_2500": "585〜",
+        "rotation": "18.4"
+      },
+      "after": {
+        "line": "485〜",
+        "line_2500": "590〜",
+        "rotation": "18.25"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2200,
+      "machine": "大海5SP",
+      "before": {
+        "line": "455〜",
+        "line_2500": "575〜",
+        "rotation": "18.65"
+      },
+      "after": {
+        "line": "435〜",
+        "line_2500": "565〜",
+        "rotation": "18.9"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2201,
+      "machine": "大海5SP",
+      "before": {
+        "line": "515〜",
+        "line_2500": "610〜",
+        "rotation": "17.8"
+      },
+      "after": {
+        "line": "530〜",
+        "line_2500": "620〜",
+        "rotation": "17.6"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2202,
+      "machine": "大海5SP",
+      "before": {
+        "line": "485〜",
+        "line_2500": "590〜",
+        "rotation": "18.3"
+      },
+      "after": {
+        "line": "475〜",
+        "line_2500": "585〜",
+        "rotation": "18.4"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2203,
+      "machine": "大海5SP",
+      "before": {
+        "line": "525〜",
+        "line_2500": "615〜",
+        "rotation": "17.7"
+      },
+      "after": {
+        "line": "515〜",
+        "line_2500": "610〜",
+        "rotation": "17.85"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2204,
+      "machine": "大海5SP",
+      "before": {
+        "line": "485〜",
+        "line_2500": "590〜",
+        "rotation": "18.3"
+      },
+      "after": {
+        "line": "490〜",
+        "line_2500": "595〜",
+        "rotation": "18.2"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2205,
+      "machine": "大海5SP",
+      "before": {
+        "line": "475〜",
+        "line_2500": "585〜",
+        "rotation": "18.4"
+      },
+      "after": {
+        "line": "495〜",
+        "line_2500": "600〜",
+        "rotation": "18.1"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2206,
+      "machine": "大海5SP",
+      "before": {
+        "line": "555〜",
+        "line_2500": "630〜",
+        "rotation": "17.2"
+      },
+      "after": {
+        "line": "555〜",
+        "line_2500": "635〜",
+        "rotation": "17.15"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2210,
+      "machine": "大海5SP",
+      "before": {
+        "line": "495〜",
+        "line_2500": "600〜",
+        "rotation": "18.1"
+      },
+      "after": {
+        "line": "485〜",
+        "line_2500": "590〜",
+        "rotation": "18.3"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 2211,
+      "machine": "大海5SP",
+      "before": {
+        "line": "505〜",
+        "line_2500": "600〜",
+        "rotation": "18"
+      },
+      "after": {
+        "line": "515〜",
+        "line_2500": "610〜",
+        "rotation": "17.85"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3256,
+      "machine": "アグネスPremium",
+      "before": {
+        "line": "85〜",
+        "line_2500": "120〜",
+        "rotation": "17.9"
+      },
+      "after": {
+        "line": "90〜",
+        "line_2500": "125〜",
+        "rotation": "17.6"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3258,
+      "machine": "アグネスPremium",
+      "before": {
+        "line": "85〜",
+        "line_2500": "120〜",
+        "rotation": "17.85"
+      },
+      "after": {
+        "line": "90〜",
+        "line_2500": "125〜",
+        "rotation": "17.8"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3259,
+      "machine": "アグネスPremium",
+      "before": {
+        "line": "80〜",
+        "line_2500": "120〜",
+        "rotation": "18.05"
+      },
+      "after": {
+        "line": "85〜",
+        "line_2500": "120〜",
+        "rotation": "18"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3407,
+      "machine": "大海4SP Withアグネス・ラム",
+      "before": {
+        "line": "150〜",
+        "line_2500": "185〜",
+        "rotation": "17.9"
+      },
+      "after": {
+        "line": "145〜",
+        "line_2500": "180〜",
+        "rotation": "18"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3133,
+      "machine": "野生の王国6",
+      "before": {
+        "line": "205〜",
+        "line_2500": "235〜",
+        "rotation": "16.4"
+      },
+      "after": {
+        "line": "200〜",
+        "line_2500": "230〜",
+        "rotation": "16.6"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3234,
+      "machine": "eACわんわん",
+      "before": {
+        "line": "緑65〜／赤85〜",
+        "line_2500": "緑80〜／赤100〜",
+        "rotation": "15.8"
+      },
+      "after": {
+        "line": "緑85〜／赤85〜",
+        "line_2500": "緑95〜／赤100〜",
+        "rotation": "16.2"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3405,
+      "machine": "PAわんわん",
+      "before": {
+        "line": "100〜",
+        "line_2500": "125〜",
+        "rotation": "14.9"
+      },
+      "after": {
+        "line": "95〜",
+        "line_2500": "120〜",
+        "rotation": "15.3"
+      }
+    },
+    {
+      "store": "kabuki",
+      "unit": 3406,
+      "machine": "ギンギラ強99",
+      "before": {
+        "line": "135〜",
+        "line_2500": "165〜",
+        "rotation": "15.8"
+      },
+      "after": {
+        "line": "130〜",
+        "line_2500": "160〜",
+        "rotation": "16.1"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1224,
+      "machine": "大海5SP",
+      "before": {
+        "line": "490〜",
+        "line_2500": "595〜",
+        "rotation": "18.2"
+      },
+      "after": {
+        "line": "485〜",
+        "line_2500": "590〜",
+        "rotation": "18.25"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1225,
+      "machine": "大海5SP",
+      "before": {
+        "line": "495〜",
+        "line_2500": "600〜",
+        "rotation": "18.1"
+      },
+      "after": {
+        "line": "455〜",
+        "line_2500": "575〜",
+        "rotation": "18.65"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1227,
+      "machine": "大海5SP赤セル",
+      "before": {
+        "line": "350〜",
+        "line_2500": "520〜",
+        "rotation": "19.8"
+      },
+      "after": {
+        "line": "375〜",
+        "line_2500": "535〜",
+        "rotation": "19.55"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1231,
+      "machine": "大海4SP Withアグネス・ラム",
+      "before": {
+        "line": "80〜",
+        "line_2500": "150〜",
+        "rotation": "20.1"
+      },
+      "after": {
+        "line": "100〜",
+        "line_2500": "155〜",
+        "rotation": "19.65"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1233,
+      "machine": "大海5Withアグネス・ラム",
+      "before": {
+        "line": "155〜",
+        "line_2500": "185〜",
+        "rotation": "17.6"
+      },
+      "after": {
+        "line": "155〜",
+        "line_2500": "190〜",
+        "rotation": "17.5"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2066,
+      "machine": "アグネスPremium",
+      "before": {
+        "line": "100〜",
+        "line_2500": "130〜",
+        "rotation": "17.1"
+      },
+      "after": {
+        "line": "105〜",
+        "line_2500": "135〜",
+        "rotation": "16.95"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1057,
+      "machine": "乃木坂46",
+      "before": {
+        "line": "340〜",
+        "line_2500": "385〜",
+        "rotation": "15.65"
+      },
+      "after": {
+        "line": "335〜",
+        "line_2500": "380〜",
+        "rotation": "15.9"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 1058,
+      "machine": "乃木坂46",
+      "before": {
+        "line": "305〜",
+        "line_2500": "360〜",
+        "rotation": "16.8"
+      },
+      "after": {
+        "line": "310〜",
+        "line_2500": "365〜",
+        "rotation": "16.7"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2064,
+      "machine": "華牌RR",
+      "before": {
+        "line": "35〜",
+        "line_2500": "45〜",
+        "rotation": "16.4"
+      },
+      "after": {
+        "line": "35〜",
+        "line_2500": "40〜",
+        "rotation": "17.0"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2118,
+      "machine": "蒼天の拳双龍",
+      "before": {
+        "line": "115〜",
+        "line_2500": "135〜",
+        "rotation": "16.55"
+      },
+      "after": {
+        "line": "115〜",
+        "line_2500": "140〜",
+        "rotation": "16.2"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2122,
+      "machine": "ヤマトLIGHT",
+      "before": {
+        "line": "95〜",
+        "line_2500": "120〜",
+        "rotation": "16.35"
+      },
+      "after": {
+        "line": "95〜",
+        "line_2500": "125〜",
+        "rotation": "16.3"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2127,
+      "machine": "戦国コレ天魔99",
+      "before": {
+        "line": "190〜",
+        "line_2500": "210〜",
+        "rotation": "15.3"
+      },
+      "after": {
+        "line": "185〜",
+        "line_2500": "205〜",
+        "rotation": "15.7"
+      }
+    },
+    {
+      "store": "seibu",
+      "unit": 2128,
+      "machine": "モモキュンGCA",
+      "before": {
+        "line": "105〜",
+        "line_2500": "140〜",
+        "rotation": "16.35"
+      },
+      "after": {
+        "line": "105〜",
+        "line_2500": "135〜",
+        "rotation": "16.4"
+      }
+    }
+  ],
+  "prior_updated": "2026-12-21",
+  "prior_notes": [
+    "通常のラインはカウンター表示値。残保留の前提が未確認のST＋時短機種は、補正後の開始値を未確認と表示します（持ち玉2,500玉・28玉交換・電サポ玉増減0前提）。",
+    "遊タイムは大当り間で1回のみ。消化済みの台は表示が深くても狙えない。液晶カウントダウンが最終確認。",
+    "表示ズレ機種：野生の王国6は表示349付近発動、蒼天の拳双龍は連チャン後270、デビルマン黄金は連チャン後320、ガールフレンド99は連チャン後369、PAわんわんはRUSH後300、エウレカZEROは連チャン後約350、戦国コレ天魔99は表示334発動。",
+    "海系以外の回転率は2026-12-07〜16の全期間実測（外れ値除外後の中央値）。個別差し替え対象以外は前回値を維持。時間当たり回転数は甘海系前提の仮置きのため、実測が進んだら再計算します",
+    "変数表の0〜は、指定の回転率・計算前提での参考値です。朝一から無条件に打てる意味ではありません。",
+    "eACわんわんは緑枠77ver.／赤枠49ver.。座る前に枠色を確認してください。",
+    "海系以外のラインは全期間の中央値で計算（有効日数は台により異なります）。回転率30超・10未満・総スタート50未満の日や計算不可日は除外。海系回転率は従来の台データ蓄積の中央値を維持。海系ラインは2026-12-19本人提供の実速条件を採用し、OSで期待出玉・gainを再計算していません。海系以外の消化速度等の仮前提は従来通りです。",
+    "回転率19超の海系（2196・2200・2201・2203・3255）はグラフ目視誤差の可能性があるため最初の千円で確認。3255はサンプル薄（n=2）。",
+    "台番はみんレポ2026-12-12・13時点。入替で変わる場合があります。現在回転数・空席状態は取得していません。",
+    "西武1222・1223は遊タイム非搭載のため対象外です。",
+    "小さい文字は時給2,500円ライン（前提は1,500円ラインと同じ：持ち玉2,500玉・28玉交換・電サポ玉増減0、カウンター表示値）",
+    "海系以外23台の大小ラインは2026-12-18本人提供のgain二重計上訂正表を採用。OSではgainの加算・再計算を行いません。回転率変数表・電音部高回転域の旧参考値はgain訂正の検証が未確認です。",
+    "海系の実速条件：甘海は通常300・遊タイム1600・電サポ950回転/時、大海SPは通常245・遊タイム1600・電サポ1380回転/時。西武1222・1223は対象外です。"
+  ],
+  "prior_annotation": {
+    "schema": "SLOPRO_YUTIME_LOW_PROBABILITY_NOTE_V2",
+    "confirmed_source": "本人調査完了・2026-12-19（3133／3405）",
+    "checked_on": "2026-12-19",
+    "shared_note": "ST終了後の残保留は、個数と低確率・カウンターへの算入が確認できるまで、補正後の開始値を未確認と表示します。残保留4個などの固定値や加減算方向は推測しません。STの高確率回転数は低確率回転数に含めません。",
+    "default_note": "ST＋時短機種に該当する場合、残保留の個数・低確率算入・カウンター算入は未確認です。該当方式自体が未確認の機種には一律の補正を行いません。",
+    "models": [
+      {
+        "store": "kabuki",
+        "unit": 3133,
+        "machine": "野生の王国6",
+        "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
+        "st_rounds": 50,
+        "time_rounds": 50,
+        "low_start_1500": 155,
+        "low_start_2500": 185,
+        "note": "表示はカウンター205〜／235〜。低確率155〜／185〜。発動カウンター349は開始ラインではありません。",
+        "counter_condition": "ST50回消化後。残保留は最大4個（0〜4個）で低確率・カウンターへ算入。カウンター−低確率＝50",
+        "evidence_basis": "OWNER_CONFIRMED_RESIDUAL_20261219",
+        "counter_lines": [
+          "205〜",
+          "235〜"
+        ],
+        "historical_low_start_before_residual": [
+          175,
+          195
+        ],
+        "residual": {
+          "status": "CONFIRMED",
+          "count": null,
+          "range": [
+            0,
+            4
+          ],
+          "included_in_low_probability": true,
+          "included_in_counter": true
+        },
+        "confirmed_display_lines": [
+          "205〜",
+          "235〜"
+        ],
+        "reference_note": "低確率155〜／185〜 ↔ カウンター205〜／235〜。最大4個は毎回4個固定という意味ではなく、ラインへの一律加算は行いません。",
+        "variable_lines_verified": false,
+        "activation_counter": 349
+      },
+      {
+        "store": "kabuki",
+        "unit": 3405,
+        "machine": "PAわんわん",
+        "mode_status": "OWNER_CONFIRMED_SINGLE_TIME_RUSH_ST",
+        "st_rounds": 50,
+        "time_rounds": 50,
+        "low_start_1500": 100,
+        "low_start_2500": 125,
+        "counter_lines": [
+          "100〜",
+          "125〜"
+        ],
+        "counter_condition": "低確率100〜／125〜。残保留は最大4個（0〜4個）で低確率・カウンターへ算入",
+        "residual": {
+          "status": "CONFIRMED",
+          "count": null,
+          "range": [
+            0,
+            4
+          ],
+          "included_in_low_probability": true,
+          "included_in_counter": true
+        },
+        "confirmed_display_lines": [
+          "100〜",
+          "125〜"
+        ],
+        "counter_modes": [
+          {
+            "label": "単発後",
+            "st_rounds": 0,
+            "time_rounds": 50,
+            "base_counter_lines": [
+              "100〜",
+              "125〜"
+            ],
+            "activation_counter": 250
+          },
+          {
+            "label": "RUSH後",
+            "st_rounds": 50,
+            "time_rounds": 0,
+            "base_counter_lines": [
+              "150〜",
+              "175〜"
+            ],
+            "activation_counter": 300
+          }
+        ],
+        "note": "単発時の時短50回は低確率に含み、RUSH時のST50回は含みません。RUSH後はカウンター−50＝低確率です。最大4個を固定値としてラインへ加算しません。",
+        "reference_note": "単発後：カウンター100〜／125〜、発動表示250。RUSH後：カウンター150〜／175〜、発動表示300。",
+        "variable_lines_verified": false
+      }
+    ],
+    "other_models_note": "他機種はST＋時短方式の該当・終了状態別の残保留前提が未確認です。確認できた機種から個別に反映し、未確認の個数・補正値を一律に作りません。"
+  },
+  "wanwan_effective_normal_spins_per_hour": 180,
+  "prior_mismatch": {
+    "kabuki:3234:green": [
+      "65〜/80〜",
+      "owner-before 85/100",
+      "adopted 85〜/95〜"
+    ]
+  },
+  "prior_data_sha256": "6d4c0839a91e5d01c8b618470553f73c611ddba7d76e19c76e904767e33c4856"
+}
