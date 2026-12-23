@@ -5,14 +5,15 @@ window.__ATLUNE_FLAT_HOURLY_DATA__ = {
   updated: '2026-12-23',
   accumulated_through: '2026-12-22',
   accumulated_units: 77,
-  premises: '全期間中央値回転率・28玉交換・持ち玉前提・電サポ玉増減0。遊タイム到達分を含めない平打ち単独の壁時給。本人提供の概算値です。',
+  effective_pace_spins_per_hour: {sweet_sea:215,non_sea:180,wanwan:160,ooumi_sp:196},
+  pace_basis: '本人決定2026-12-23・DOAチャンネル回転効率に基づく案B',
+  premises: '全期間中央値回転率・28玉交換・持ち玉前提・電サポ玉増減0。遊タイム到達分を含めない平打ち単独の壁時給。本人提供の概算値です。実効ペース：甘海215・海系以外180・わんわん160・大海SP196回/時。',
   rows: [
-    {store:'kabuki',unit:3262,machine:'PA沖縄6甘',median_rotation:19.3,border:17.0,hourly_yen:1502,n:15,yutime:false},
-    {store:'seibu',unit:1231,machine:'PA大海4SP Withアグネス・ラム',median_rotation:19.65,border:17.0,hourly_yen:1700,n:8,yutime:true,zero_start:true},
-    {store:'kabuki',unit:3255,machine:'PAアグネスPremium',median_rotation:18.6,border:16.4,hourly_yen:1545,n:11,yutime:true,zero_start:true,caution:'要現場確認（実測17.4では約+751円/時）'},
-    {store:'kabuki',unit:3260,machine:'PA沖縄6甘',median_rotation:18.85,hourly_yen:1237,n:6,yutime:false},
-    {store:'seibu',unit:2065,machine:'PA沖縄6甘',median_rotation:18.7,hourly_yen:1146,n:13,yutime:false},
-    {store:'kabuki',unit:3259,machine:'PAアグネスPremium',median_rotation:18.0,hourly_yen:1161,n:15,yutime:true},
-    {store:'kabuki',unit:3258,machine:'PAアグネスPremium',median_rotation:17.8,hourly_yen:1028,n:15,yutime:true}
+    {store:'kabuki',unit:3262,machine:'PA沖縄6甘',median_rotation:19.3,border:17.0,hourly_yen:1346,n:15,yutime:false},
+    {store:'seibu',unit:1231,machine:'PA大海4SP Withアグネス・ラム',median_rotation:19.65,border:17.0,hourly_yen:1523,n:8,yutime:true,zero_start:true},
+    {store:'kabuki',unit:3255,machine:'PAアグネスPremium',median_rotation:18.6,border:16.4,hourly_yen:1384,n:11,yutime:true,zero_start:true,caution:'要現場確認（実測17.4では約+673円/時）'},
+    {store:'kabuki',unit:3260,machine:'PA沖縄6甘',median_rotation:18.85,hourly_yen:1108,n:6,yutime:false},
+    {store:'seibu',unit:2065,machine:'PA沖縄6甘',median_rotation:18.7,hourly_yen:1027,n:13,yutime:false},
+    {store:'kabuki',unit:3259,machine:'PAアグネスPremium',median_rotation:18.0,hourly_yen:1040,n:15,yutime:true}
   ]
 };
