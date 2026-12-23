@@ -9,7 +9,7 @@ window.__ATLUNE_FLAT_HOURLY_DATA__ = {
   rows: [
     {store:'kabuki',unit:3262,machine:'PA沖縄6甘',median_rotation:19.3,border:17.0,hourly_yen:1502,n:15,yutime:false},
     {store:'seibu',unit:1231,machine:'PA大海4SP Withアグネス・ラム',median_rotation:19.65,border:17.0,hourly_yen:1700,n:8,yutime:true,zero_start:true},
-    {store:'kabuki',unit:3255,machine:'PAアグネスPremium',median_rotation:18.6,border:16.4,hourly_yen:1545,n:11,yutime:true,zero_start:true,caution:'要現場確認。現場千円確認前提。現場実測17.4では約+751円/時のため、打つ前に現場で千円分の回転率を確認してください。'},
+    {store:'kabuki',unit:3255,machine:'PAアグネスPremium',median_rotation:18.6,border:16.4,hourly_yen:1545,n:11,yutime:true,zero_start:true,caution:'要現場確認（実測17.4では約+751円/時）'},
     {store:'kabuki',unit:3260,machine:'PA沖縄6甘',median_rotation:18.85,hourly_yen:1237,n:6,yutime:false},
     {store:'seibu',unit:2065,machine:'PA沖縄6甘',median_rotation:18.7,hourly_yen:1146,n:13,yutime:false},
     {store:'kabuki',unit:3259,machine:'PAアグネスPremium',median_rotation:18.0,hourly_yen:1161,n:15,yutime:true},
