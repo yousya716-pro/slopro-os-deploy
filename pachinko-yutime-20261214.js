@@ -3,7 +3,7 @@
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const displayLine = value => window.__SLOPRO_ROUND_FIVE__?.line(value) ?? String(value);
   const count = store => store.rows.filter(row => row.target).length;
-  const shortNames = {'大海5Withアグネス・ラム':'大海5アグネス','大海4SP Withアグネス・ラム':'大海4アグネス','シンフォギア2 1/77':'シンフォ2 77','超電磁砲最強御坂':'最強御坂','コードギアスLight':'ギアスLight','ユニコーンLIGHT':'ユニコーンL'};
+  const shortNames = {'大海4SP':'大海4','大海5SP赤セル':'大海5赤','大海5SP':'大海5SP','アグネスPremium':'アグP','大海5Withアグネス・ラム':'大海5','大海4SP Withアグネス・ラム':'アグ4','花の慶次87':'慶次87','超電磁砲最強御坂':'御坂','野生の王国6':'王国6','シンフォギア2 1/77':'シン2','eACわんわん':'eACわん','ギンギラ強99':'ギン99','PAわんわん':'PAわん','乃木坂46':'乃木坂','ヤマトLIGHT':'ヤマト','デビルマン黄金':'デビル','物語セカンド':'物語2','戦国コレ天魔99':'戦コレ','モモキュンGCA':'モモ','ユニコーンLIGHT':'UC','エウレカZERO':'エウレカ','ガールフレンド99':'GF99','コードギアスLight':'ギアス','蒼天の拳双龍':'蒼天','華牌RR':'華牌RR'};
   function shade(line) {
     const numbers = String(line ?? '').match(/\d+/g)?.map(Number) ?? [];
     if (!numbers.length) return 'unknown';
@@ -40,7 +40,7 @@
     const item=match[0],ends=[25,50,row.machine==='大海5Withアグネス・ラム'?120:100];
     const valid=snapshot.schema==='ATLUNE_SEA_POST_SUPPORT_HOURLY_V1'&&!duplicates&&match.length===1&&item.machine===row.machine&&item.line_1500===row.line&&Array.isArray(item.cases)&&item.cases.length===3&&item.cases.every((c,i)=>c?.exit_rounds===ends[i]&&Number.isInteger(c.hourly_yen));
     if(!valid)return '<small class="yt-sea-cases" data-yt-sea-unit="'+row.unit+'">前回: 抜け直後時給 未確認</small>';
-    return `<small class="yt-sea-cases" data-yt-sea-unit="${row.unit}" data-yt-sea-store="${row.store}" title="${esc(snapshot.premises)}">前回: ${item.cases.map(c=>`<span class="yt-sea-case${c.hourly_yen>=1500?' yt-sea-qualified':''}" data-exit-rounds="${c.exit_rounds}" data-hourly-yen="${c.hourly_yen}">${c.hourly_yen>=1500?'<strong>':''}${c.exit_rounds}抜け約${c.hourly_yen.toLocaleString('ja-JP')}円${c.hourly_yen>=1500?'</strong>':''}</span>`).join('/<wbr>')}<span class="yt-sea-case-label">（抜け直後時給）</span></small>`;
+    return `<small class="yt-sea-cases" data-yt-sea-unit="${row.unit}" data-yt-sea-store="${row.store}" title="抜け直後時給 · ${esc(snapshot.premises)}"><span class="yt-sea-case-label">前回${ends.join('/')}抜け</span><span class="yt-sea-case-values">${item.cases.map(c=>`<span class="yt-sea-case${c.hourly_yen>=1500?' yt-sea-qualified':''}" data-exit-rounds="${c.exit_rounds}" data-hourly-yen="${c.hourly_yen}">${c.hourly_yen>=1500?'<strong>':''}${c.hourly_yen.toLocaleString('ja-JP')}${c.hourly_yen>=1500?'</strong>':''}</span>`).join('/')}円</span></small>`;
   }
   function seaPostSupportNote(){const snapshot=window.__ATLUNE_SEA_POST_SUPPORT_DATA__;return snapshot?`<p class="yt-sea-note">${esc(snapshot.note)}</p>`:'';}
   function tile(row) {
@@ -83,14 +83,16 @@
       if (nextGroup !== group) { if(group !== null) html += pendingHTML(group)+'</div></div></section>';previousIsland=false;html += `<section class="yt-floor"><h3>${esc(view.floor)}${view.layout_band ? ' · '+esc(view.layout_band):''}</h3><p class="yt-scroll-guide">赤帯を挟む左右の縦列で1島 · 白い隙間は通路 · 横スクロール</p><div class="yt-island-list" tabindex="0" role="region" aria-label="${esc(nextGroup)}・左右2列の島ブロックを横スクロール"><div class="yt-island-stack">`;group = nextGroup; }
       const included = row=>view.members.includes(row.island_id)&&(!view.face_selection||view.face_selection[row.island_id]?.includes(row.row_label));
       const targets = store.rows.filter(row => included(row) && row.target).length;
+      const hasSea=store.rows.some(row=>included(row)&&row.target&&seaNames.has(row.machine));
       const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
-      if(view.kind==='wall'){const face=faceData(store,members[0],members[0].rows[0]);html+=`<aside class="yt-wall" data-yt-island="${esc(view.id)}"><h4>${esc(view.label)} · 壁沿い（島ではありません）</h4><p class="yt-island-meta">対象${targets}台</p><div data-yt-member="${esc(view.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-wall-tiles">${face.cells.join('')}</ul></div></div></aside>`;return;}
+      const faceWidth=hasColors?128:hasSea?112:80,density=hasColors?'color':hasSea?'sea':'normal';
+      if(view.kind==='wall'){const face=faceData(store,members[0],members[0].rows[0]);html+=`<aside class="yt-wall yt-density-${density}" data-yt-island="${esc(view.id)}" style="--yt-wall-card-width:${faceWidth}px"><h4>${esc(view.label)} · 壁沿い（島ではありません）</h4><p class="yt-island-meta">対象${targets}台</p><div data-yt-member="${esc(view.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-wall-tiles">${face.cells.join('')}</ul></div></div></aside>`;return;}
       if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
       const faces=members.flatMap(member=>selectedRows(view,member).map(row=>faceData(store,member,{...row,display_label:view.face_labels?.[member.id]?.[row.label]??row.display_label})));
       if(view.rotation==='clockwise')faces.reverse();
       const columns=faces.length;
-      html += `<section class="yt-island" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${hasColors ? 88 : 72}px;--yt-island-min-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8}px;--yt-block-width:${columns*(hasColors ? 88 : 72)+Math.max(0,columns-1)*8+12}px"><h4>${esc(view.label)}${view.provisional ? `<small class="yt-provisional">${esc(view.provisional_note??'島境界確認待ち')}</small>` : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
+      html += `<section class="yt-island yt-density-${density}" data-yt-columns="${columns}" data-yt-island="${esc(view.id)}" style="--yt-faces:${columns};--yt-face-width:${faceWidth}px;--yt-island-min-width:${columns*faceWidth+Math.max(0,columns-1)*8}px;--yt-block-width:${columns*faceWidth+Math.max(0,columns-1)*8+12}px"><h4>${esc(view.label)}${view.provisional ? `<small class="yt-provisional">${esc(view.provisional_note??'島境界確認待ち')}</small>` : ''}</h4><p class="yt-island-meta">対象${targets}台</p><div class="yt-island-content">${faceTable(faces,view.label)}</div></section>`;
     }
     for (const id of store.island_order) {
       const source = data.islands.find(i => i.id === id && i.store === store.id);
@@ -125,8 +127,9 @@
     });
     if(!valid)return '<section class="yt-flat-hourly"><h3>平打ち時給</h3><p>更新データの確認が必要です。平打ち時給は未確認です。</p></section>';
     const order=rows=>rows.slice().sort((a,b)=>Object.keys(names).indexOf(a.store)-Object.keys(names).indexOf(b.store)||a.unit-b.unit);
-    const card=row=>`<li class="yt-flat-card" data-flat-store="${row.store}" data-flat-unit="${row.unit}"><div class="yt-flat-top"><strong>${esc(names[row.store])} <span class="yt-flat-unit">${row.unit}</span></strong><strong class="yt-flat-value">約+${row.hourly_yen.toLocaleString('ja-JP')}円/時</strong></div><p class="yt-flat-model">${esc(row.machine)}</p><p class="yt-flat-metadata">中央値回転率 <strong>${esc(row.median_rotation)}</strong>／千円 · 蓄積${row.n}日<span>${row.yutime?(row.zero_start?'遊タイム機・平打ち0から可':'遊タイム機'):'遊タイムなし'}</span></p>${row.caution?`<p class="yt-flat-caution"><strong>要現場確認</strong> ${esc(row.caution)}</p>`:''}</li>`;
-    const section=(label,rows,kind)=>`<section class="yt-flat-tier yt-flat-${kind}" data-flat-tier="${kind}"><h4>${label} <span>${rows.length}台</span></h4><ul class="yt-flat-grid">${order(rows).map(card).join('')}</ul></section>`;
+    const flatNames={'PAアグネスPremium':'アグP','PA大海4SP Withアグネス・ラム':'アグ4','PA沖縄6甘':'沖縄6甘'};
+    const card=row=>`<li class="yt-flat-card" data-flat-store="${row.store}" data-flat-unit="${row.unit}"${row.caution?` aria-describedby="yt-flat-caution-${row.store}-${row.unit}"`:''}><div class="yt-flat-top"><strong>${esc(names[row.store])} <span class="yt-flat-unit">${row.unit}</span>${row.caution?' <span class="yt-flat-caution-mark" aria-label="要現場確認">※</span>':''}</strong><strong class="yt-flat-value">約+${row.hourly_yen.toLocaleString('ja-JP')}円/時</strong></div><p class="yt-flat-metadata"><span class="yt-flat-model" title="${esc(row.machine)}" aria-label="${esc(row.machine)}">${esc(flatNames[row.machine]??row.machine)}</span><span>中央値 <strong>${esc(row.median_rotation)}</strong>/千円</span><span>蓄積${row.n}日</span><span>${row.yutime?(row.zero_start?'遊タイム機・平打ち0から可':'遊タイム機'):'遊タイムなし'}</span></p></li>`;
+    const section=(label,rows,kind)=>`<section class="yt-flat-tier yt-flat-${kind}" data-flat-tier="${kind}"><h4>${label} <span>${rows.length}台</span></h4><ul class="yt-flat-grid">${order(rows).map(card).join('')}</ul>${order(rows).filter(row=>row.caution).map(row=>`<p class="yt-flat-caution" id="yt-flat-caution-${row.store}-${row.unit}">${row.unit} ${esc(row.caution)}</p>`).join('')}</section>`;
     return `<section class="yt-flat-hourly" aria-label="2店舗の平打ち時給"><h3>平打ち時給 <small>2店舗・${snapshot.rows.length}台</small></h3><p class="yt-flat-premises">${esc(snapshot.premises)}</p><p class="yt-flat-premises yt-flat-calculation-note">台データ履歴からの概算で、現場実測値ではありません。打つ前に千円分の回転率確認が前提です。</p><p class="yt-flat-updated">平打ち時給更新日 ${esc(snapshot.updated)} · 蓄積${esc(snapshot.accumulated_units)}台から抽出</p>${section('1,500円以上',snapshot.rows.filter(row=>row.hourly_yen>=1500),'qualified')}${section('惜しい台 · 1,000〜1,500円未満',snapshot.rows.filter(row=>row.hourly_yen<1500),'near')}</section>`;
   }
   function page() {
