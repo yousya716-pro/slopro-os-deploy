@@ -33,16 +33,17 @@
   function replacementNotes(){const change=data.installation_replacements;if(!change)return '';const store=data.stores.find(s=>s.id===change.store);return `<section class="yt-replacement-notes"><h3>設置変更 · 本人現場確認 ${esc(change.confirmed_on)}</h3>${store.rows.filter(row=>change.units.includes(row.unit)).map(row=>`<p data-yt-replacement="${row.unit}"><strong>${row.unit} ${esc(row.display_name)}（${esc(row.machine)}）</strong><br>遊タイムなし${row.probability?' · '+esc(row.probability):''}${borderLabel(row)?'<br>'+esc(borderLabel(row)):''}</p>`).join('')}</section>`;}
   const seaNames=new Set(['アグネスPremium','大海5Withアグネス・ラム','大海4SP Withアグネス・ラム']);
   function seaPostSupport(row) {
-    const snapshot=window.__ATLUNE_SEA_POST_SUPPORT_DATA__;
+    const snapshot=window.__ATLUNE_SEA_CASE_BORDERS__;
     if(!snapshot||!seaNames.has(row.machine))return '';
-    const rows=snapshot.rows,duplicates=Array.isArray(rows)&&new Set(rows.map(r=>r?.store+':'+r?.unit)).size!==rows.length;
-    const match=Array.isArray(rows)?rows.filter(r=>r?.store===row.store&&r?.unit===row.unit):[];
-    const item=match[0],ends=[25,50,row.machine==='大海5Withアグネス・ラム'?120:100];
-    const valid=snapshot.schema==='ATLUNE_SEA_POST_SUPPORT_HOURLY_V1'&&!duplicates&&match.length===1&&item.machine===row.machine&&item.line_1500===row.line&&Array.isArray(item.cases)&&item.cases.length===3&&item.cases.every((c,i)=>c?.exit_rounds===ends[i]&&Number.isInteger(c.hourly_yen));
-    if(!valid)return '<small class="yt-sea-cases" data-yt-sea-unit="'+row.unit+'">前回: 抜け直後時給 未確認</small>';
-    return `<small class="yt-sea-cases" data-yt-sea-unit="${row.unit}" data-yt-sea-store="${row.store}" title="抜け直後時給 · ${esc(snapshot.premises)}"><span class="yt-sea-case-label">前回${ends.join('/')}抜け</span><span class="yt-sea-case-values">${item.cases.map(c=>`<span class="yt-sea-case${c.hourly_yen>=1500?' yt-sea-qualified':''}" data-exit-rounds="${c.exit_rounds}" data-hourly-yen="${c.hourly_yen}">${c.hourly_yen>=1500?'<strong>':''}${c.hourly_yen.toLocaleString('ja-JP')}${c.hourly_yen>=1500?'</strong>':''}</span>`).join('/')}円</span></small>`;
+    const models=snapshot.models,modelsValid=Array.isArray(models)&&models.length===3&&models.every(m=>typeof m?.machine==='string'&&Array.isArray(m.seats)&&m.seats.every(s=>['kabuki','seibu'].includes(s?.store)&&Array.isArray(s.units)&&s.units.every(Number.isInteger)));
+    const bindings=modelsValid?models.flatMap(m=>m.seats.flatMap(s=>s.units.map(unit=>({model:m,store:s.store,unit})))):[];
+    const duplicate=new Set(bindings.map(s=>s.store+':'+s.unit)).size!==bindings.length;
+    const match=bindings.filter(s=>s.store===row.store&&s.unit===row.unit),model=match[0]?.model,ends=[25,50,row.machine==='大海5Withアグネス・ラム'?120:100];
+    const valid=snapshot.schema==='ATLUNE_SEA_CASE_BORDERS_V1'&&bindings.length===14&&!duplicate&&match.length===1&&model.machine===row.machine&&Array.isArray(model.exit_rounds)&&model.exit_rounds.length===3&&model.exit_rounds.every((v,i)=>v===ends[i])&&Array.isArray(model.display_borders)&&model.display_borders.length===3&&model.display_borders.every(v=>typeof v==='string'&&/^\d{1,2}\.\d$/.test(v)&&Number(v)>0);
+    if(!valid)return '<small class="yt-sea-cases" data-yt-sea-unit="'+row.unit+'">前回: ボーダー 未確認</small>';
+    return `<small class="yt-sea-cases" data-yt-sea-unit="${row.unit}" data-yt-sea-store="${row.store}" title="${esc(snapshot.definition)} ${esc(snapshot.premises)}"><span class="yt-sea-case-label">前回${ends.join('/')}抜け</span><span class="yt-sea-case-values">ボーダー${model.display_borders.map((v,i)=>`<span class="yt-sea-case" data-exit-rounds="${ends[i]}" data-border-per-k="${v}">${esc(v)}</span>`).join('/')}回/k</span></small>`;
   }
-  function seaPostSupportNote(){const snapshot=window.__ATLUNE_SEA_POST_SUPPORT_DATA__;return snapshot?`<p class="yt-sea-note">${esc(snapshot.note)}</p>`:'';}
+  function seaPostSupportNote(){const snapshot=window.__ATLUNE_SEA_CASE_BORDERS__;return snapshot?`<p class="yt-sea-note">${esc(snapshot.note)}</p>`:'';}
   function tile(row) {
     if(row.placeholder&&row.inferred_unit)return `<li class="yt-excluded yt-inferred" aria-label="${row.inferred_unit} 推定・ライン未確認"><span>${row.inferred_unit}? ${esc(row.machine_hint)}</span><small>台番推定・ライン未確認</small></li>`;
     if (row.placeholder) return '<li class="yt-excluded yt-placeholder" aria-label="台番未確認の位置">―</li>';
@@ -85,7 +86,7 @@
       const targets = store.rows.filter(row => included(row) && row.target).length;
       const hasSea=store.rows.some(row=>included(row)&&row.target&&seaNames.has(row.machine));
       const hasColors = store.rows.some(row=>included(row)&&row.target&&String(row.line).includes('／'));
-      const faceWidth=hasColors?128:hasSea?112:80,density=hasColors?'color':hasSea?'sea':'normal';
+      const faceWidth=hasColors||hasSea?128:80,density=hasColors?'color':hasSea?'sea':'normal';
       if(view.kind==='wall'){const face=faceData(store,members[0],members[0].rows[0]);html+=`<aside class="yt-wall yt-density-${density}" data-yt-island="${esc(view.id)}" style="--yt-wall-card-width:${faceWidth}px"><h4>${esc(view.label)} · 壁沿い（島ではありません）</h4><p class="yt-island-meta">対象${targets}台</p><div data-yt-member="${esc(view.id)}"><div data-yt-row="${esc(face.row.label)}"><ul class="yt-wall-tiles">${face.cells.join('')}</ul></div></div></aside>`;return;}
       if (previousIsland) html += '<div class="yt-aisle" role="separator" aria-label="島と島の間の通路"><span>通路</span></div>';
       previousIsland = true;
