@@ -1,15 +1,15 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
   "version": 182,
-  "cache_name": "slopro-public-shell-v182-0dec14054232922d",
+  "cache_name": "slopro-public-shell-v182-456d65b64742420d",
   "bundles": [
-    "./assets/os-shell.5e61ac4c0f682c5c.js",
-    "./assets/os-shell.abd9ee7c11d88f5a.css"
+    "./assets/os-shell.c47ee065f96c4502.js",
+    "./assets/os-shell.52d7661354e8a6b3.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.5e61ac4c0f682c5c.js",
-    "./assets/os-shell.abd9ee7c11d88f5a.css",
+    "./assets/os-shell.c47ee065f96c4502.js",
+    "./assets/os-shell.52d7661354e8a6b3.css",
     "./manifest.webmanifest",
     "./icons/apple-touch-icon.png",
     "./icons/atlune-192.png",
@@ -49,7 +49,7 @@
       "./home-menu-policy-20261214.js",
       "./pachinko-yutime-data-20261214.js",
       "./pachinko-flat-hourly-current.js",
-      "./pachinko-sea-post-support-current.js",
+      "./pachinko-sea-case-borders.js",
       "./pachinko-yutime-20261214.js",
       "./fox-new-site-status-20261218.js",
       "./app-sheet-priority-20261004.js?v=177",
@@ -86,9 +86,9 @@
   "metrics": {
     "before_files": 61,
     "after_files": 2,
-    "before_bytes": 1205436,
-    "after_bytes": 1035921,
-    "before_gzip_bytes": 280051,
-    "after_gzip_bytes": 261902
+    "before_bytes": 1199510,
+    "after_bytes": 1033126,
+    "before_gzip_bytes": 279628,
+    "after_gzip_bytes": 261680
   }
 }
