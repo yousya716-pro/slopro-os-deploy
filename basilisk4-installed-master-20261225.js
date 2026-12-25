@@ -10,6 +10,7 @@
   if(machines.some(m=>m.machine_index===identity.machine_index||m.model_id===identity.model_id))return machines;
   return [...machines,{...identity,aliases:[...identity.aliases],status:'INSTALLATION_MASTER_ONLY',target_status:'TARGET_STATUS_UNKNOWN',go_ready:false,field_validated:false,research_only:true,profiles:{eq:[],non_eq:[]},installation_master_only:true,source_body_verified:false,source_links:{spreadsheet_url:'https://docs.google.com/spreadsheets/d/1gXJLIhPBAu49cXhyx7nej6BUbuby4ucVx2Ex3IOserA/edit'}}];
  }
+ const policy=window.__SLOPRO_SOURCE_VISIBILITY__;if(policy?.active)window.__SLOPRO_SOURCE_VISIBILITY__=Object.freeze({...policy,strategyVisible:m=>isLocal(m)||policy.strategyVisible(m),mapVisible:m=>isLocal(m)||policy.mapVisible(m)});
  const accept=api.accept;api.accept=function(payload,...args){return extend(accept.call(this,payload,...args));};
  const label=api.statusLabel;api.statusLabel=m=>isLocal(m)?'設置登録済み・本文未取得':label(m);
  const index=api.index;api.index=function(machines,...args){const html=index.call(this,machines,...args);if(!machines.some(isLocal))return html;return html.replace(/(<button\b[^>]*data-field-machine="156"[^>]*>[\s\S]*?<span>)[\s\S]*?(<\/span>)/, '$1設置登録済み・本文未取得$2');};
