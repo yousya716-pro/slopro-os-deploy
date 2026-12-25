@@ -1,5 +1,5 @@
 window.__SLOPRO_YUTIME_DATA__ = {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "stores": [
     {
       "id": "kabuki",
@@ -142,14 +142,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2190,
           "machine": "大海4SP",
-          "line": "535〜",
-          "rotation": "18.8",
+          "line": "545〜",
+          "rotation": "18.7",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "625〜",
+          "line_2500": "630〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -181,14 +181,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2188,
           "machine": "大海4SP",
-          "line": "555〜",
-          "rotation": "18.5",
+          "line": "560〜",
+          "rotation": "18.4",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "635〜",
+          "line_2500": "640〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "unit": 2187,
@@ -331,14 +331,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 2194,
           "machine": "大海5SP赤セル",
-          "line": "530〜",
-          "rotation": "17.6",
+          "line": "525〜",
+          "rotation": "17.65",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "620〜",
+          "line_2500": "615〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -351,14 +351,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 2195,
           "machine": "大海5SP赤セル",
-          "line": "460〜",
-          "rotation": "18.6",
+          "line": "475〜",
+          "rotation": "18.4",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "575〜",
+          "line_2500": "585〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -390,13 +390,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2197,
           "machine": "大海5SP赤セル",
-          "line": "510〜",
-          "rotation": "17.9",
+          "line": "505〜",
+          "rotation": "17.95",
           "kind": "measured",
           "target": true,
           "provisional": false,
           "line_2500": "605〜",
-          "placeholder": false
+          "placeholder": false,
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -409,14 +410,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2204,
           "machine": "大海5SP",
-          "line": "495〜",
-          "rotation": "18.1",
+          "line": "490〜",
+          "rotation": "18.2",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "600〜",
+          "line_2500": "595〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -429,13 +430,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 2203,
           "machine": "大海5SP",
-          "line": "515〜",
-          "rotation": "17.85",
+          "line": "510〜",
+          "rotation": "17.9",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "610〜",
-          "placeholder": false
+          "line_2500": "605〜",
+          "placeholder": false,
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -448,14 +450,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 2202,
           "machine": "大海5SP",
-          "line": "485〜",
-          "rotation": "18.3",
+          "line": "495〜",
+          "rotation": "18.15",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "590〜",
+          "line_2500": "595〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -468,14 +470,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から4台目",
           "unit": 2201,
           "machine": "大海5SP",
-          "line": "515〜",
-          "rotation": "17.8",
+          "line": "530〜",
+          "rotation": "17.6",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "610〜",
+          "line_2500": "620〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -547,14 +549,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 2205,
           "machine": "大海5SP",
-          "line": "475〜",
-          "rotation": "18.4",
+          "line": "485〜",
+          "rotation": "18.3",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "585〜",
+          "line_2500": "590〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -644,14 +646,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 2210,
           "machine": "大海5SP",
-          "line": "470〜",
-          "rotation": "18.5",
+          "line": "485〜",
+          "rotation": "18.3",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "580〜",
+          "line_2500": "590〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "kabuki",
@@ -664,14 +666,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 2211,
           "machine": "大海5SP",
-          "line": "525〜",
-          "rotation": "17.7",
+          "line": "515〜",
+          "rotation": "17.85",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "615〜",
+          "line_2500": "610〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "unit": 2218,
@@ -850,14 +852,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3254,
           "machine": "アグネスPremium",
-          "line": "115〜",
-          "rotation": "16.5",
+          "line": "110〜",
+          "rotation": "16.6",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "140〜",
+          "line_2500": "135〜",
           "placeholder": false,
-          "accumulation_days": 15
+          "accumulation_days": 16
         },
         {
           "unit": 3253,
@@ -888,14 +890,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から5台目",
           "unit": 3252,
           "machine": "大海5Withアグネス・ラム",
-          "line": "165〜",
-          "rotation": "16.9",
+          "line": "170〜",
+          "rotation": "16.8",
           "kind": "measured",
           "target": true,
           "provisional": false,
           "line_2500": "195〜",
           "placeholder": false,
-          "accumulation_days": 13
+          "accumulation_days": 14
         },
         {
           "store": "kabuki",
@@ -908,14 +910,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から6台目",
           "unit": 3251,
           "machine": "大海5Withアグネス・ラム",
-          "line": "175〜",
-          "rotation": "16.5",
+          "line": "170〜",
+          "rotation": "16.75",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "200〜",
+          "line_2500": "195〜",
           "placeholder": false,
-          "accumulation_days": 13
+          "accumulation_days": 14
         },
         {
           "store": "kabuki",
@@ -928,14 +930,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から7台目",
           "unit": 3250,
           "machine": "大海5Withアグネス・ラム",
-          "line": "195〜",
-          "rotation": "15.2",
+          "line": "190〜",
+          "rotation": "15.45",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "215〜",
+          "line_2500": "210〜",
           "placeholder": false,
-          "accumulation_days": 15
+          "accumulation_days": 16
         },
         {
           "store": "kabuki",
@@ -948,14 +950,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から1台目",
           "unit": 3257,
           "machine": "アグネスPremium",
-          "line": "100〜",
-          "rotation": "17.3",
+          "line": "95〜",
+          "rotation": "17.35",
           "kind": "measured",
           "target": true,
           "provisional": false,
           "line_2500": "130〜",
           "placeholder": false,
-          "accumulation_days": 15
+          "accumulation_days": 16
         },
         {
           "store": "kabuki",
@@ -1254,13 +1256,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から2台目",
           "unit": 3143,
           "machine": "花の慶次87",
-          "line": "165〜",
-          "rotation": "14.3",
+          "line": "160〜",
+          "rotation": "14.8",
           "kind": "measured8",
           "target": true,
           "provisional": false,
           "line_2500": "180〜",
-          "placeholder": false
+          "placeholder": false,
+          "accumulation_days": 17
         },
         {
           "store": "kabuki",
@@ -1401,14 +1404,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から3台目",
           "unit": 3133,
           "machine": "野生の王国6",
-          "line": "205〜",
-          "rotation": "16.4",
+          "line": "200〜",
+          "rotation": "16.6",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "235〜",
+          "line_2500": "230〜",
           "placeholder": false,
-          "accumulation_days": 16
+          "accumulation_days": 17
         },
         {
           "store": "kabuki",
@@ -2452,14 +2455,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から10台目",
           "unit": 3406,
           "machine": "ギンギラ強99",
-          "line": "125〜",
-          "rotation": "16.4",
+          "line": "130〜",
+          "rotation": "16.1",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "155〜",
+          "line_2500": "160〜",
           "placeholder": false,
-          "accumulation_days": 15
+          "accumulation_days": 16
         },
         {
           "store": "kabuki",
@@ -2736,14 +2739,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "unit": 1058,
           "machine": "乃木坂46",
           "line": "305〜",
-          "rotation": "16.75",
+          "rotation": "16.8",
           "kind": "measured8",
           "target": true,
           "provisional": false,
           "valid_days": 6,
-          "line_2500": "365〜",
+          "line_2500": "360〜",
           "placeholder": false,
-          "accumulation_days": 12
+          "accumulation_days": 13
         },
         {
           "unit": null,
@@ -2918,14 +2921,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から3台目",
           "unit": 1227,
           "machine": "大海5SP赤セル",
-          "line": "400〜",
-          "rotation": "19.3",
+          "line": "440〜",
+          "rotation": "18.85",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "545〜",
+          "line_2500": "565〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "seibu",
@@ -2938,13 +2941,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から4台目",
           "unit": 1226,
           "machine": "大海5SP赤セル",
-          "line": "520〜",
-          "rotation": "17.75",
+          "line": "505〜",
+          "rotation": "18",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "610〜",
-          "accumulation_days": 8,
+          "line_2500": "600〜",
+          "accumulation_days": 9,
           "placeholder": false
         },
         {
@@ -2958,13 +2961,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から5台目",
           "unit": 1225,
           "machine": "大海5SP",
-          "line": "455〜",
-          "rotation": "18.65",
+          "line": "475〜",
+          "rotation": "18.4",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "575〜",
-          "placeholder": false
+          "line_2500": "585〜",
+          "placeholder": false,
+          "accumulation_days": 9
         },
         {
           "store": "seibu",
@@ -2977,14 +2981,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "左から6台目",
           "unit": 1224,
           "machine": "大海5SP",
-          "line": "490〜",
-          "rotation": "18.2",
+          "line": "485〜",
+          "rotation": "18.25",
           "kind": "measured",
           "target": true,
           "provisional": false,
-          "line_2500": "595〜",
+          "line_2500": "590〜",
           "placeholder": false,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "unit": 1223,
@@ -3069,8 +3073,8 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "右回転後・下3段",
           "unit": 1231,
           "machine": "大海4SP Withアグネス・ラム",
-          "line": "115〜",
-          "rotation": "19.2",
+          "line": "110〜",
+          "rotation": "19.25",
           "kind": "measured",
           "target": true,
           "provisional": false,
@@ -3078,7 +3082,7 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "valid_days": 4,
           "placeholder": false,
           "yutime_mark": true,
-          "accumulation_days": 9
+          "accumulation_days": 10
         },
         {
           "store": "seibu",
@@ -3304,13 +3308,13 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "unit": 2128,
           "machine": "モモキュンGCA",
           "line": "105〜",
-          "rotation": "16.35",
+          "rotation": "16.4",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "140〜",
+          "line_2500": "135〜",
           "placeholder": false,
-          "accumulation_days": 16
+          "accumulation_days": 17
         },
         {
           "store": "seibu",
@@ -3323,14 +3327,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "position_label": "上から9台目",
           "unit": 2129,
           "machine": "ユニコーンLIGHT",
-          "line": "120〜",
-          "rotation": "17.15",
+          "line": "125〜",
+          "rotation": "16.9",
           "kind": "measured8",
           "target": true,
           "provisional": false,
-          "line_2500": "145〜",
+          "line_2500": "150〜",
           "placeholder": false,
-          "accumulation_days": 14
+          "accumulation_days": 15
         },
         {
           "unit": 2112,
@@ -4846,14 +4850,14 @@ window.__SLOPRO_YUTIME_DATA__ = {
         "mode_status": "SOURCE_CONFIRMED_ST_AND_TIME",
         "st_rounds": 50,
         "time_rounds": 50,
-        "low_start_1500": 155,
-        "low_start_2500": 185,
-        "note": "表示はカウンター205〜／235〜。低確率155〜／185〜。発動カウンター349は開始ラインではありません。",
+        "low_start_1500": 150,
+        "low_start_2500": 180,
+        "note": "表示はカウンター200〜／230〜。低確率150〜／180〜。発動カウンター349は開始ラインではありません。",
         "counter_condition": "ST50回消化後。残保留は最大4個（0〜4個）で低確率・カウンターへ算入。カウンター−低確率＝50",
         "evidence_basis": "OWNER_CONFIRMED_RESIDUAL_20261219",
         "counter_lines": [
-          "205〜",
-          "235〜"
+          "200〜",
+          "230〜"
         ],
         "historical_low_start_before_residual": [
           175,
@@ -4870,10 +4874,10 @@ window.__SLOPRO_YUTIME_DATA__ = {
           "included_in_counter": true
         },
         "confirmed_display_lines": [
-          "205〜",
-          "235〜"
+          "200〜",
+          "230〜"
         ],
-        "reference_note": "低確率155〜／185〜 ↔ カウンター205〜／235〜。最大4個は毎回4個固定という意味ではなく、ラインへの一律加算は行いません。",
+        "reference_note": "低確率150〜／180〜 ↔ カウンター200〜／230〜。最大4個は毎回4個固定という意味ではなく、ラインへの一律加算は行いません。",
         "variable_lines_verified": false,
         "activation_counter": 349
       },
