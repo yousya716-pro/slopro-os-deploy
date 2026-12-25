@@ -1,14 +1,14 @@
 {
   "schema": "SLOPRO_STATIC_SHELL_V1",
   "version": 182,
-  "cache_name": "slopro-public-shell-v182-62a0c28bd661b008",
+  "cache_name": "slopro-public-shell-v182-f197cc07dea3bbef",
   "bundles": [
-    "./assets/os-shell.0a8050f6004a00f5.js",
+    "./assets/os-shell.7d4e6b31f63fcd4a.js",
     "./assets/os-shell.52d7661354e8a6b3.css"
   ],
   "precache": [
     "./index.html",
-    "./assets/os-shell.0a8050f6004a00f5.js",
+    "./assets/os-shell.7d4e6b31f63fcd4a.js",
     "./assets/os-shell.52d7661354e8a6b3.css",
     "./manifest.webmanifest",
     "./icons/apple-touch-icon.png",
@@ -57,6 +57,7 @@
       "./field-target-ui-v5.js",
       "./fox-owner-sheet-links-20261225.js",
       "./owner-sheet-link-display-20261225.js",
+      "./basilisk4-installed-master-20261225.js",
       "./sap-kitano-live-20261023.js",
       "./sap-manual-20261101.js"
     ],
@@ -86,11 +87,11 @@
     ]
   },
   "metrics": {
-    "before_files": 63,
+    "before_files": 64,
     "after_files": 2,
-    "before_bytes": 1379645,
-    "after_bytes": 1173489,
-    "before_gzip_bytes": 319185,
-    "after_gzip_bytes": 299422
+    "before_bytes": 1382961,
+    "after_bytes": 1176089,
+    "before_gzip_bytes": 320371,
+    "after_gzip_bytes": 300436
   }
 }
