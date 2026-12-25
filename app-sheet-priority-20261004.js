@@ -75,6 +75,7 @@ function fieldReadNote(model,state,message){let note=document.querySelector('.fi
 async function Qn(s){
  const request=++fieldDetailRequest,prior=(cr??[]).find(m=>m.machine_index===s);window.__SLOPRO_FOUR_STORE_MAPS__.context(s);
  const back=()=>{fieldDetailRequest++;if(!window.__SLOPRO_FOUR_STORE_MAPS__.back())Jr()};
+ if(window.__ATLUNE_BASILISK4_MASTER__?.isLocal(prior)){renderFieldMachine(s);fieldReadNote(prior,'pending','設置機種として登録済み。狙い目本文は未取得です。新シートを確認してください。');return;}
  let shown=verifiedFieldSource(prior);H="field-reference-machine-loading";
  if(shown){renderFieldMachine(s);fieldReadNote(prior,'checking','取得済みの検証済み原文を表示・最新の配信を確認中。');}
  else{Z('<section class="panel"><p class="field-source-read-state">検証済み原文を読み込み中…</p><button id="field-read-back">戻る</button></section>');document.querySelector('#field-read-back').onclick=back;}
