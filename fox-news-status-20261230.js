@@ -4,7 +4,7 @@
  const entries=[
   {name:'Lブルーリフレクション帝',alias:'ブルリフ',sample:'110万G',url:'https://suropurokitsune.com/2026/12/24/l%e3%83%96%e3%83%ab%e3%83%bc%e3%83%aa%e3%83%95%e3%83%ac%e3%82%af%e3%82%b7%e3%83%a7%e3%83%b3%e5%b8%9d/',status:'新Sheet URL待ち・本文未取得'},
   {name:'L魔女と野獣',alias:'魔女',sample:'200万G',url:'https://suropurokitsune.com/2026/12/23/l%e9%ad%94%e5%a5%b3%e3%81%a8%e9%87%8e%e7%8d%a3/',status:'新Sheet URL待ち・本文未取得'},
-  {name:'L牙狼 闇を照らす者',alias:'牙狼 ガロ',sample:'1700万G',url:'https://suropurokitsune.com/2026/12/16/l%e7%89%99%e7%8b%bc-%e9%97%87%e3%82%92%e7%85%a7%e3%82%89%e3%81%99%e8%80%85/',status:'メモ更新を確認・本文reader確認待ち',sheet:'13n108XcxCwo661ytBmrSjBcxq9-GhU3WKQdxytVrWH4'},
+  {name:'L牙狼 闇を照らす者',alias:'牙狼 ガロ',sample:'1700万G',url:'https://suropurokitsune.com/2026/12/16/l%e7%89%99%e7%8b%bc-%e9%97%87%e3%82%92%e7%85%a7%e3%82%89%e3%81%99%e8%80%85/',status:'メモ更新を確認・本文の検証待ち',sheet:'13n108XcxCwo661ytBmrSjBcxq9-GhU3WKQdxytVrWH4'},
   {name:'Lバジリスク ～甲賀忍法帖～Ⅳ',alias:'バジリスク4 バジリスクIV',sample:'2600万G',url:'https://suropurokitsune.com/2026/12/22/l%e3%83%90%e3%82%b8%e3%83%aa%e3%82%b9%e3%82%af-%ef%bd%9e%e7%94%b2%e8%b3%80%e5%bf%8d%e6%b3%95%e5%b8%96%ef%bd%9e%e2%85%b3/',status:'表更新を確認・本文未取得',sheet:'1gXJLIhPBAu49cXhyx7nej6BUbuby4ucVx2Ex3IOserA'}
  ];
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
